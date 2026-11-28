@@ -215,12 +215,88 @@
         "price": 4.99,
         "useful": true,
         "rows": 16
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:web_traffic_categories] Top 25 categories by total website traffic in the United States during Q3 2025. (insight 379 Website Traffic, entities * (category), us, 202",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:web_traffic_categories] Top 25 categories by total website traffic in the United States during Q3 2024. (insight 379 Website Traffic, entities * (category), us, 202",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:ai_marketplaces] entities=[{carc_id:203, representation:company (OpenAI)}], insight_id=235536 GPT Count, aggregate=count_distinct, location_resolution=ww, da",
+        "price": 290.9,
+        "useful": true,
+        "rows": 12
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:foot_traffic_categories] Top 25 categories by total foot traffic in the United States during Q3 2026. (resolved: insight 45862 Foot Traffic, entities * (category), l",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:foot_traffic_categories] Top 25 categories by total foot traffic in the United States during Q3 2025. (resolved: insight 45862 Foot Traffic, entities * (category), l",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:hiring_signals] insight 252 Number of Openings | entities 64127 Amazon.com Inc., 64719 Tesla, 64268 Dell, 45584 Qualcomm Technologies Inc. (company) | locat",
+        "price": 177.21,
+        "useful": true,
+        "rows": 44
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:hiring_signals] insight 252 Number of Openings | entities 326438 Omnicom Group Inc., 66821 EY Global (Ernst & Young), 326381 Vaco, 54911 Tech Mahindra Limit",
+        "price": 4.99,
+        "useful": true,
+        "rows": 44
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:amazon_categories] \"Top 25 categories by total items sold on Amazon in the United States during Q3 2026.\" -> MISROUTE: router resolved to entity Amazon (retail",
+        "price": 4.99,
+        "useful": false,
+        "rows": 3
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:amazon_categories] insight 225034 Items Sold (topic 99292 Amazon Category Insights - Core Panel, Jungle Scout); 22 validated category entities (72,673,858,675,",
+        "price": 7.74,
+        "useful": true,
+        "rows": 22
       }
     ],
     "price_classes": {
       "category_or_entity_metric": 4.99,
       "smb_workforce_framework": 6.94,
-      "narrative_document_archive": 100.0
+      "narrative_document_archive": 100.0,
+      "web_content_product_catalog_gpt_store_235536": 290.9,
+      "firmographics_job_openings_252": 177.21,
+      "amazon_category_insights_225034": 7.74,
+      "tech_adoption_ranking_17610": 4.99
     }
   },
   "firecrawl": {
@@ -232,6 +308,17 @@
     "round1_cap_calls": 27,
     "round2_cap_calls": 10,
     "stop_on_not_enough_tokens": true,
-    "narrative_calls_per_run_cap": 1
+    "narrative_calls_per_run_cap": 1,
+    "billed_insight_allowlist": [
+      626,
+      379,
+      45862,
+      259,
+      225034,
+      3738,
+      3739,
+      17610
+    ],
+    "note": "Prices are per dataset and not visible before the call. Allowlist added after two surprise charges on 2026-11-28."
   }
 }

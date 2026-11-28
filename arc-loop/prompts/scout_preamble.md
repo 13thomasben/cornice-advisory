@@ -23,6 +23,15 @@ Other scouts cover other lenses. Do not wander outside your lens.
   cost **$100.00** for one answer. Narrative questions are therefore a separate budget class: at most ONE
   per run unless the task explicitly allows more, and never retried after an error without checking the
   balance line in the last successful response.
+- **PRICE IS SET PER DATASET AND IS INVISIBLE UNTIL AFTER THE CALL.** Observed on 2026-11-28 (same call shapes,
+  tiny row counts): Web Content product catalog (GPT Store, insight 235536) framework call = **$290.90 for 12 rows**;
+  Firmographics "Number of Openings" (insight 252) framework call = **$177.21 for 44 rows**; Amazon Category
+  Insights (225034) = $7.74; SMB Workforce (3738/3739) = $6.94; card spend / web traffic / foot traffic /
+  app downloads category calls = $4.99. Therefore, HARD ALLOWLIST: billed calls are permitted ONLY on insights
+  626 (card spend), 379 (website traffic), 45862 (foot traffic), 259 (app downloads), 225034 (Amazon units),
+  3738/3739 (SMB employers/workers), and 17610 (technology customer counts, ranking shape only). Any other
+  insight, any narrative question, and any entity type other than category/country requires explicit
+  permission in your task text, naming the insight id and the price you are allowed to pay.
 - The natural-language router in text_to_insight is unreliable for anything but the simple shapes below.
   Observed misroutes: "top 30 categories ... trends" → resolved to ticker CAT (Caterpillar); "Number of
   Employers grouped by NAICS" → resolved to a product "Core" and insight "Job Starts". Both were billed.

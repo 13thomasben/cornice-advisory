@@ -22,5 +22,25 @@
   {
     "lens": "app_categories",
     "headline": "US app installs are a shrinking market (total Q3 downloads -5.2% YoY to 1.08B, -5.7% over two years): the 2025 Software & Services install boom (+24.0%) flipped to -4.2% in Q3 2026, Media & Entertainment is down 27% in two years, Information Technology and Financial Services & Crypto flipped negative, and only Communication Services and grocery/staples retail are gaining share, so the consumer-app top-of-funnel is closing and the AI-assistant install land-grab has crested, favoring B2B tooling for incumbents fighting over a fixed installed base over new consumer app launches."
+  },
+  {
+    "lens": "web_traffic_categories",
+    "headline": "US web attention in Q3 2026 rotated hard into software: Application Software visits +24.5% YoY (acceleration +19.9 pts) and Software +20.9% made Software & Services the only large category gaining share, while publishing stayed 6.5% below its Q3 2024 level with no rebound, telecom and email sites kept bleeding (-19% and -11% over two years), and consumer retail, entertainment, travel and finance sites lost 3-12% of visits even as card spend in those same categories grew 4-9%, the fingerprint of AI answers and agents compressing browse sessions."
+  },
+  {
+    "lens": "ai_marketplaces",
+    "headline": "The only buyable GPT Store series in Carbon Arc is OpenAI's own first-party GPT lineup (18 distinct GPTs in Q3 2026, +12.5% YoY but decelerating from +45% and down 25% QoQ from a Q2 2026 peak of 24), and that single framework call was priced at 290.9 (58x the 4.99 calibration), so billed calls were stopped and the Claude Apps catalog series was deliberately left unbought."
+  },
+  {
+    "lens": "foot_traffic_categories",
+    "headline": "Q3 2026 US foot traffic is growing where people eat and fuel up (Fast Casual +10.6%, QSR +7.6%, fuel/Energy POIs +13.6%) and shrinking where they used to shop and stay (Footwear -3.4%, Hotel & Lodging -2.2%, Telecom stores -4.2%), while air travel shows a clean fewer-bigger-trips pattern (visits -1.1%, card spend +9.2%, spend per visit +10.4%)."
+  },
+  {
+    "lens": "hiring_signals",
+    "headline": "Posting intensity at AI/compute platforms (Amazon, Tesla, Dell, Qualcomm) fell 34% YoY in Q3 2026 while services/staffing incumbents rose 9% (staffing firm Vaco +50%, Omnicom +13%), a divergence running opposite to the \"AI builders hiring surge\" thesis."
+  },
+  {
+    "lens": "amazon_categories",
+    "headline": "Amazon US units across 22 tracked categories grew +28.3% YoY in Q3 2026 (2.77B to 3.55B, partly panel-coverage growth), but share is concentrating into consumer-discretionary Apparel (+2.31pp, now #1), Housewares (+1.23pp) and Beauty (+0.64pp) while the operator-friendly replenishment and hard-goods categories (Health & Hygiene -1.33pp, Household Appliance -1.08pp, Pet -0.67pp, Auto Parts -0.24pp, Consumer Electronics -0.24pp, Machinery, Building Products, Baby) all lost share."
   }
 ]
