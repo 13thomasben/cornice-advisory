@@ -222,7 +222,7 @@ function hideTip(){ tip.style.opacity = 0; }
     const el = document.createElement('section'); el.className='lens';
     el.innerHTML = `<div class="head"><h3>${esc(l.key.replace(/_/g,' '))}</h3><small>${usd(l.spend)} · ${l.signals.length} signals</small></div><div class="headline">${esc(l.headline||'')}</div>`;
     if (quant.length){
-      const rowH = 22, labelW = 150, w = 460, chartW = w - labelW - 60, h = quant.length*rowH + 8;
+      const rowH = 22, labelW = 156, w = 460, chartW = w - labelW - 64, h = quant.length*rowH + 8;
       const maxAbs = Math.max(0.01, ...quant.map(s=>Math.abs(s.magnitude)));
       const x0 = labelW + chartW*(maxAbs/(2*maxAbs));
       const scale = v => labelW + chartW*((v + maxAbs)/(2*maxAbs));
@@ -234,7 +234,8 @@ function hideTip(){ tip.style.opacity = 0; }
         const name = s.entity.length > 24 ? s.entity.slice(0,23)+'…' : s.entity;
         svg += `<g class="mark" data-i="${i}"><text x="${labelW-6}" y="${y+13}" text-anchor="end">${esc(name)}</text>`;
         svg += `<rect class="bar" x="${x1}" y="${y+3}" width="${Math.max(1.5, x2-x1)}" height="${rowH-8}" fill="${fill}"/>`;
-        svg += `<text class="val" x="${v>=0 ? x2+5 : x1-5}" y="${y+13}" text-anchor="${v>=0?'start':'end'}">${s.magnitude_kind==='share_shift' ? (v*100).toFixed(2)+' pts' : pct(v)}</text></g>`;
+        // value label: right of the bar for positives, right of the zero line for negatives (keeps it clear of the name column)
+        svg += `<text class="val" x="${v>=0 ? x2+5 : x0+5}" y="${y+13}" text-anchor="start">${s.magnitude_kind==='share_shift' ? (v*100).toFixed(2)+' pts' : pct(v)}</text></g>`;
       });
       svg += '</svg>';
       el.insertAdjacentHTML('beforeend', svg);
