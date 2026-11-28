@@ -122,7 +122,10 @@ details{border-top:1px dashed var(--line);padding-top:6px} summary{cursor:pointe
 table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--muted);font-weight:500}
 td.num,th.num{text-align:right}
-.tablewrap{overflow-x:auto;min-width:0}
+.tablewrap{overflow-x:auto;min-width:0;max-width:100%}
+.lens>*,.card>*,.gs>*,#gs-out>*,.kv>dd,.grid>*,.ops>*,.result>*{min-width:0}
+code,a{overflow-wrap:anywhere}
+.lens,.card,.gs,header{grid-template-columns:minmax(0,1fr)}
 .cards{display:grid;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:grid;gap:12px;min-width:0}
 .card.top{border-color:var(--accent-2)}
@@ -211,7 +214,10 @@ function hideTip(){ tip.style.opacity = 0; }
   const host = $('#lenses');
   if (!DATA.lenses.length){ host.innerHTML = '<div class="empty">No scout output yet. Run the arc-loop-scouts workflow, then rebuild this page.</div>'; return; }
   for (const l of DATA.lenses){
-    const quant = l.signals.filter(s => ['yoy','accel','share_shift'].includes(s.magnitude_kind) && typeof s.magnitude==='number').sort((a,b)=>b.magnitude-a.magnitude).slice(0,12);
+    // one bar per entity: prefer the yoy signal, else the largest-magnitude quantitative one
+    const byEnt = new Map();
+    for (const s of l.signals){ if (!['yoy','accel','share_shift'].includes(s.magnitude_kind) || typeof s.magnitude!=='number') continue; const k = s.entity; const cur = byEnt.get(k); if (!cur || (s.magnitude_kind==='yoy' && cur.magnitude_kind!=='yoy') || (cur.magnitude_kind===s.magnitude_kind && Math.abs(s.magnitude)>Math.abs(cur.magnitude))) byEnt.set(k, s); }
+    const quant = [...byEnt.values()].sort((a,b)=>b.magnitude-a.magnitude).slice(0,12);
     const qual = l.signals.filter(s => !quant.includes(s));
     const el = document.createElement('section'); el.className='lens';
     el.innerHTML = `<div class="head"><h3>${esc(l.key.replace(/_/g,' '))}</h3><small>${usd(l.spend)} · ${l.signals.length} signals</small></div><div class="headline">${esc(l.headline||'')}</div>`;

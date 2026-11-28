@@ -1,0 +1,26 @@
+[
+  {
+    "lens": "card_spend_categories",
+    "headline": "US card spend across the top-25 categories re-accelerated to +4.9% YoY in Q3 2026 (from +0.1% in Q3 2025), led by Energy (+15.9%), travel (+9.3%) and big-box/general-merchandise retail (+7-10%), while grocery, food/beverage/tobacco and apparel keep losing share, the online-retail growth premium has collapsed to zero, and Software (+11.1%, outside the top 25) is the fastest grower measured."
+  },
+  {
+    "lens": "b2b_services_spend",
+    "headline": "Card-paid Developer Tools spend is up 80.6% YoY in Q3 2026 (vs +11.1% for the Software category overall) and accelerating 64 points, Security & Privacy Software is up 24.5% while its web traffic falls 13%, and card-paid HR & Employment Services has collapsed 48% YoY even as its web traffic rises 7% -- SMB card wallets are shifting from people-services intermediaries to tooling, and IT Services ($135M/qtr, the big pool) has merely stopped shrinking."
+  },
+  {
+    "lens": "tech_adoption",
+    "headline": "October 2026 technology-detection rankings flipped: GitHub displaced Google as the most-detected vendor (3,870 -> 14,195 companies, +267% YoY) while SMB web-presence and marketing tools (Squarespace, Elementor, HubSpot, Mailchimp, OneTrust) surged into the top 25 and job-posting-detected incumbents (Google -59%, Cloudflare -53%, Microsoft -61%, OpenAI -74%, Zoho -76%) roughly halved; the top-25 total fell 24%, so this is a detection-mix shift that must be verified before anyone trades on it."
+  },
+  {
+    "lens": "smb_workforce_macro",
+    "headline": "In the Paychex-based SMB payroll panel the Number of Employers is down 9.5% YoY in Q3 2026 (6,847 vs 7,564) and down 32.5% from Q3 2023, while Worker Count is down only 4.6% YoY (52,156 vs 54,678) and 9% from Q3 2023, so the shrinkage is concentrated in employer count (workers per employer up 35% to 7.6) and looks mostly like attrition of the smallest firms; but the employer decline is now decelerating sharply (+11.3 pts) while worker-count declines are accelerating for a fourth straight quarter, meaning surviving small employers are now trimming headcount rather than disappearing."
+  },
+  {
+    "lens": "narrative_archive",
+    "headline": "2025-2026 earnings calls show the AI displacement front line is the BPO/contact-center and SMB practice-admin labor budget: IBEX is beating multibillion-dollar BPO peers with Sierra AI agents (>40% resolution, CSAT 4.7 vs the legacy human-agent vendor), Genpact has >$1B of 2026 agentic TCV priced off headcount, Weave is pulling dental/medical front-desk labor spend into software, and Mastercard cut support resources 20% \u2014 while Concentrix insists outsourcing headcount \"has not materially changed yet.\""
+  },
+  {
+    "lens": "app_categories",
+    "headline": "US app installs are a shrinking market (total Q3 downloads -5.2% YoY to 1.08B, -5.7% over two years): the 2025 Software & Services install boom (+24.0%) flipped to -4.2% in Q3 2026, Media & Entertainment is down 27% in two years, Information Technology and Financial Services & Crypto flipped negative, and only Communication Services and grocery/staples retail are gaining share, so the consumer-app top-of-funnel is closing and the AI-assistant install land-grab has crested, favoring B2B tooling for incumbents fighting over a fixed installed base over new consumer app launches."
+  }
+]

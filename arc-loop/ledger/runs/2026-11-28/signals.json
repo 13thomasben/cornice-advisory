@@ -1,0 +1,1754 @@
+{
+  "run_date": "2026-11-28",
+  "scouts": [
+    {
+      "lens": "card_spend_categories",
+      "headline": "US card spend across the top-25 categories re-accelerated to +4.9% YoY in Q3 2026 (from +0.1% in Q3 2025), led by Energy (+15.9%), travel (+9.3%) and big-box/general-merchandise retail (+7-10%), while grocery, food/beverage/tobacco and apparel keep losing share, the online-retail growth premium has collapsed to zero, and Software (+11.1%, outside the top 25) is the fastest grower measured.",
+      "signals": [
+        {
+          "entity": "All top-25 categories (US card spend panel, insight 626)",
+          "entity_type": "category_group",
+          "metric": "total credit card spend, same-quarter (Q3) sum of top-25 categories",
+          "direction": "up",
+          "magnitude": 0.0486,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Top-25 total $69.12B in Q3 2026 vs $65.92B in Q3 2025 (+4.86%), after +0.11% in Q3 2025 vs Q3 2024 and +0.71% in Q3 2024 vs Q3 2023; acceleration +4.75 pts; 3-year change +5.7%.",
+          "why_it_matters": "The consumer card wallet broke out of two flat years in 2026, so category-level growth rates below ~4.9% are now relative losers even when positive; build or sell into the above-market categories listed below.",
+          "confidence": 0.88,
+          "carc_ids": [
+            73,
+            346,
+            798,
+            347,
+            335,
+            116,
+            278,
+            804,
+            817,
+            337,
+            820,
+            351,
+            802,
+            797,
+            161,
+            345,
+            107,
+            350,
+            795,
+            800,
+            75,
+            302,
+            921,
+            343,
+            999
+          ]
+        },
+        {
+          "entity": "Energy",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "flip",
+          "magnitude": 0.159,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Energy card spend $1.335B in Q3 2026 vs $1.152B in Q3 2025 (+15.9%), after -2.0% in Q3 2025 and -9.5% in Q3 2024; acceleration +17.9 pts, the largest in the top 25; 3-year change only +2.8%, so this is a rebound off a two-year trough; rank held at 17.",
+          "why_it_matters": "The fastest-growing large category in Q3 2026 is a price-sensitive rebound rather than a structural trend (spend data only, no transaction counts), so treat it as a fuel-price signal that lifts convenience, travel and logistics costs rather than a demand opportunity.",
+          "confidence": 0.78,
+          "carc_ids": [
+            107
+          ]
+        },
+        {
+          "entity": "Travel cluster: Transportation, Air Transportation, Passenger Airlines",
+          "entity_type": "category_group",
+          "metric": "credit card spend",
+          "direction": "flip",
+          "magnitude": 0.093,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Transportation +9.2% ($0.564B vs $0.516B), Air Transportation +9.2% ($0.551B vs $0.504B), Passenger Airlines +9.4% ($0.537B vs $0.491B) in Q3 2026 vs Q3 2025, after -4.4%/-4.7%/-4.6% a year earlier; acceleration +13.6 to +14.0 pts; cluster $1.652B vs $1.511B (+9.3%); Air Transportation and Transportation each gained one rank (24->23, 23->22).",
+          "why_it_matters": "Travel demand flipped from a 2025 contraction to the second-fastest growth in the panel, which favors travel-adjacent B2B tooling (corporate travel, airline/airport vendors, trip-planning and loyalty products) that can capture spend without consumer onboarding.",
+          "confidence": 0.85,
+          "carc_ids": [
+            302,
+            921,
+            999
+          ]
+        },
+        {
+          "entity": "General Merchandise Retail",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "up",
+          "magnitude": 0.0968,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "$2.185B in Q3 2026 vs $1.992B in Q3 2025 (+9.7%), after +1.9% in Q3 2025 and +2.3% in Q3 2024; acceleration +7.8 pts; rank moved 15 -> 13 (+2); share 3.02% -> 3.16% (+0.14 pt); 3-year change +14.4%.",
+          "why_it_matters": "General-merchandise chains are taking wallet share from grocers and specialty stores at the fastest clip in the retail set, so vendors, brands and service providers should prioritize this channel over traditional grocery for 2027 distribution.",
+          "confidence": 0.86,
+          "carc_ids": [
+            802
+          ]
+        },
+        {
+          "entity": "Media & Entertainment",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "up",
+          "magnitude": 0.0828,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "$2.230B in Q3 2026 vs $2.059B in Q3 2025 (+8.3%), following +7.0% (Q3 2025) and +6.7% (Q3 2024); 3-year change +23.6%, the highest in the top 25; rank 14 -> 15 -> 12 -> 12; share 3.12% -> 3.23% (+0.10 pt). Insurance is the other recurring-billing compounder: +22.2% over 3 years ($1.725B -> $2.108B), +4.8% YoY in Q3 2026.",
+          "why_it_matters": "Subscription/recurring-billing categories (media, insurance) are the only large categories compounding steadily above 6% every year, which argues for recurring-revenue business models and for B2B tooling sold to streaming, gaming and insurance operators.",
+          "confidence": 0.88,
+          "carc_ids": [
+            351,
+            161
+          ]
+        },
+        {
+          "entity": "Big-box discretionary retail: Broadline Retail + Consumer Discretionary Retail",
+          "entity_type": "category_group",
+          "metric": "credit card spend share of top-25 total",
+          "direction": "up",
+          "magnitude": 0.0034,
+          "magnitude_kind": "share_shift",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Broadline Retail +7.0% YoY ($5.202B vs $4.863B; accel +3.6 pts; share 7.38% -> 7.53%, +0.15 pt; rank 3 held after passing Consumer Staples Retail in 2025); Consumer Discretionary Retail +6.6% ($8.168B vs $7.661B; accel +3.3 pts; share 11.62% -> 11.82%, +0.19 pt, the largest absolute share gain). Discretionary-retail cluster (346,798,278,802,820) +6.7% YoY vs staples/grocery cluster +3.0%; framework quarterly series confirm identical YoY (+6.97%, +6.61%).",
+          "why_it_matters": "Discretionary big-box is winning share from staples for the second straight year, so merchant services, logistics, and retail-media products aimed at broadline and discretionary chains have a growing addressable base.",
+          "confidence": 0.9,
+          "carc_ids": [
+            798,
+            346
+          ]
+        },
+        {
+          "entity": "Financial Services & Crypto",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "down",
+          "magnitude": -0.0228,
+          "magnitude_kind": "accel",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "$3.150B in Q3 2026 vs $2.948B in Q3 2025 (+6.8%) after +9.1% in Q3 2025 and -2.0% in Q3 2024; acceleration -2.3 pts, one of only two negative accelerations in the top 25; 3-year change +14.2%; rank 7 -> 6 (passed Specialty Retail in 2025, held).",
+          "why_it_matters": "Card-funded financial services and crypto are still growing above market but the 2025 surge is cooling, so the easy-growth window for fintech/crypto on-ramps and card-funded wallets is narrowing rather than widening.",
+          "confidence": 0.82,
+          "carc_ids": [
+            116
+          ]
+        },
+        {
+          "entity": "Online Retailers & Marketplace",
+          "entity_type": "category",
+          "metric": "credit card spend growth premium vs top-25 total",
+          "direction": "down",
+          "magnitude": -0.0053,
+          "magnitude_kind": "accel",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "$2.299B in Q3 2026 vs $2.192B in Q3 2025 (+4.9%) after +5.4% (Q3 2025) and +8.3% (Q3 2024); three-year deceleration of -3.4 pts; growth premium over the top-25 total fell from +7.6 pts in Q3 2024 (+8.3% vs +0.7%) to 0.0 pts in Q3 2026 (+4.9% vs +4.9%); share flat at 3.33%; rank 11 held.",
+          "why_it_matters": "The decade-long online-vs-store growth premium has closed in this panel, so 'move spend online' is no longer a growth thesis on its own and marketplace-dependent businesses should expect market-rate, not outsized, growth.",
+          "confidence": 0.85,
+          "carc_ids": [
+            820
+          ]
+        },
+        {
+          "entity": "Food, Beverage & Tobacco",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "down",
+          "magnitude": -0.0132,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "$2.374B in Q3 2026 vs $2.406B in Q3 2025 (-1.3%), the only negative YoY in the top 25 and the third consecutive same-quarter decline (-1.1% Q3 2024, -4.0% Q3 2025, -1.3% Q3 2026); 3-year change -6.4%; rank 8 -> 9 -> 9 -> 10; share 3.65% -> 3.43% (-0.21 pt, the largest share loss). Framework quarterly series confirms -1.32% YoY and -3.5% sequential.",
+          "why_it_matters": "Packaged food, beverage and tobacco brands are in a sustained card-spend decline, so this is the clearest laggard to avoid, or to target with cost-cutting, channel-shift and SKU-rationalization services.",
+          "confidence": 0.9,
+          "carc_ids": [
+            337
+          ]
+        },
+        {
+          "entity": "Grocery trio: Traditional Grocers, Food & Beverage Retail, Consumer Staples Retail",
+          "entity_type": "category_group",
+          "metric": "credit card spend share of top-25 total",
+          "direction": "down",
+          "magnitude": -0.0036,
+          "magnitude_kind": "share_shift",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Traditional Grocers +1.6% YoY ($2.378B vs $2.340B; share 3.55% -> 3.44%, -0.11 pt), Food & Beverage Retail +1.4% ($2.537B vs $2.502B; share 3.79% -> 3.67%, -0.12 pt), Consumer Staples Retail +3.0% ($4.925B vs $4.784B; share 7.26% -> 7.12%, -0.13 pt); all three flipped from negative in Q3 2025 (-2.1%, -2.0%, -2.3%) but grow well below the +4.9% total; 3-year changes +0.7%, +0.8%, +1.8%; framework quarterly series confirm +1.59%, +1.41%, +2.95%.",
+          "why_it_matters": "Grocery is flat in real terms and bleeding share to general-merchandise and club formats, so grocers are motivated buyers of margin, loyalty and efficiency tooling while being a poor growth channel for new brands.",
+          "confidence": 0.88,
+          "carc_ids": [
+            817,
+            804,
+            347
+          ]
+        },
+        {
+          "entity": "Consumer Durables & Apparel",
+          "entity_type": "category",
+          "metric": "credit card spend share of top-25 total",
+          "direction": "down",
+          "magnitude": -0.0019,
+          "magnitude_kind": "share_shift",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "$3.360B in Q3 2026 vs $3.328B in Q3 2025 (+0.9%, the weakest positive YoY in the top 25) after -1.8% in Q3 2025 and +1.1% in Q3 2024; 3-year change +0.2% (flat); share 5.05% -> 4.86% (-0.19 pt); rank 5 held all four years. Framework series confirms +0.94% YoY.",
+          "why_it_matters": "Apparel and durables have had zero nominal growth for three years while the wallet grew 5.7%, so DTC apparel/durables brands face a shrinking real pie and should be approached as cost-cutting customers, not growth bets.",
+          "confidence": 0.88,
+          "carc_ids": [
+            335
+          ]
+        },
+        {
+          "entity": "Convenience Stores",
+          "entity_type": "category",
+          "metric": "credit card spend (3-year level change)",
+          "direction": "down",
+          "magnitude": -0.1076,
+          "magnitude_kind": "level",
+          "period": "2026-09-30",
+          "baseline_period": "2023-09-30",
+          "evidence": "$0.596B in Q3 2026 vs $0.668B in Q3 2023 (-10.8%, the worst 3-year decline in the top 25); path -6.0% (Q3 2024), -6.6% (Q3 2025), then a weak flip to +1.7% in Q3 2026 ($0.596B vs $0.586B) despite Energy +15.9%; rank 20 -> 21; share 0.89% -> 0.86%.",
+          "why_it_matters": "Convenience retail is structurally shrinking in card spend even in a fuel-price-up quarter, so c-store operators are consolidation and efficiency targets rather than a distribution channel to build on.",
+          "confidence": 0.82,
+          "carc_ids": [
+            75
+          ]
+        },
+        {
+          "entity": "Home improvement: Home Improvement Retail + Home & Garden Improvement Supply Stores",
+          "entity_type": "category_group",
+          "metric": "credit card spend",
+          "direction": "flip",
+          "magnitude": 0.0223,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Home Improvement Retail +2.4% ($0.877B vs $0.856B) and Home & Garden Improvement Supply Stores +2.0% ($0.861B vs $0.844B) in Q3 2026 after -2.4%/-3.1% in Q3 2025 and -4.5%/-4.4% in Q3 2024; acceleration +4.9/+5.1 pts; but 3-year changes -4.6% and -5.5%, still below Q3 2023 levels; ranks 18 and 19 unchanged.",
+          "why_it_matters": "Housing-linked spend has stopped falling but is not recovering to 2023 levels, so home-services and contractor-tooling businesses should plan for stabilization, not a rebound, through 2027.",
+          "confidence": 0.83,
+          "carc_ids": [
+            350,
+            795
+          ]
+        },
+        {
+          "entity": "Consumer Services",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "flip",
+          "magnitude": 0.0414,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Largest category at 21.8% of top-25 spend: $15.083B in Q3 2026 vs $14.483B in Q3 2025 (+4.1%) after -2.8% in Q3 2025 and +0.7% in Q3 2024; acceleration +6.9 pts; but share slipped 21.97% -> 21.82% (-0.15 pt) because growth trailed the +4.9% total; 3-year change +2.0%; rank 1 all four years.",
+          "why_it_matters": "Services (restaurants, personal and travel services) recovered from a 2025 dip but are still underperforming goods retail, a reversal of the post-2021 services-over-goods narrative that operators selling into restaurants and local services should price in.",
+          "confidence": 0.85,
+          "carc_ids": [
+            73
+          ]
+        },
+        {
+          "entity": "Software",
+          "entity_type": "category",
+          "metric": "credit card spend",
+          "direction": "up",
+          "magnitude": 0.1111,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Software (carc 916) card spend $283.3M in Q3 2026 vs $255.0M in Q3 2025 (+11.1%) after +6.6% in Q3 2025 ($255.0M vs $239.3M); acceleration +4.6 pts; sequential +2.3% vs Q2 2026 ($276.9M); 11 consecutive quarters of growth; last complete period 2026-09-30 (2026-12-31 partial bucket of $178.7M dropped). Not in the top 25 by size (cutoff ~$0.54B).",
+          "why_it_matters": "Card-paid software is the fastest-growing category measured in this run and is B2B-adjacent with self-serve capture (SMB SaaS on company cards), matching the operator's preference for B2B with easy customer acquisition.",
+          "confidence": 0.75,
+          "carc_ids": [
+            916
+          ]
+        },
+        {
+          "entity": "Top-25 composition and rank churn",
+          "entity_type": "category_group",
+          "metric": "membership and rank changes in the Q3 top-25 by card spend",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2026-09-30",
+          "baseline_period": "2023-09-30",
+          "evidence": "The same 25 categories appear in all four Q3 rankings (2023-2026); no category entered or left. Rank moves of 2 or more between Q3 2025 and Q3 2026: General Merchandise Retail 15 -> 13 (+2) and Automobiles & Components 22 -> 24 (-2; +2.8% YoY after -4.2%, 3-year -0.3%). Multi-year swaps: Broadline Retail passed Consumer Staples Retail for #3 in 2025, Financial Services & Crypto passed Specialty Retail for #6 in 2025, Media & Entertainment climbed 14 -> 12, Food Beverage & Tobacco slid 8 -> 10.",
+          "why_it_matters": "Category leadership in US card spend is very sticky, so opportunities come from share drift within a fixed league table (big-box, media, fintech up; grocery, FB&T, autos down) rather than from new categories appearing.",
+          "confidence": 0.9,
+          "carc_ids": [
+            802,
+            343,
+            798,
+            347,
+            116,
+            278,
+            351,
+            337
+          ]
+        }
+      ],
+      "billed_calls": [
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 categories by total credit card spend in the United States during Q3 2025. (insight 626, entities * category, us, 2025-07-01..2025-09-30)",
+          "price_usd": 4.99,
+          "rows": 25,
+          "last_data_refresh": "2026-11-28T18:51:17",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 categories by total credit card spend in the United States during Q3 2024. (insight 626, entities * category, us, 2024-07-01..2024-09-30)",
+          "price_usd": 4.99,
+          "rows": 25,
+          "last_data_refresh": "2026-11-28T18:51:17",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 categories by total credit card spend in the United States during Q3 2023. (insight 626, entities * category, us, 2023-07-01..2023-09-30)",
+          "price_usd": 4.99,
+          "rows": 25,
+          "last_data_refresh": "2026-11-28T18:51:17",
+          "misroute": false
+        }
+      ],
+      "total_spend_usd": 14.97,
+      "data_gaps": [
+        "Spend only: insight 626 gives dollar spend, not transaction counts or active users, so price vs volume cannot be separated (Energy +15.9% and travel +9.3% may be largely price/fare driven).",
+        "Only 8 of 25 categories plus Software have full quarterly framework series for sequential confirmation (batch1/batch2 from earlier run); the other 17 categories rest on same-quarter rankings only (4 points each), which is seasonality-safe but blind to intra-year turns.",
+        "No fifth year (Q3 2022) and no monthly Q3 2026 breakdown were bought; budget capped at 3 billed calls.",
+        "Categories outside the top 25 by size (Software 916 excepted, from a prior calibration call; Business Operation Software 995 returned no rows there) are not covered: healthcare, education, telecom/utilities, B2B services and other SaaS sub-categories are unknown.",
+        "Consumer Services (21.8% of the panel) is an opaque aggregate; no sub-category split (restaurants vs personal vs travel services) was purchased.",
+        "Figures are panel dollars (US Complete Panel), not national totals, and the panel is reweighted monthly when the vendor restates it, so historical levels can shift between refreshes; no Constant Panel cross-check was run.",
+        "Ranking metric is reported to 6 significant figures (e.g. 1.50834e+10), limiting precision of small deltas to roughly 0.01%."
+      ],
+      "raw_files": [
+        "arc-loop/ledger/raw/2026-11-28_card_spend_categories_rank_2025-09-30.md",
+        "arc-loop/ledger/raw/2026-11-28_card_spend_categories_rank_2024-09-30.md",
+        "arc-loop/ledger/raw/2026-11-28_card_spend_categories_rank_2023-09-30.md",
+        "arc-loop/ledger/raw/2026-11-28_card_spend_categories_1.md",
+        "arc-loop/ledger/raw/2026-11-28_card_spend_categories_2.md",
+        "arc-loop/ledger/raw/2026-11-28_card_spend_categories_3.md"
+      ]
+    },
+    {
+      "lens": "b2b_services_spend",
+      "headline": "Card-paid Developer Tools spend is up 80.6% YoY in Q3 2026 (vs +11.1% for the Software category overall) and accelerating 64 points, Security & Privacy Software is up 24.5% while its web traffic falls 13%, and card-paid HR & Employment Services has collapsed 48% YoY even as its web traffic rises 7% -- SMB card wallets are shifting from people-services intermediaries to tooling, and IT Services ($135M/qtr, the big pool) has merely stopped shrinking.",
+      "signals": [
+        {
+          "entity": "Developer Tools",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626)",
+          "direction": "up",
+          "magnitude": 0.806,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Q3 2026 panel card spend $7.493M vs $4.149M in Q3 2025 (+80.6%); Q2 2026 was $6.999M vs $3.842M (+82.1%); trailing-4Q $24.63M vs $15.55M (+58.4%); YTD Q1-Q3 2026 $19.72M vs $11.69M (+68.7%) after only +2.4% in 2025.",
+          "why_it_matters": "Card-paid dev tooling (the way solo operators and small teams buy AI coding/agent tools) is the fastest-growing B2B category in this lens by a wide margin -- a buyer base that is actively opening wallets and reachable without procurement.",
+          "confidence": 0.85,
+          "carc_ids": [
+            92
+          ]
+        },
+        {
+          "entity": "Developer Tools",
+          "entity_type": "category",
+          "metric": "credit card spend acceleration (YoY now minus YoY a year ago)",
+          "direction": "up",
+          "magnitude": 0.637,
+          "magnitude_kind": "accel",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025 YoY of +16.9%)",
+          "evidence": "YoY growth went from +16.9% (Q3 2025 vs Q3 2024: $4.149M vs $3.547M) to +80.6% (Q3 2026), an acceleration of +63.7 points; sequential Q2->Q3 2026 still +7.1% on top of a +33.9% Q1->Q2 jump.",
+          "why_it_matters": "This is not a one-quarter spike: growth is compounding quarter over quarter through 2026, which is the signature of a category in adoption phase rather than a reclassification artifact.",
+          "confidence": 0.8,
+          "carc_ids": [
+            92
+          ]
+        },
+        {
+          "entity": "Developer Tools vs Software (916)",
+          "entity_type": "category",
+          "metric": "Developer Tools card spend as a ratio of Software category card spend",
+          "direction": "up",
+          "magnitude": 0.0101,
+          "magnitude_kind": "share_shift",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Developer Tools $7.493M / Software $283.3M = 2.64% in Q3 2026 vs $4.149M / $255.0M = 1.63% in Q3 2025 (+1.01 pts); Software itself grew +11.1% YoY (calibration file, bought earlier in this run, not re-bought), so dev tools grew ~7x faster than software overall.",
+          "why_it_matters": "Within software, dollars are concentrating on developer/agent tooling -- if you build or resell anything, the sub-segment with real wallet momentum is tools for people who build, not generic SaaS.",
+          "confidence": 0.8,
+          "carc_ids": [
+            92,
+            916
+          ]
+        },
+        {
+          "entity": "Security & Privacy Software",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626)",
+          "direction": "up",
+          "magnitude": 0.245,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Q3 2026 $11.33M vs $9.10M (+24.5%); prior-year YoY was only +2.1%, so acceleration is +22.4 pts; Q2 2026 +13.2%; trailing-4Q $42.08M vs $37.40M (+12.5%); YTD Q1-Q3 2026 +14.9% vs +0.6% in 2025.",
+          "why_it_matters": "Card-paid security/privacy tooling (SMB-grade password managers, VPNs, endpoint, identity) has gone from flat to double-digit growth -- an SMB fear/compliance budget that is being spent on cards right now and is a natural upsell alongside AI tooling.",
+          "confidence": 0.75,
+          "carc_ids": [
+            1023
+          ]
+        },
+        {
+          "entity": "Security & Privacy Software",
+          "entity_type": "category",
+          "metric": "website traffic (US visits, insight 379) vs card spend divergence",
+          "direction": "down",
+          "magnitude": -0.133,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Visits 31.04M vs 35.83M (-13.3%) while card spend rose +24.5% in the same window; implied spend per visit up ~44% (1.245/0.867); traffic share of the 4-category group fell 0.45 pts.",
+          "why_it_matters": "Fewer people are browsing security vendors' sites yet more money is being spent -- buyers are converting at higher value or buying via renewals/upsells rather than discovery, so a new entrant wins by renewal-moment and bundle plays, not by SEO traffic.",
+          "confidence": 0.65,
+          "carc_ids": [
+            1023
+          ]
+        },
+        {
+          "entity": "IT Services",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626)",
+          "direction": "flip",
+          "magnitude": 0.113,
+          "magnitude_kind": "accel",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Q3 2026 $134.75M vs $132.66M (+1.6%) after Q3 2025 vs Q3 2024 was $132.66M vs $146.91M (-9.7%): a sign flip and +11.3 pt acceleration; trailing-4Q is flat at $535.1M vs $535.7M (-0.1%); YTD Q1-Q3 2026 +1.2% vs -9.8% in 2025; share of the 4-category group fell 3.0 pts to 87.6%.",
+          "why_it_matters": "IT Services is the largest card-paid B2B pool in this lens (~18x Dev Tools + Security combined) and it has stopped shrinking but is not growing -- a mature market to sell into for replacement/efficiency pitches, not for riding a wave.",
+          "confidence": 0.7,
+          "carc_ids": [
+            944
+          ]
+        },
+        {
+          "entity": "IT Services",
+          "entity_type": "category",
+          "metric": "website traffic (US visits, insight 379)",
+          "direction": "up",
+          "magnitude": 0.052,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Visits 1.395B vs 1.326B (+5.2%), prior-year YoY -2.9% (accel +8.1 pts); roughly in line with card spend +1.6%; 1.395B matches the already-bought Q3 2026 top-25 traffic ranking exactly (consistency check passed).",
+          "why_it_matters": "Traffic and spend are both flat-to-slightly-up and aligned, confirming IT Services is a steady-state market with no hidden monetization shift either way.",
+          "confidence": 0.6,
+          "carc_ids": [
+            944
+          ]
+        },
+        {
+          "entity": "Human Resource & Employment Services",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626)",
+          "direction": "down",
+          "magnitude": -0.478,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Q3 2026 $292K vs $560K (-47.8%); prior-year YoY was -15.4% so acceleration is -32.5 pts; trailing-4Q $1.198M vs $2.299M (-47.9%); YTD Q1-Q3 2026 -52.3% vs -38.2% in 2025; series has fallen from $1.189M (Q1 2024) to $224K (Q2 2026), an ~81% decline in nine quarters. Absolute panel level is small, so magnitude is noisy but direction is consistent in every window.",
+          "why_it_matters": "Card-paid HR/staffing/recruiting intermediaries are losing SMB wallet at an accelerating rate -- either hiring itself has frozen or AI/software substitutes are eating the paid-service layer; either way, do not build a card-paid HR services business, and incumbents here are distressed sellers/partners.",
+          "confidence": 0.65,
+          "carc_ids": [
+            917
+          ]
+        },
+        {
+          "entity": "Human Resource & Employment Services",
+          "entity_type": "category",
+          "metric": "website traffic (US visits, insight 379) vs card spend divergence",
+          "direction": "up",
+          "magnitude": 0.066,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Visits 6.163M vs 5.781M (+6.6%) with prior-year YoY +28.2% (still growing, decelerating), while card spend fell -47.8%; implied card spend per visit roughly halved (0.522/1.066 = -51%).",
+          "why_it_matters": "Demand (people visiting HR/employment sites) is still rising while paid services collapse -- the audience exists but is not paying intermediaries by card, which is the classic opening for a free-to-start or software-priced substitute rather than a services offer.",
+          "confidence": 0.6,
+          "carc_ids": [
+            917
+          ]
+        },
+        {
+          "entity": "Research & Consulting Services",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626), YTD Q1-Q3",
+          "direction": "up",
+          "magnitude": 0.101,
+          "magnitude_kind": "yoy",
+          "period": "2026-01-01..2026-09-30 (YTD Q1-Q3 2026)",
+          "baseline_period": "2025-01-01..2025-09-30 (YTD Q1-Q3 2025)",
+          "evidence": "YTD Q1-Q3 2026 $54.61M vs $49.61M (+10.1%) after -3.0% in 2025 (acceleration +13.1 pts); trailing-4Q $69.38M vs $64.63M (+7.3%); quarterly is lumpy: Q2 2026 $20.43M vs $17.05M (+19.8%) but Q3 2026 $16.76M vs $16.55M (+1.3%). Note 967 is ~97-98% of Professional Services (889) in this panel, so the two are effectively one series.",
+          "why_it_matters": "Card-paid consulting/research (how SMBs buy fractional expertise) has swung from shrinking in 2025 to +7-10% growth in 2026 -- the exact wedge a solo advisor sells into, and buyers are paying by card, i.e. without procurement friction.",
+          "confidence": 0.55,
+          "carc_ids": [
+            967,
+            889
+          ]
+        },
+        {
+          "entity": "Professional Services",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626), YTD Q1-Q3",
+          "direction": "up",
+          "magnitude": 0.08,
+          "magnitude_kind": "yoy",
+          "period": "2026-01-01..2026-09-30 (YTD Q1-Q3 2026)",
+          "baseline_period": "2025-01-01..2025-09-30 (YTD Q1-Q3 2025)",
+          "evidence": "YTD Q1-Q3 2026 $55.42M vs $51.31M (+8.0%) after -4.8% in 2025 (acceleration +12.8 pts); trailing-4Q $70.58M vs $66.93M (+5.5%); Q2 2026 $20.66M vs $17.63M (+17.2%) but Q3 2026 $17.05M vs $17.11M (-0.3%) -- latest single quarter is flat.",
+          "why_it_matters": "Broad professional services card spend has returned to mid-single-digit growth, but the Q3 flattening means the Q2 surge was partly timing; treat as a recovering, not booming, market for selling services to SMBs.",
+          "confidence": 0.55,
+          "carc_ids": [
+            889,
+            967
+          ]
+        },
+        {
+          "entity": "Marketing Agencies",
+          "entity_type": "category",
+          "metric": "credit card spend (US, insight 626)",
+          "direction": "flip",
+          "magnitude": -0.483,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Q3 2026 $1.436M vs $2.779M (-48.3%) after Q2 2026 $5.074M vs $3.457M (+46.8%) and Q1 2026 +34.9%; sequential Q2->Q3 2026 -71.7% to the lowest value in the 11-quarter series; trailing-4Q still +9.1% ($12.71M vs $11.65M) because of the strong H1. Small, volatile series (~$1.4-5.1M/qtr) -- could be a large-merchant reclassification or a real H2 retrenchment.",
+          "why_it_matters": "If real, SMBs cut card-paid agency retainers sharply in Q3 2026 after a strong H1 -- consistent with AI tooling replacing agency work and a warning against building an agency-model business; needs monthly data to confirm before acting.",
+          "confidence": 0.4,
+          "carc_ids": [
+            982
+          ]
+        },
+        {
+          "entity": "Developer Tools",
+          "entity_type": "category",
+          "metric": "website traffic (US visits, insight 379)",
+          "direction": "up",
+          "magnitude": 0.209,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Visits 59.47M vs 49.19M (+20.9%); prior-year YoY -7.5% (Q3 2025 49.19M vs Q3 2024 53.19M), so acceleration +28.4 pts; sequential Q2->Q3 2026 +5.5%; traffic share of the 4-category group +0.5 pts.",
+          "why_it_matters": "Discovery of developer tooling is growing again after a 2025 lull, so top-of-funnel for a dev-tool launch is expanding, not just existing users spending more.",
+          "confidence": 0.7,
+          "carc_ids": [
+            92
+          ]
+        },
+        {
+          "entity": "Developer Tools",
+          "entity_type": "category",
+          "metric": "card spend per web visit (626 / 379), monetization divergence",
+          "direction": "up",
+          "magnitude": 0.494,
+          "magnitude_kind": "yoy",
+          "period": "2026-07-01..2026-09-30 (Q3 2026)",
+          "baseline_period": "2025-07-01..2025-09-30 (Q3 2025)",
+          "evidence": "Card spend +80.6% vs visits +20.9% in the same window implies spend per visit up ~49% (1.806/1.209); in Q2 2026 the gap was even wider (spend +82.1% vs traffic +3.9%).",
+          "why_it_matters": "Dev-tool buyers are paying far more per visit than a year ago -- consistent with usage-based/seat-expansion pricing of AI coding and agent tools -- so pricing power, not traffic acquisition, is where the money is in this category right now.",
+          "confidence": 0.65,
+          "carc_ids": [
+            92
+          ]
+        }
+      ],
+      "billed_calls": [
+        {
+          "tool": "framework_to_insight",
+          "question_or_params": "insight 626 Credit Card Spend; entities category 889 Professional Services, 967 Research & Consulting Services, 982 Marketing Agencies, 1030 Advertising; location us; date quarter; start_date 2024-01-01 end_date 2026-09-30; aggregate sum. Advertising (1030) accepted but returned 0 rows.",
+          "price_usd": 4.99,
+          "rows": 33,
+          "last_data_refresh": "2026-11-28T18:51:17",
+          "misroute": false
+        },
+        {
+          "tool": "framework_to_insight",
+          "question_or_params": "insight 626 Credit Card Spend; entities category 944 IT Services, 92 Developer Tools, 1023 Security & Privacy Software, 917 Human Resource & Employment Services; location us; date quarter; start_date 2024-01-01 end_date 2026-09-30; aggregate sum.",
+          "price_usd": 4.99,
+          "rows": 44,
+          "last_data_refresh": "2026-11-28T18:51:17",
+          "misroute": false
+        },
+        {
+          "tool": "framework_to_insight",
+          "question_or_params": "insight 379 Website Traffic; entities category 944 IT Services, 92 Developer Tools, 1023 Security & Privacy Software, 917 Human Resource & Employment Services; location us; date quarter; start_date 2024-01-01 end_date 2026-09-30; aggregate sum.",
+          "price_usd": 4.99,
+          "rows": 44,
+          "last_data_refresh": "2026-11-28T01:48:37",
+          "misroute": false
+        }
+      ],
+      "total_spend_usd": 14.97,
+      "data_gaps": [
+        "1030 Advertising: discover_frameworks returned a valid 626 framework but the billed call returned zero rows (same no-data pattern as 995 Business Operation Software) -- one of 12 purchased entity slots wasted; card-paid SMB ad spend remains unmeasured.",
+        "Validated (populated-filter frameworks on both 626 and 379) but not bought for lack of budget: 907 Legal Services, 904 Business Information, 1127 Tax Preparation Services, 942 Technology Services, 931 Other IT Services, 891 Employment Agencies & Recruitment Services, 161 Insurance (time series), 1131 Consumer Credit Services, 969 Application Software, 239 Productivity, 103 E-Learning, 881 Education Services, 126 For-Profit Education, 961 Environmental & Facilities Services, 915 Cleaning Services, 996 Commercial Printing, 816 Office Supply Retail, 1019 Construction Services, 1138 Landscaping Services, 973 Health Care Support Services, 986 Primary Care Services, 388 Health Care Services, 910 Office Services, 987 Commercial Services.",
+        "Ten financial categories returned frameworks with null filter option_counts (247 Real Estate Services, 1005 Financial Services, 1018 Diversified Financial Services, 1029 Personal Finance Software, 1040 Commercial Financing, 922 Property & Casualty Insurance, 1032 Investment Banking & Brokerage, 874 Specialized Finance, 28 Banking, 115 Financials) -- this matches the pattern of ids that previously broke batches or returned no rows (73, 116, 995, 1030), so they were deliberately excluded and remain untested; the 'financial' part of this lens is therefore uncovered except via the single-period Q3 2026 ranking already in the ledger (Insurance $2.108B, Financial Services & Crypto $3.150B).",
+        "Web traffic (379) 2024 baseline is panel-ramp contaminated: all four categories rose ~2.5x in lockstep from Q1 to Q4 2024, so only Q3 2026 vs Q3 2025 YoY is clean; traffic acceleration and trailing-4Q traffic figures are unreliable and were not used as signals.",
+        "No web traffic purchased for Professional Services, Research & Consulting or Marketing Agencies, so traffic-vs-spend divergence is only available for the four tech/HR categories.",
+        "No transaction_method (Online vs Physical) split purchased (dimension filters avoided per cost rule), so it cannot be confirmed that Developer Tools / Security growth is online subscription spend.",
+        "No monthly resolution purchased, so the Q3 2026 Marketing Agencies collapse (-71.7% sequential) cannot be localized to a single month or merchant reclassification; its flip signal is low confidence.",
+        "Card panel absolute levels for 917 HR & Employment Services (~$0.2-0.3M/qtr) and 982 Marketing Agencies (~$1.4-5.1M/qtr) are small, so YoY magnitudes are noisy even where direction is consistent.",
+        "967 Research & Consulting Services is ~97-98% of 889 Professional Services in this panel (nested category), so those two series are not independent; one entity slot was effectively redundant."
+      ],
+      "raw_files": [
+        "/home/user/cornice-advisory/arc-loop/ledger/raw/2026-11-28_b2b_services_spend_1.md",
+        "/home/user/cornice-advisory/arc-loop/ledger/raw/2026-11-28_b2b_services_spend_2.md",
+        "/home/user/cornice-advisory/arc-loop/ledger/raw/2026-11-28_b2b_services_spend_3.md"
+      ]
+    },
+    {
+      "lens": "tech_adoption",
+      "headline": "October 2026 technology-detection rankings flipped: GitHub displaced Google as the most-detected vendor (3,870 -> 14,195 companies, +267% YoY) while SMB web-presence and marketing tools (Squarespace, Elementor, HubSpot, Mailchimp, OneTrust) surged into the top 25 and job-posting-detected incumbents (Google -59%, Cloudflare -53%, Microsoft -61%, OpenAI -74%, Zoho -76%) roughly halved; the top-25 total fell 24%, so this is a detection-mix shift that must be verified before anyone trades on it.",
+      "signals": [
+        {
+          "entity": "Top-25 service-brand aggregate (Customer Count by Company)",
+          "entity_type": "aggregate",
+          "metric": "Customer Count by Company, sum of top-25 service brands",
+          "direction": "down",
+          "magnitude": -0.24,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "Top-25 total fell from 72,647 (Oct 2025) to 55,224 (Oct 2026), -24.0% YoY, and 13 of the 25 names turned over: job-posting-skill vendors (KnowBe4, Miro, SAP, 1Password, Jamf, Smartsheet, MongoDB, Twilio, Autodesk, Canva, Namecheap, WhatsApp, Yandex) dropped out while website-tag vendors (Squarespace, Twitter, Bing, HubSpot, YouTube, OpenTable, OneTrust, Mailchimp, Designmodo, Magnite, The Trade Desk, Duda, BidSwitch) entered; #25 cutoff fell from 386 to 233.",
+          "why_it_matters": "Absolute YoY on this insight is unreliable this month (likely a website-vs-job-posting source-mix change or incomplete T+30-day backfill), so operators should read within-category relative moves and share shifts, not raw declines, and re-check the October bucket after the next refresh.",
+          "confidence": 0.7,
+          "carc_ids": [
+            17610
+          ]
+        },
+        {
+          "entity": "GitHub",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 2.668,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "3,870 companies detected in Oct 2025 -> 14,195 in Oct 2026 (+266.8% YoY); rank 4 -> 1; share of top-25 total 5.3% -> 25.7% (+20.4 pts).",
+          "why_it_matters": "GitHub became the single most-detected technology across company websites and job posts, consistent with developer tooling becoming a default footprint for ordinary companies; a wedge for B2B products that attach to GitHub (code review, security, AI coding, docs), but the jump is too large to trust without checking the detection-mix shift.",
+          "confidence": 0.4,
+          "carc_ids": [
+            57254
+          ]
+        },
+        {
+          "entity": "Google",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.586,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "29,981 -> 12,417 companies (-58.6% YoY); lost #1 to GitHub (rank 1 -> 2); share of top-25 total 41.3% -> 22.5% (-18.8 pts).",
+          "why_it_matters": "Google's detected footprint (Analytics, Tag Manager, Workspace, Cloud skills) shrank in share more than any other incumbent, which if real means GA4/GTM alternatives and privacy-driven tag removal are eroding the default SMB stack, but most of the drop is probably a job-posting detection artifact.",
+          "confidence": 0.4,
+          "carc_ids": [
+            11262
+          ]
+        },
+        {
+          "entity": "Cloudflare",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.532,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "13,913 -> 6,515 companies (-53.2% YoY); rank 2 -> 3; share 19.2% -> 11.8% (-7.4 pts).",
+          "why_it_matters": "Even infrastructure defaults like Cloudflare lost half their detected customers in the October bucket, which bounds how much of the whole-table decline is vendor-specific versus panel mechanics; treat vendor-level declines of 50-60% as the panel baseline, not churn.",
+          "confidence": 0.4,
+          "carc_ids": [
+            55855
+          ]
+        },
+        {
+          "entity": "Microsoft",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.607,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "6,502 -> 2,558 companies (-60.7% YoY); rank 3 -> 5; share 9.0% -> 4.6% (-4.3 pts).",
+          "why_it_matters": "Microsoft's detections are heavily job-posting based (Azure, Dynamics, M365 skills), so its decline tracks the suspected job-feed shortfall; if confirmed as real it would be the biggest incumbent-loss signal in the SMB stack.",
+          "confidence": 0.35,
+          "carc_ids": [
+            16985
+          ]
+        },
+        {
+          "entity": "SquareSpace",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 10.912,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "Not in the Oct 2025 top 25 (so <=386 companies) -> 4,598 in Oct 2026, rank 4; minimum YoY +1,091% (lower bound from the cutoff), share of top-25 total 8.3%.",
+          "why_it_matters": "Squarespace is now the fourth most-detected technology on company websites, a huge relative gain among SMB website builders; agencies, templates, plugins, and services sold into Squarespace sites have a fast-growing installed base to capture.",
+          "confidence": 0.45,
+          "carc_ids": [
+            24336
+          ]
+        },
+        {
+          "entity": "Elementor",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 1.77,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "880 -> 2,438 companies (+177.0% YoY); rank 11 -> 6; share 1.2% -> 4.4% (+3.2 pts).",
+          "why_it_matters": "WordPress/Elementor page-builder adoption nearly tripled against a shrinking table, so the WordPress SMB ecosystem (hosting, maintenance, speed, conversion plugins) is a growing B2B pond with easy customer capture via site detection.",
+          "confidence": 0.45,
+          "carc_ids": [
+            37002
+          ]
+        },
+        {
+          "entity": "Wix.com",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.643,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "858 -> 306 companies (-64.3% YoY); rank 12 -> 21; share 1.2% -> 0.6% (-0.6 pts), while fellow website builders Squarespace (entered at rank 4, 4,598), Elementor (+177%) and Duda (entered at rank 24, 243) all rose in the same website-detected cohort.",
+          "why_it_matters": "Within the one cohort where the detection-mix caveat is weakest (all website tags), Wix is the outlier loser, pointing to SMB site builds migrating to Squarespace and WordPress/Elementor; a migration-services or Wix-retention opportunity.",
+          "confidence": 0.4,
+          "carc_ids": [
+            54791,
+            56603
+          ]
+        },
+        {
+          "entity": "Hubspot",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 1.044,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "Not in the Oct 2025 top 25 (<=386) -> 789 companies in Oct 2026, rank 11 (minimum YoY +104%); Mailchimp likewise entered at rank 17 with 524 (minimum YoY +36%).",
+          "why_it_matters": "SMB marketing/CRM tracking tags (HubSpot, Mailchimp) more than doubled their detected installed base while the table shrank, so HubSpot-ecosystem services, integrations, and AI add-ons have a growing, easily identifiable buyer list.",
+          "confidence": 0.45,
+          "carc_ids": [
+            57434,
+            56578
+          ]
+        },
+        {
+          "entity": "Zoho",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.757,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "1,290 -> 313 companies (-75.7% YoY); rank 8 -> 20; share 1.8% -> 0.6% (-1.2 pts), the opposite direction from HubSpot (+104% minimum) and Mailchimp (+36% minimum).",
+          "why_it_matters": "If even partly real, SMB CRM share is consolidating toward HubSpot and away from Zoho, which matters for anyone choosing which CRM ecosystem to build integrations or services for; Zoho detections are job-posting heavy so the magnitude is suspect.",
+          "confidence": 0.3,
+          "carc_ids": [
+            57898
+          ]
+        },
+        {
+          "entity": "Facebook",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 0.641,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "1,238 -> 2,031 companies (+64.1% YoY); rank 9 -> 7; share 1.7% -> 3.7% (+2.0 pts).",
+          "why_it_matters": "Meta pixel/SDK detection grew while most incumbents fell, so paid social remains a default acquisition channel SMBs are instrumenting; ad-ops and creative services for Meta keep a growing addressable base.",
+          "confidence": 0.4,
+          "carc_ids": [
+            9245
+          ]
+        },
+        {
+          "entity": "OneTrust",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 0.446,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "Not in the Oct 2025 top 25 (<=386) -> 558 companies in Oct 2026, rank 16 (minimum YoY +45%).",
+          "why_it_matters": "Consent-management/privacy banners entered the top 25 of detected technologies, evidence that compliance tooling is becoming standard on company websites, a B2B category with regulatory tailwind and simple detection-based prospecting.",
+          "confidence": 0.4,
+          "carc_ids": [
+            69478
+          ]
+        },
+        {
+          "entity": "OpenAI",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.741,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "1,534 -> 398 companies (-74.1% YoY); rank 7 -> 19; share 2.1% -> 0.7% (-1.4 pts); no other AI-native vendor (Claude AI, Cursor, Lovable, Replit, LangChain, Hugging Face, Midjourney) appears in either top 25, i.e. each was <=386 in Oct 2025 and <=233 in Oct 2026.",
+          "why_it_matters": "OpenAI is the only AI vendor with a top-25 detection footprint and its count collapsed in the October bucket, almost certainly because OpenAI-API mentions in job postings are undercounted this month rather than companies dropping it; the real takeaway is that AI-native tools still have a small detected installed base relative to web/infra incumbents, so the AI adoption wave is not yet visible at the firmographic layer.",
+          "confidence": 0.25,
+          "carc_ids": [
+            57227,
+            57232,
+            60763,
+            60812,
+            60773,
+            59120,
+            59118,
+            57241
+          ]
+        },
+        {
+          "entity": "KnowBe4 and job-posting-detected IT/SaaS cohort (Miro, 1Password, Jamf, Smartsheet, Canva, MongoDB, Twilio, Autodesk, SAP)",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "down",
+          "magnitude": -0.783,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "All fell out of the top 25 (below the 233 cutoff) from Oct 2025 levels of KnowBe4 1,073 (at least -78%), Miro 690 (at least -66%), SAP 533 (-56%), 1Password 526 (-56%), Jamf 470 (-50%), Canva 427 (-45%), Smartsheet 397 (-41%), MongoDB 391 (-40%), Autodesk 390 (-40%), Twilio 386 (-40%).",
+          "why_it_matters": "The entire cohort of tools normally detected through job descriptions dropped out together, which is the strongest evidence that the October 2026 bucket under-represents job-posting detections; any thesis about SMB security-training or collaboration-tool churn must wait for the backfilled month.",
+          "confidence": 0.35,
+          "carc_ids": [
+            69493,
+            57688,
+            57936,
+            61023,
+            23725,
+            33911,
+            70525,
+            53275,
+            2688,
+            49213
+          ]
+        },
+        {
+          "entity": "Twitter, Bing and YouTube embeds/tags",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 2.383,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "None were in the Oct 2025 top 25 (<=386); in Oct 2026 Twitter 1,306 (rank 8, minimum YoY +238%), Bing 1,184 (rank 9, minimum +207%), YouTube 769 (rank 12, minimum +99%).",
+          "why_it_matters": "Microsoft Advertising/Bing UET tags more than tripling on company sites suggests SMBs are diversifying paid search beyond Google, a niche for agencies and tooling that specialize in Bing/Microsoft Ads; Twitter and YouTube embeds rising point to content distribution being wired into company sites.",
+          "confidence": 0.35,
+          "carc_ids": [
+            27341,
+            57256,
+            29781
+          ]
+        },
+        {
+          "entity": "OpenTable",
+          "entity_type": "service",
+          "metric": "Customer Count by Company",
+          "direction": "up",
+          "magnitude": 0.518,
+          "magnitude_kind": "yoy",
+          "period": "2026-10",
+          "baseline_period": "2025-10",
+          "evidence": "Not in the Oct 2025 top 25 (<=386) -> 586 companies in Oct 2026, rank 15 (minimum YoY +52%).",
+          "why_it_matters": "A restaurant reservation widget entering the top 25 of all detected technologies shows restaurant SMBs digitizing their front door; a vertical where detection-based prospecting (sites with OpenTable but without X) yields a clean B2B target list.",
+          "confidence": 0.4,
+          "carc_ids": [
+            19206
+          ]
+        }
+      ],
+      "billed_calls": [
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 service brands by total Customer Count by Company during October 2026. -> insight 17610, entities * (service), ww, 2026-10-01..2026-10-31",
+          "price_usd": 4.99,
+          "rows": 25,
+          "last_data_refresh": "2026-11-23T11:21:38",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 service brands by total Customer Count by Company during October 2025. -> insight 17610, entities * (service), ww, 2025-10-01..2025-10-31",
+          "price_usd": 4.99,
+          "rows": 25,
+          "last_data_refresh": "2026-11-23T11:21:38",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 service brands by total Customer Count by Company during October 2024. -> MISROUTED to insight 580 'Total Number of Customers' (US card panel, loyal shopper), entities * (service), us, 2024-10-01..2024-10-31; unusable for this lens",
+          "price_usd": 4.99,
+          "rows": 25,
+          "last_data_refresh": "2026-10-30T17:41:12",
+          "misroute": true
+        }
+      ],
+      "total_spend_usd": 14.97,
+      "data_gaps": [
+        "October 2024 ranking was not obtained: the identical phrasing that routed correctly for Oct 2026 and Oct 2025 misrouted for Oct 2024 to insight 580 (card-panel Total Number of Customers), consuming the third billed call; therefore no acceleration (yoy minus prior yoy) and no two-year baseline for any technology.",
+        "No monthly time series for AI-native vendors (Claude AI 57232, Cursor 60763, Lovable 60812, Replit 60773, LangChain 59120, Hugging Face 59118, Midjourney 57241): discover_frameworks validated all of them for insight 17610 (ww, month, max_date 2026-10-31) but the budget was exhausted before a framework_to_insight call; only known bound is that each was <=386 in Oct 2025 and <=233 in Oct 2026.",
+        "The insight has no source dimension separating website detections from job-posting detections, and Carbon Arc docs search returned nothing on backfill; the inferred detection-mix shift (top-25 total -24%, 13/25 turnover, job-posting-skill vendors out, website-tag vendors in) cannot be confirmed from the data purchased.",
+        "Cannot confirm the October 2026 bucket is fully backfilled: the data library states lag T+30 days and last_updated 2026-11-23, only 23 days after month end, so the latest complete month may still be filling in.",
+        "Customer Count by Company is summed across every detected technology under a brand (2,663 technologies for Google), so a company using several of one vendor's products is counted several times; no per-technology drill-down (detected_technology_name filter) was purchased.",
+        "For the 13 entrants and 13 dropouts only bounded growth is known (cutoffs 386 in Oct 2025 and 233 in Oct 2026); ad-tech entrants Magnite, The Trade Desk, BidSwitch and Duda/Designmodo entered only because the cutoff fell, so no growth claim is possible for them.",
+        "Only the service representation was ranked; product (Apple, Dell, HP, Intel...) and company (Alphabet, Microsoft Corp, Anthropic...) representations were enumerated but not bought.",
+        "Location resolution is worldwide only (ww); no US-only cut exists for this insight."
+      ],
+      "raw_files": [
+        "arc-loop/ledger/raw/2026-11-28_tech_adoption_1.md",
+        "arc-loop/ledger/raw/2026-11-28_tech_adoption_2.md",
+        "arc-loop/ledger/raw/2026-11-28_tech_adoption_3.md"
+      ]
+    },
+    {
+      "lens": "smb_workforce_macro",
+      "headline": "In the Paychex-based SMB payroll panel the Number of Employers is down 9.5% YoY in Q3 2026 (6,847 vs 7,564) and down 32.5% from Q3 2023, while Worker Count is down only 4.6% YoY (52,156 vs 54,678) and 9% from Q3 2023, so the shrinkage is concentrated in employer count (workers per employer up 35% to 7.6) and looks mostly like attrition of the smallest firms; but the employer decline is now decelerating sharply (+11.3 pts) while worker-count declines are accelerating for a fourth straight quarter, meaning surviving small employers are now trimming headcount rather than disappearing.",
+      "signals": [
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Number of Employers (insight 3738, quarterly mean, us)",
+          "direction": "down",
+          "magnitude": -0.0948,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Q3 2026 employer count 6,847.02 vs 7,563.84 in Q3 2025 = -9.48% YoY; sequential Q3 vs Q2 2026 -1.44%; last complete period Q3 2026, data refreshed 2026-11-23.",
+          "why_it_matters": "Fewer paying small employers in a payroll panel means a shrinking addressable base for anyone selling per-employer SMB tools; growth has to come from share, not market expansion.",
+          "confidence": 0.6,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Number of Employers (insight 3738) \u2014 YoY acceleration",
+          "direction": "up",
+          "magnitude": 0.113,
+          "magnitude_kind": "accel",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "YoY improved from -20.77% in Q3 2025 (7,564 vs 9,547) to -9.48% in Q3 2026 (6,847 vs 7,564), an acceleration of +11.3 points; YoY had bottomed at -24.54% in Q4 2025 and has improved three quarters running (-22.75%, -19.11%, -9.48%).",
+          "why_it_matters": "The worst of the employer-count collapse appears to be behind the panel, so the SMB employer base is stabilizing rather than still falling off a cliff \u2014 a better entry window for SMB-facing B2B products than any time since 2024.",
+          "confidence": 0.6,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Number of Employers (insight 3738) \u2014 3-year drawdown",
+          "direction": "down",
+          "magnitude": -0.3255,
+          "magnitude_kind": "level",
+          "period": "2026-09-30",
+          "baseline_period": "2023-09-30",
+          "evidence": "Employer count 6,847.02 in Q3 2026 vs 10,150.8 in Q3 2023 = -32.55% (and -31.89% vs Q3 2022's 10,052.4); series peaked at 10,161.5 in Q4 2022 and troughed at 6,847.02 in Q3 2026.",
+          "why_it_matters": "A one-third fall in employers over three years is far beyond any plausible macro reading (official establishment counts are not down a third), so it is largely panel composition \u2014 the smallest employers dropping out of the payroll panel \u2014 which is itself a warning that micro-business (<5 employee) customers churn hard.",
+          "confidence": 0.5,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Worker Count (insight 3739, quarterly mean, us)",
+          "direction": "down",
+          "magnitude": -0.0461,
+          "magnitude_kind": "yoy",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Q3 2026 worker count 52,156.2 vs 54,678.0 in Q3 2025 = -4.61% YoY; sequential Q3 vs Q2 2026 -2.38%; down 8.96% from the Q3 2023 level of 57,291.5 and below the Q4 2023 peak of 57,664.1.",
+          "why_it_matters": "SMB headcount in the panel is contracting at a mid-single-digit pace, so per-seat pricing to small employers faces shrinking seat counts and wage-bill-linked revenue (payroll, benefits, PEO) faces a volume headwind.",
+          "confidence": 0.65,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Worker Count (insight 3739) \u2014 YoY acceleration",
+          "direction": "down",
+          "magnitude": -0.0235,
+          "magnitude_kind": "accel",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Worker-count YoY worsened from -2.26% (Q3 2025) to -4.61% (Q3 2026), -2.35 points; it has deteriorated four consecutive quarters: -3.14% Q4 2025, -3.43% Q1 2026, -3.88% Q2 2026, -4.61% Q3 2026.",
+          "why_it_matters": "Unlike the employer series, the worker series is getting worse, not better \u2014 surviving small employers are shedding staff, which favors labor-substituting automation and AI tooling pitched as replacing a hire rather than tooling that scales with headcount.",
+          "confidence": 0.65,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Workers per Employer (derived: 3739 / 3738)",
+          "direction": "up",
+          "magnitude": 0.3497,
+          "magnitude_kind": "level",
+          "period": "2026-09-30",
+          "baseline_period": "2023-09-30",
+          "evidence": "Average workers per panel employer rose from 5.64 (Q3 2023) and 5.86 (Q3 2024) to 7.23 (Q3 2025) and 7.62 (Q3 2026), +35% over three years; YoY +5.37% in Q3 2026 after +23.36% in Q3 2025.",
+          "why_it_matters": "The panel's surviving employer is materially larger than three years ago \u2014 the micro-employer tail has thinned \u2014 so the practical SMB buyer today is a 7-10 person firm, not a 2-3 person one, which changes what workflow pain and price point to target.",
+          "confidence": 0.55,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Workers per Employer (derived) \u2014 YoY acceleration / plateau",
+          "direction": "down",
+          "magnitude": -0.18,
+          "magnitude_kind": "accel",
+          "period": "2026-09-30",
+          "baseline_period": "2025-09-30",
+          "evidence": "Ratio YoY fell from +23.36% (Q3 2025) to +5.37% (Q3 2026), -18.0 points; the level has been flat for four quarters (7.71 Q4 2025, 7.66 Q1 2026, 7.69 Q2 2026, 7.62 Q3 2026) after climbing every quarter from Q1 2023 to Q4 2025.",
+          "why_it_matters": "The composition shift (loss of micro-employers) has stopped, so from here the panel's movements should read as genuine SMB employment dynamics rather than panel reshuffling \u2014 the series becomes usable as a real-time small-business labor gauge again.",
+          "confidence": 0.55,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Number of Employers (insight 3738) \u2014 YoY sign flip / formation stall",
+          "direction": "flip",
+          "magnitude": -0.0041,
+          "magnitude_kind": "yoy",
+          "period": "2023-12-31",
+          "baseline_period": "2022-12-31",
+          "evidence": "Employer-count YoY was last positive in Q3 2023 (+0.98%, 10,150.8 vs 10,052.4), flipped to -0.41% in Q4 2023 (10,119.8 vs 10,161.5) and has been negative for 12 consecutive quarters since, deepening to -5.95% by Q3 2024 and -20.77% by Q3 2025.",
+          "why_it_matters": "The small-business formation thesis is not supported in this panel: net employer growth stalled at end-2023 and never recovered, so an operator should not underwrite a plan on a rising count of new small employers to sell to.",
+          "confidence": 0.6,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Worker Count (insight 3739) \u2014 YoY sign flip",
+          "direction": "flip",
+          "magnitude": -0.0235,
+          "magnitude_kind": "yoy",
+          "period": "2024-09-30",
+          "baseline_period": "2023-09-30",
+          "evidence": "Worker-count YoY went from +2.49% (Q3 2023) and +0.09% (Q2 2024) to -2.35% in Q3 2024 (55,944.4 vs 57,291.5) and has stayed negative for 9 consecutive quarters, reaching -4.61% in Q3 2026.",
+          "why_it_matters": "SMB headcount growth turned negative a full year after employer growth did and has not recovered, confirming a two-stage squeeze: first the smallest firms exit, then remaining firms cut staff.",
+          "confidence": 0.65,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Number of Employers vs Worker Count \u2014 Q3 2025 one-quarter step change (QoQ)",
+          "direction": "down",
+          "magnitude": -0.1193,
+          "magnitude_kind": "level",
+          "period": "2025-09-30",
+          "baseline_period": "2025-06-30",
+          "evidence": "Employer count fell 11.93% in a single quarter (8,588.42 in Q2 2025 to 7,563.84 in Q3 2025) while worker count fell only 1.63% (55,583.7 to 54,678.0); the ratio jumped 11.7% QoQ to 7.23 \u2014 the largest single-quarter move in the series.",
+          "why_it_matters": "A step this concentrated in employer count with almost no worker effect is the signature of very small employers leaving the panel en masse (panel event or micro-firm closures), so any trend analysis of this panel should be split at Q3 2025 and the -20% to -25% YoY prints of late 2025 should not be read as a real-economy collapse.",
+          "confidence": 0.6,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Workers per Employer (derived) \u2014 2026 rotation from employer attrition to headcount trimming",
+          "direction": "flip",
+          "magnitude": -0.012,
+          "magnitude_kind": "level",
+          "period": "2026-09-30",
+          "baseline_period": "2025-12-31",
+          "evidence": "After rising every quarter for 11 quarters, the ratio has edged down 1.2% from its Q4 2025 peak (7.71 to 7.62); in 2026 sequential worker-count changes have exceeded employer-count changes each quarter (Q1: workers -2.98% vs employers -2.35%; Q2: +1.28% vs +0.89%; Q3: -2.38% vs -1.44%).",
+          "why_it_matters": "The shrinkage has rotated from 'employers disappearing' to 'surviving employers cutting staff', which is the environment where SMB owners buy tools that let them run the same business with one fewer person \u2014 a direct B2B wedge for AI-enabled back-office, scheduling and admin products.",
+          "confidence": 0.5,
+          "carc_ids": [
+            96
+          ]
+        },
+        {
+          "entity": "United States of America \u2014 SMB Workforce panel (Paychex)",
+          "entity_type": "country",
+          "metric": "Number of Employers and Worker Count \u2014 Q1 seasonal dip (Q1 vs prior Q4)",
+          "direction": "qualitative",
+          "magnitude": -0.0235,
+          "magnitude_kind": "level",
+          "period": "2026-03-31",
+          "baseline_period": "2025-12-31",
+          "evidence": "Employer count dips every Q1 vs the prior Q4: -3.66% (Q1 2023), -3.96% (Q1 2024), -4.62% (Q1 2025), -2.35% (Q1 2026); workers dip too: -4.77%, -3.75%, -2.68%, -2.98%; Q2 then recovers (+0.89% employers, +1.28% workers in Q2 2026).",
+          "why_it_matters": "Q1 is the structural churn and renewal season in the SMB payroll base, so SMB-facing vendors should expect January-March logo loss and time retention offers and winback campaigns for Q4-Q1, while the unusually mild Q1 2026 employer dip (-2.35%, best in the series) supports the stabilization read.",
+          "confidence": 0.75,
+          "carc_ids": [
+            96
+          ]
+        }
+      ],
+      "billed_calls": [
+        {
+          "tool": "framework_to_insight",
+          "question_or_params": "entities=[{carc_id:96, representation:country}] insight_id=3738 (Number of Employers, SMB Workforce core panel) location_resolution=us date_resolution=quarter start_date=2022-01-01 end_date=2026-09-30 aggregate=mean, no other filters; Entities line 'United States of America (country)', Insights line 'Number of Employers' (verified)",
+          "price_usd": 6.939576,
+          "rows": 19,
+          "last_data_refresh": "2026-11-23T21:53:43",
+          "misroute": false
+        },
+        {
+          "tool": "framework_to_insight",
+          "question_or_params": "entities=[{carc_id:96, representation:country}] insight_id=3739 (Worker Count, SMB Workforce core panel) location_resolution=us date_resolution=quarter start_date=2022-01-01 end_date=2026-09-30 aggregate=mean, no other filters; Entities line 'United States of America (country)', Insights line 'Worker Count' (verified)",
+          "price_usd": 6.939576,
+          "rows": 19,
+          "last_data_refresh": "2026-11-23T21:53:43",
+          "misroute": false
+        }
+      ],
+      "total_spend_usd": 13.879152,
+      "data_gaps": [
+        "Average Net Salary (insight 3741) not bought \u2014 the 2-call hard budget was consumed by 3738 and 3739, so the wage-pressure leg of the lens is unmeasured; discover_frameworks confirmed it builds (us/quarter/mean, max_date 2026-11-23) for a future round.",
+        "Average Tenure (insight 3740) not bought for the same budget reason; also confirmed buildable.",
+        "No NAICS, employee_type (Full/Part Time/Seasonal) or active_worker breakdown \u2014 dimension filters are forbidden by the cost rule (a naics_2 filter was previously priced at 37,320 tokens), so sector-level formation and the full-time vs part-time mix behind the headcount decline are unknown.",
+        "No sub-national view (state/CBSA/zip resolutions forbidden by cost rule); the tearsheet notes the panel over-represents NY, MA, CA and under-represents TX, IL, AL, IA, so the national mean is geographically skewed.",
+        "Level interpretation caveat: the only supported aggregate is mean, and the us-resolution values (~7-10k employers, ~52-58k workers) are far below the tearsheet's 'hundreds of thousands of employers', so the series is a mean over the panel's dimension rows, not a true total; a -32.5% three-year employer decline is implausible as a real-economy figure and is treated as panel composition (micro-firm attrition, consistent with the tearsheet's '<5 employee undersampling' bias note).",
+        "No external benchmark (BLS BED establishment births/deaths, Census Business Formation Statistics) was pulled to separate panel attrition from genuine small-business formation trends \u2014 outside this lens's Carbon Arc scope; recommend a free check in the verify round.",
+        "Price calibration: each 19-quarter single-entity call cost $6.94, not the $4.99 observed for <=12-period calls, so the 2022-01-01 start date pushed both calls into a higher tier; a 2024-01-01 start would have saved ~$3.90 total.",
+        "Q4 2026 (partial, data to 2026-11-23) was deliberately excluded via end_date 2026-09-30, so the latest complete period used is Q3 2026."
+      ],
+      "raw_files": [
+        "arc-loop/ledger/raw/2026-11-28_smb_workforce_macro_1.md",
+        "arc-loop/ledger/raw/2026-11-28_smb_workforce_macro_2.md",
+        "arc-loop/ledger/raw/2026-11-28_smb_workforce_macro_derived_workers_per_employer.md"
+      ]
+    },
+    {
+      "lens": "narrative_archive",
+      "headline": "2025-2026 earnings calls show the AI displacement front line is the BPO/contact-center and SMB practice-admin labor budget: IBEX is beating multibillion-dollar BPO peers with Sierra AI agents (>40% resolution, CSAT 4.7 vs the legacy human-agent vendor), Genpact has >$1B of 2026 agentic TCV priced off headcount, Weave is pulling dental/medical front-desk labor spend into software, and Mastercard cut support resources 20% \u2014 while Concentrix insists outsourcing headcount \"has not materially changed yet.\"",
+      "signals": [
+        {
+          "entity": "IBEX (IBEX Limited) / legacy BPO human-agent contracts",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "FY Q4 2026 earnings call, 2026-09-10",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "IBEX, 2026-09-10 call: with Sierra AI it 'led with our AI solution, not traditional BPO' at BJ's Wholesale, hitting >40% resolution and CSAT >4.7/5.0, 'exceeding the human agent scores delivered by the client's legacy BPO vendor', and won Philippine Airlines over 'a traditional multibillion-dollar BPO peer', calling it 'BPO 3.0'.",
+          "why_it_matters": "Mid-market retail and travel buyers are actively re-bidding tier-1 support against AI agents; a small AI-native CX shop can sell per-resolution agentic support that undercuts incumbent human-agent BPO contracts.",
+          "confidence": 0.7,
+          "carc_ids": [
+            67454,
+            2482
+          ]
+        },
+        {
+          "entity": "Third-party language translation service bureaus",
+          "entity_type": "service_category",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "FY Q4 2026 earnings call, 2026-09-10",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "IBEX, 2026-09-10: its WaveIX 'AI Translate' 'displaces ... third party language translation service bureaus', eliminating separate language-translation agents; 'AI Automate' handles '100% of the automated support' for low-complexity call types.",
+          "why_it_matters": "Translation/localization bureaus are a named casualty inside the contact-center stack; an operator can sell a real-time AI translation layer to BPOs or multilingual support teams at a fraction of bureau pricing.",
+          "confidence": 0.6,
+          "carc_ids": [
+            67454
+          ]
+        },
+        {
+          "entity": "Genpact",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Genpact management: shift to 'agentic operations' with AgentIQ bookings on track to exceed '$1 billion in total contract value just in 2026' delivered 'through a commercial model that is not tied to headcount'; CEO: 'a company that scales revenue with less headcount'.",
+          "why_it_matters": "Large enterprises are now budgeting >$1B with one vendor for agentic finance/ops work on outcome-based pricing, validating non-headcount pricing for small AI shops selling into F&A and order-to-cash operations.",
+          "confidence": 0.55,
+          "carc_ids": [
+            22423
+          ]
+        },
+        {
+          "entity": "Healthcare practice front-desk / administrative staffing and call centers (Weave)",
+          "entity_type": "service_category",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Weave management: AI receptionists capture 'share of wallet from the practice's labor budget historically allocated to administrative staff or call centers'; 'headcount reductions in a practice lead to even higher usage'; one customer books 'over 1200 appointments per month' via AI receptionist, work 'that would otherwise require full time front desk staff'.",
+          "why_it_matters": "SMB dental/medical/vet practices are paying for AI receptionists out of labor budget with clear ROI and short sales cycles, a buyer group with easy capture and a template replicable across other local-service verticals (HVAC, legal intake, salons).",
+          "confidence": 0.6,
+          "carc_ids": [
+            68149,
+            3316
+          ]
+        },
+        {
+          "entity": "Mastercard",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Mastercard management: 'Customer Service Assistant has enabled a 20% reduction in resources for our support team while significantly improving response times', plus a KYC AI screening agent addressing 'all the manual labor in the KYC space'.",
+          "why_it_matters": "A blue-chip is quantifying a 20% support-headcount cut and naming KYC manual review as the next target; compliance-ops (KYC/AML document review) automation is a sellable back-office wedge into fintechs and regional banks.",
+          "confidence": 0.55,
+          "carc_ids": [
+            64478
+          ]
+        },
+        {
+          "entity": "Korn Ferry (executive search / HR consulting)",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "FY Q1 2026 earnings call, 2025-09-09",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Korn Ferry CEO, 2025-09-09: gen AI is used 'as a way to get our head count down' and to 'take out some of the menial tasks that folks are doing today'; 'Will it have impact on our overall headcount? Absolutely.'",
+          "why_it_matters": "Professional-services firms are openly cutting research/analyst and admin headcount with gen AI, making them buyers of research-automation and candidate-sourcing tooling and signalling pressure on junior staffing in consulting and search.",
+          "confidence": 0.7,
+          "carc_ids": [
+            64855
+          ]
+        },
+        {
+          "entity": "Outsourced content moderation / trust & safety (TaskUs)",
+          "entity_type": "service_category",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "TaskUs management: 'as our largest social media clients invest in automating content moderation, we expect our trust and safety revenue to continue to decline year over year'.",
+          "why_it_matters": "A whole outsourced category is shrinking as buyers in-source AI moderation; the opportunity shifts to selling AI moderation QA, escalation and policy-tuning tooling to platforms, or to BPOs trying to defend the account.",
+          "confidence": 0.6,
+          "carc_ids": [
+            54689,
+            3152
+          ]
+        },
+        {
+          "entity": "DXC Technology / finance back-office process automation",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "DXC management: finance teams use 'agentic AI such as AI Foundry, UiPath, Robot and Copilot to transform our back office activities by automating manual and repetitive processes'; CEO: 'AI will impact every job ... including the CEO'.",
+          "why_it_matters": "Mid-market CFO organizations are standardising on Copilot/UiPath-style agents for F&A back office, creating demand for low-cost implementation and agent-building services around those platforms.",
+          "confidence": 0.5,
+          "carc_ids": [
+            16671,
+            2219
+          ]
+        },
+        {
+          "entity": "Upwork / commodity freelance services",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Upwork management: AI is 'marginally a net headwind' as some freelance work is 'getting replaced with AI tools', while AI-related gross services volume is growing over 40% year over year.",
+          "why_it_matters": "Commodity freelance tasks (writing, basic design, data entry) are being replaced while AI-skilled services grow >40%; a solo operator should position in the AI-services layer rather than commodity gigs.",
+          "confidence": 0.55,
+          "carc_ids": [
+            64741,
+            686
+          ]
+        },
+        {
+          "entity": "Concentrix (BPO incumbent, contrarian view)",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "FY Q2 2025 earnings call, 2025-06-26",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Concentrix, 2025-06-26: headcount has 'not really materially changed yet' despite role-level efficiency gains of '5 to 40%'; skeptical of peers claiming '40% of our work is done by AI... but they are not decreasing their headcount'; cites Gartner/McKinsey/FT that outsourcing employment will 'actually increase over the next three years'.",
+          "why_it_matters": "Bear case on displacement timing: incumbents are not shrinking yet, so near-term money is in selling efficiency tooling to BPOs rather than betting on their collapse, and any displacement thesis should be stress-tested against this.",
+          "confidence": 0.7,
+          "carc_ids": [
+            64923
+          ]
+        },
+        {
+          "entity": "RingCentral / contact-center agent-assist",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "RingCentral management: AI reduces average handle time by '10 to 20%' in customer support using 'AI CX' with 'AI Agent Assistant' and 'AI Supervisor Assist'.",
+          "why_it_matters": "Agent-assist delivers only 10-20% AHT gains and is becoming table stakes in UCaaS; operators should sell full-resolution automation (the IBEX/Sierra model) rather than assist features to differentiate.",
+          "confidence": 0.5,
+          "carc_ids": [
+            64614
+          ]
+        },
+        {
+          "entity": "Infosys / enterprise process-landscape automation",
+          "entity_type": "company",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Infosys management: clients are moving 'from a use case based approach to an AI led transformational approach with AI agents playing a critical role', including a European client automating '70% of the process landscape'.",
+          "why_it_matters": "Enterprise IT-services buyers now fund process-wide agentic programs rather than pilots, opening sub-contracting demand for niche agent builders and process-mining specialists under the large SIs.",
+          "confidence": 0.5,
+          "carc_ids": [
+            64992
+          ]
+        },
+        {
+          "entity": "Legacy enterprise search / internal knowledge-base support (Upland Software)",
+          "entity_type": "service_category",
+          "metric": "narrative",
+          "direction": "qualitative",
+          "magnitude": 0,
+          "magnitude_kind": "narrative",
+          "period": "2025-2026 earnings calls",
+          "baseline_period": "n/a (narrative)",
+          "evidence": "Upland management: a Fortune 100 tech company adopted 'Right Answers as the foundation for an intelligent generative answer engine for all employees' specifically 'to reduce support costs and drive self service'; a pharma deal replaced 'a legacy enterprise search system' and was cited as 'cutting costs'.",
+          "why_it_matters": "Internal employee-support knowledge bases and legacy enterprise search are being swapped for gen-AI answer engines; a cheap RAG-based helpdesk product for mid-market IT/HR support is a direct, low-friction sell.",
+          "confidence": 0.5,
+          "carc_ids": [
+            68098
+          ]
+        }
+      ],
+      "billed_calls": [
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Q1 attempt 1 (TIMEOUT 60s, billing unknown): Across earnings call transcripts from 2025 and 2026, what do management teams say about using AI agents or generative AI to replace or reduce outsourced services, BPO, customer support, or back-office headcount? ...",
+          "price_usd": 0,
+          "rows": 0,
+          "last_data_refresh": "n/a (no result)",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Q1 attempt 2 (SUCCESS, narrative with citations): Across earnings call transcripts from 2025 and 2026, what do management teams say about using AI agents or generative AI to replace or reduce outsourced services, BPO, customer support, or back-office headcount? Name the companies, quote the key lines, and note which vendors or service categories they say are being cut.",
+          "price_usd": 100,
+          "rows": 12,
+          "last_data_refresh": "n/a (narrative; latest cited transcript 2026-09-10; metadata Daily Usage 468.16/2000, balance 1631.84)",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Q2 attempt 1 (TIMEOUT 60s, billing unknown): In recent 10-K risk factor sections, how do companies in staffing, professional services, advertising agencies, legal services, call centers and vertical SaaS describe the risk that AI disrupts their business model or pricing? ...",
+          "price_usd": 0,
+          "rows": 0,
+          "last_data_refresh": "n/a (no result)",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Q2 attempt 2 / retry (TIMEOUT 60s, billing unknown): same 10-K risk-factor question verbatim",
+          "price_usd": 0,
+          "rows": 0,
+          "last_data_refresh": "n/a (no result)",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Q3 attempt 1 (TIMEOUT 60s, billing unknown): Summarize the bull and bear investment theses in the archive about AI-native startups or AI products displacing incumbent software and services vendors: which incumbents are named as most exposed, which are seen as beneficiaries, and what evidence is cited?",
+          "price_usd": 0,
+          "rows": 0,
+          "last_data_refresh": "n/a (no result)",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Q3 attempt 2 / retry (TIMEOUT 60s, billing unknown): same bull/bear question verbatim",
+          "price_usd": 0,
+          "rows": 0,
+          "last_data_refresh": "n/a (no result)",
+          "misroute": false
+        }
+      ],
+      "total_spend_usd": 100,
+      "data_gaps": [
+        "Q2 (10-K risk-factor language from staffing, professional services, ad agencies, legal, call centers, vertical SaaS) returned no result: both the attempt and the single permitted retry hit the 60s MCP client timeout. Recommend splitting into one question per sector on a future run or raising the MCP timeout.",
+        "Q3 (bull/bear theses on AI-native displacement of incumbents; most-exposed vs beneficiaries) returned no result: both attempts timed out at 60s. The bull/bear archive is reachable only via text_to_insight narrative routing (search_insights surfaces only 13F holdings and analyst-rating news events), so there is no cheaper framework path.",
+        "Billing of the 5 timed-out text_to_insight attempts is unknown; no free tool exposes spend history and no later successful call returned a Daily Usage figure to diff against 468.16. Worst case is 5 x 100 units of unrecorded spend on top of the 100 recorded.",
+        "Price-unit uncertainty: the successful narrative call carried metadata price=100 while prior metric calls carried 4.99 (recorded by other scouts as USD). price_usd=100 here follows that convention but is unverified; if the unit is USD, narrative questions cost ~20x a metrics call and this lens should be budgeted accordingly.",
+        "Document entities (secfiling10k, transcript, bullbearargument) are not discoverable through search_entities by company name or theme, so archive coverage for a company or topic cannot be pre-validated for free before paying.",
+        "Only 3 of the 15 source documents behind Q1 were cited with company/date (IBEX 2026-09-10, Korn Ferry 2025-09-09, Concentrix 2025-06-26); quotes attributed to Genpact, DXC, Mastercard, Upland, Weave, TaskUs, Upwork, RingCentral and Infosys come from '12 other documents' without dated source lines, so their periods are recorded only as '2025-2026 earnings calls'.",
+        "No growth math was possible or applicable: the lens returned narrative text, not a numeric table, so momentum.py was not run and all magnitudes are 0 / narrative.",
+        "Wanted but could not safely buy: named-vendor terminations (which specific BPO/agency/software vendors were dropped for AI) \u2014 Q1 explicitly found none beyond service categories; and any quantified spend or headcount figures from the 10-K side to corroborate the earnings-call claims."
+      ],
+      "raw_files": [
+        "/home/user/cornice-advisory/arc-loop/ledger/raw/2026-11-28_narrative_archive_1.md",
+        "/home/user/cornice-advisory/arc-loop/ledger/raw/2026-11-28_narrative_archive_2.md",
+        "/home/user/cornice-advisory/arc-loop/ledger/raw/2026-11-28_narrative_archive_3.md"
+      ]
+    },
+    {
+      "lens": "app_categories",
+      "headline": "US app installs are a shrinking market (total Q3 downloads -5.2% YoY to 1.08B, -5.7% over two years): the 2025 Software & Services install boom (+24.0%) flipped to -4.2% in Q3 2026, Media & Entertainment is down 27% in two years, Information Technology and Financial Services & Crypto flipped negative, and only Communication Services and grocery/staples retail are gaining share, so the consumer-app top-of-funnel is closing and the AI-assistant install land-grab has crested, favoring B2B tooling for incumbents fighting over a fixed installed base over new consumer app launches.",
+      "signals": [
+        {
+          "entity": "All app categories (sum of 16 sector-level categories)",
+          "entity_type": "aggregate",
+          "metric": "App Downloads (insight 259, CA0013 by App Category, US)",
+          "direction": "down",
+          "magnitude": -0.052,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Total US panel app downloads fell to 1,080.2M in Q3 2026 from 1,139.7M in Q3 2025 (-5.2% YoY) and 1,144.9M in Q3 2024 (-5.7% over two years); the prior YoY was -0.5%, so the decline accelerated by 4.8 points.",
+          "why_it_matters": "The whole consumer-app install funnel is shrinking, which raises customer acquisition cost for any new consumer app and supports the operator's preference for B2B plays that do not depend on winning fresh installs.",
+          "confidence": 0.8,
+          "carc_ids": [
+            273,
+            351,
+            73,
+            68,
+            346,
+            116,
+            897,
+            335,
+            347,
+            161,
+            343,
+            337,
+            246,
+            341,
+            1321
+          ]
+        },
+        {
+          "entity": "Software & Services",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "flip",
+          "magnitude": -0.283,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads were 188.0M in Q3 2024, surged +24.0% to 233.2M in Q3 2025 (overtaking Media & Entertainment for #1), then fell -4.2% to 223.3M in Q3 2026: a 28.3-point deceleration and a growth-to-decline flip, while share edged up 0.21 points to 20.7% and the #1 rank held.",
+          "why_it_matters": "The 2025 wave of software and AI-assistant installs has crested at the category level; distribution for new software apps is now a retention and usage game, so launching another general-purpose assistant or wrapper that relies on install growth is a late bet, and the opportunity shifts to tools that monetize or retain the already-installed base.",
+          "confidence": 0.85,
+          "carc_ids": [
+            273
+          ]
+        },
+        {
+          "entity": "Media & Entertainment",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "down",
+          "magnitude": -0.135,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads fell from 260.3M (Q3 2024, #1) to 218.8M (Q3 2025, -15.9%) to 189.4M (Q3 2026, -13.5%), a -27.3% two-year collapse; the category lost the #1 rank to Software & Services in 2025 and its share dropped 1.67 points to 17.5%, the largest share loss of any category.",
+          "why_it_matters": "Consumer media and streaming app installs are saturating and consolidating into fewer apps, so a new consumer media app faces the steepest shrinking funnel in the set, while media incumbents fighting to re-engage an existing installed base are a live B2B customer pain.",
+          "confidence": 0.85,
+          "carc_ids": [
+            351
+          ]
+        },
+        {
+          "entity": "Information Technology",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "flip",
+          "magnitude": -0.117,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads went 84.2M (Q3 2024) to 90.6M (Q3 2025, +7.7%) to 80.0M (Q3 2026, -11.7%): a 19.3-point deceleration and sign flip; the category slipped from #6 to #7 behind Financial Services & Crypto and lost 0.54 points of share to 7.4%.",
+          "why_it_matters": "IT-category apps (utilities, browsers, scanners, VPNs, file tools) are being absorbed by OS features and AI assistants, so the single-purpose utility app, a classic quick-buck play, is now a declining bet.",
+          "confidence": 0.75,
+          "carc_ids": [
+            897
+          ]
+        },
+        {
+          "entity": "Financial Services & Crypto",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "flip",
+          "magnitude": -0.136,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads were 83.7M in Q3 2024, rose +8.0% to 90.3M in Q3 2025, then fell -5.7% to 85.2M in Q3 2026 (13.6-point deceleration, growth-to-decline flip); it moved up to #6 only because Information Technology fell faster, and share was flat at 7.9%.",
+          "why_it_matters": "Consumer fintech and crypto app acquisition cooled after the 2025 rally, so onboarding new retail finance users is getting more expensive just as the funnel shrinks; infrastructure and retention tooling sold to existing fintechs beats launching a new consumer finance app.",
+          "confidence": 0.75,
+          "carc_ids": [
+            116
+          ]
+        },
+        {
+          "entity": "Communication Services",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "flip",
+          "magnitude": 0.127,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads fell -10.7% from 139.3M (Q3 2024) to 124.4M (Q3 2025), then recovered +2.0% to 126.9M in Q3 2026: a 12.7-point acceleration and decline-to-growth flip; share rose 0.83 points to 11.7%, the largest share gain of any category, with rank held at #4; still -8.9% below Q3 2024.",
+          "why_it_matters": "Messaging, social and comms apps are the only large category where install demand is re-forming, suggesting new communication formats (AI-native messaging, niche social) are finding users while the rest of the market shrinks.",
+          "confidence": 0.7,
+          "carc_ids": [
+            68
+          ]
+        },
+        {
+          "entity": "Consumer Discretionary Retail",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "up",
+          "magnitude": 0.054,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads were 113.3M (Q3 2024), 105.4M (Q3 2025, -7.0%) and 103.6M (Q3 2026, -1.6%): the decline slowed by 5.4 points, share rose 0.35 points to 9.6% and rank held at #5; two-year change -8.5%.",
+          "why_it_matters": "Shopping-app install declines are flattening after the 2024-25 shakeout, so retail apps are stabilizing at a lower base rather than collapsing; a modest, not actionable-on-its-own, stabilization signal.",
+          "confidence": 0.6,
+          "carc_ids": [
+            346
+          ]
+        },
+        {
+          "entity": "Consumer Staples Retail",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "up",
+          "magnitude": 0.026,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads grew in both years: 35.5M (Q3 2024) to 37.5M (Q3 2025, +5.8%) to 38.5M (Q3 2026, +2.6%), +8.5% over two years against a -5.7% market; share rose 0.27 points to 3.6% and rank held at #9.",
+          "why_it_matters": "Grocery, pharmacy and club retail apps are the one sizable consumer install base still growing, so services that plug into grocers' apps (loyalty, retail media, fulfilment, in-app offers) ride a growing funnel while almost everything else shrinks.",
+          "confidence": 0.7,
+          "carc_ids": [
+            347
+          ]
+        },
+        {
+          "entity": "Insurance",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "down",
+          "magnitude": -0.119,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads rose +12.2% from 8.40M (Q3 2024) to 9.42M (Q3 2025) and then flattened at +0.3% to 9.45M in Q3 2026, an 11.9-point deceleration; rank held at #10 and share is 0.9%.",
+          "why_it_matters": "The 2025 insurance-app onboarding surge (digital claims, telematics, policy self-service) has stalled, so insurers have largely digitized their customer base and the pain has moved from acquisition to retention and claims automation.",
+          "confidence": 0.7,
+          "carc_ids": [
+            161
+          ]
+        },
+        {
+          "entity": "Automobiles & Components",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "down",
+          "magnitude": -0.182,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads jumped +21.0% from 5.73M (Q3 2024) to 6.93M (Q3 2025) and then slowed to +2.8% at 7.12M in Q3 2026, an 18.2-point deceleration; still +24.3% over two years and the category climbed from #12 to #11 in 2025 and held.",
+          "why_it_matters": "The connected-car and OEM app install wave has plateaued at a much larger base than in 2024, so aftermarket services layered onto automaker apps have a sizable but no-longer-growing audience.",
+          "confidence": 0.65,
+          "carc_ids": [
+            343
+          ]
+        },
+        {
+          "entity": "Real Estate",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "down",
+          "magnitude": -0.141,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads fell from 4.54M (Q3 2024) to 4.27M (Q3 2025, -5.9%) to 3.67M (Q3 2026, -14.1%), an 8.2-point deceleration and -19.2% over two years; rank held at #13.",
+          "why_it_matters": "Consumer proptech installs are collapsing alongside frozen housing turnover, so a consumer real-estate app is a poor bet while agents and landlords facing fewer leads are a B2B customer with an acute lead-cost pain.",
+          "confidence": 0.7,
+          "carc_ids": [
+            246
+          ]
+        },
+        {
+          "entity": "Investment Firms",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "down",
+          "magnitude": -0.145,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads fell from 1.63M (Q3 2024) to 1.57M (Q3 2025, -3.6%) to 1.34M (Q3 2026, -14.5%), a 10.9-point deceleration and -17.5% over two years; rank held at #15.",
+          "why_it_matters": "Retail brokerage and asset-manager app acquisition is exhausted, so growth for investing platforms must come from wallet share of existing users rather than new installs; small base, treat as corroborating the fintech cool-down.",
+          "confidence": 0.6,
+          "carc_ids": [
+            1321
+          ]
+        },
+        {
+          "entity": "Household & Personal Products",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "flip",
+          "magnitude": -0.368,
+          "magnitude_kind": "accel",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads surged +30.6% from 1.82M (Q3 2024) to 2.38M (Q3 2025) and then fell -6.2% to 2.23M in Q3 2026, the sharpest deceleration in the set at 36.8 points; still +22.5% over two years, rank held at #14.",
+          "why_it_matters": "CPG brands' direct-to-consumer app push in 2025 has reversed, a reminder that brand-owned consumer apps are not a durable channel and that selling 'build your own app' to CPG brands is a shrinking pitch; small base lowers confidence.",
+          "confidence": 0.55,
+          "carc_ids": [
+            341
+          ]
+        },
+        {
+          "entity": "Food, Beverage & Tobacco",
+          "entity_type": "category",
+          "metric": "App Downloads (insight 259, US)",
+          "direction": "down",
+          "magnitude": -0.065,
+          "magnitude_kind": "yoy",
+          "period": "Q3 2026 (2026-07-01..2026-09-30)",
+          "baseline_period": "Q3 2025 (2025-07-01..2025-09-30)",
+          "evidence": "Downloads fell from 6.28M (Q3 2024) to 6.10M (Q3 2025, -2.9%) to 5.70M (Q3 2026, -6.5%), -9.2% over two years with a 3.6-point deceleration; the category slipped from #11 to #12 behind Automobiles & Components in 2025.",
+          "why_it_matters": "Restaurant and food-brand loyalty apps are in slow install decline as ordering consolidates into aggregators and OS or AI layers, so the standalone branded ordering app sold to restaurants is a weakening product.",
+          "confidence": 0.6,
+          "carc_ids": [
+            337
+          ]
+        }
+      ],
+      "billed_calls": [
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 categories by total app downloads in the United States during Q3 2026. (routed: entities * (category), insight 259 App Downloads, us, 2026-07-01..2026-09-30)",
+          "price_usd": 4.99,
+          "rows": 16,
+          "last_data_refresh": "2026-11-28T04:40:44",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 categories by total app downloads in the United States during Q3 2025. (routed: entities * (category), insight 259 App Downloads, us, 2025-07-01..2025-09-30)",
+          "price_usd": 4.99,
+          "rows": 16,
+          "last_data_refresh": "2026-11-28T04:40:44",
+          "misroute": false
+        },
+        {
+          "tool": "text_to_insight",
+          "question_or_params": "Top 25 categories by total app downloads in the United States during Q3 2024. (routed: entities * (category), insight 259 App Downloads, us, 2024-07-01..2024-09-30)",
+          "price_usd": 4.99,
+          "rows": 16,
+          "last_data_refresh": "2026-11-28T04:40:44",
+          "misroute": false
+        }
+      ],
+      "total_spend_usd": 14.97,
+      "data_gaps": [
+        "The category ranking resolves only to 16 sector-level categories (e.g. Software & Services, Media & Entertainment); sub-categories such as 916 Software, 239 Productivity, 1029 Personal Finance Software and 969 Application Software have App Downloads data per discover_frameworks (us, quarter, max_date 2026-11-26) but did not appear in the Top-25 ranking, so sub-category momentum (productivity vs AI assistants vs personal finance) was not purchased within the 3-call budget; a follow-up framework_to_insight batch of up to 4 such category ids would fill this.",
+        "No app-level or publisher-level breakdown of which apps drove the Software & Services 2025 surge and 2026 dip (would need CA0013 App Growth insights 34/521 or an app-entity ranking); the AI-assistant attribution is an inference from category composition, not measured.",
+        "No App Users (258) or App Sessions (257) bought, so an install decline cannot be separated from an engagement decline; installs falling could coincide with rising usage per app.",
+        "Only three single-quarter points (Q3 2024, Q3 2025, Q3 2026) were bought, so the intra-year path and exact turning point of the 2025 software install surge are not observable.",
+        "Consumer Staples (carc_id 74) returned 0 downloads in Q3 2026 (18,515 in Q3 2025, 44,270 in Q3 2024): a category-mapping artifact; excluded from signals.",
+        "Levels are counts from an opt-in panel of roughly 1M US users (iOS and Android), not market totals; only ratios (YoY, share, rank) should be used downstream.",
+        "Communication Services (68) and Consumer Services (73) are sector buckets whose app mix (messaging vs social vs telecom; travel vs gig vs delivery) is unknown at this grain, so the comms recovery signal cannot be attributed to a specific app type."
+      ],
+      "raw_files": [
+        "arc-loop/ledger/raw/2026-11-28_app_categories_1.md",
+        "arc-loop/ledger/raw/2026-11-28_app_categories_2.md",
+        "arc-loop/ledger/raw/2026-11-28_app_categories_3.md",
+        "arc-loop/ledger/raw/2026-11-28_app_categories_rank_2026-09-30.md",
+        "arc-loop/ledger/raw/2026-11-28_app_categories_rank_2025-09-30.md",
+        "arc-loop/ledger/raw/2026-11-28_app_categories_rank_2024-09-30.md"
+      ]
+    }
+  ]
+}
