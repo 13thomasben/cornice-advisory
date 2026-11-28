@@ -1,0 +1,118 @@
+"""
+Ledger plumbing for the Arc Loop.
+
+    python3 ledger_tools.py save-signals <run_date> <workflow_result.json>   # -> ledger/runs/<date>/signals.json (+ compact signals for round 2)
+    python3 ledger_tools.py save-theses  <run_date> <workflow_result.json>   # -> ledger/runs/<date>/theses.json
+    python3 ledger_tools.py goalseek     <run_date>                          # runs goal-seek on every researched thesis -> goalseek.json
+    python3 ledger_tools.py diff         <run_a> <run_b>                     # which signals appeared / flipped / accelerated between runs
+Stdlib only.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import goalseek as gs  # noqa: E402
+
+
+def runs_dir(run: str) -> str:
+    d = os.path.join(ROOT, "ledger", "runs", run)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def save_signals(run: str, src: str) -> None:
+    with open(src) as fh:
+        res = json.load(fh)
+    out = os.path.join(runs_dir(run), "signals.json")
+    with open(out, "w") as fh:
+        json.dump(res, fh, indent=2)
+    compact = []
+    for s in res.get("scouts", []):
+        for sig in s.get("signals", []):
+            compact.append({k: sig.get(k) for k in ("lens", "entity", "entity_type", "metric", "direction", "magnitude",
+                                                    "magnitude_kind", "period", "baseline_period", "evidence",
+                                                    "why_it_matters", "confidence")})
+    with open(os.path.join(runs_dir(run), "signals_compact.json"), "w") as fh:
+        json.dump(compact, fh)
+    heads = [{"lens": s["lens"], "headline": s.get("headline")} for s in res.get("scouts", [])]
+    with open(os.path.join(runs_dir(run), "headlines.json"), "w") as fh:
+        json.dump(heads, fh, indent=2)
+    print(f"saved {len(compact)} signals from {len(res.get('scouts', []))} scouts; spend ${res.get('total_spend_usd', 0):.2f}; failed: {res.get('failed_lenses')}")
+
+
+def save_theses(run: str, src: str) -> None:
+    with open(src) as fh:
+        res = json.load(fh)
+    out = os.path.join(runs_dir(run), "theses.json")
+    with open(out, "w") as fh:
+        json.dump(res, fh, indent=2)
+    print(f"saved {len(res.get('results', []))} researched theses; survivors: {res.get('survivors')}")
+
+
+def run_goalseek(run: str) -> None:
+    with open(os.path.join(runs_dir(run), "theses.json")) as fh:
+        th = json.load(fh)
+    out = []
+    for x in th.get("results", []):
+        t = x["thesis"]
+        params = (x.get("research") or {}).get("adjusted_params") or t["params"]
+        model = t["model"]
+        # keep only known keys, drop junk the agents may have added
+        params = {k: v for k, v in params.items() if k in gs.MODELS[model]}
+        goal = t["primary_goal"]
+        solve = goal["solve_for"] if goal["solve_for"] in gs.MODELS[model] else ("close_rate" if model == "deal" else "conversion")
+        try:
+            r = gs.goal_seek(model, params, solve, goal["metric"], float(goal["target"]))
+            d = r.to_dict()
+            d.pop("curve", None)
+            d["simulation"] = d["simulation"]["summary"] if d.get("simulation") else None
+            d["params_used"] = params
+            d["sensitivity_top3"] = [s["param"] for s in gs.sensitivity(model, params, goal["metric"])[:3]]
+        except Exception as e:  # noqa: BLE001
+            d = {"model": model, "variable": solve, "metric": goal["metric"], "target": goal["target"], "feasible": False,
+                 "solution": None, "achieved": None, "message": f"error: {e}", "params_used": params}
+        d["id"] = t["id"]
+        d["title"] = t["title"]
+        out.append(d)
+    with open(os.path.join(runs_dir(run), "goalseek.json"), "w") as fh:
+        json.dump(out, fh, indent=2)
+    feas = sum(1 for d in out if d.get("feasible"))
+    print(f"goal-seek: {feas}/{len(out)} theses reach their target by moving '{'/'.join(sorted(set(d['variable'] for d in out)))}'")
+    for d in out:
+        sol = d.get("solution")
+        print(f" - {d['id']:<24} {d['metric']:<14} target {d['target']:>10,.0f}  {d['variable']} -> {sol if sol is None else round(sol, 4)}  {d.get('message')}")
+
+
+def diff(run_a: str, run_b: str) -> None:
+    def load(run):
+        with open(os.path.join(ROOT, "ledger", "runs", run, "signals_compact.json")) as fh:
+            return {(s["lens"], s["entity"], s["metric"]): s for s in json.load(fh)}
+    a, b = load(run_a), load(run_b)
+    new = [b[k] for k in b if k not in a]
+    gone = [a[k] for k in a if k not in b]
+    changed = []
+    for k in a.keys() & b.keys():
+        ma, mb = a[k].get("magnitude"), b[k].get("magnitude")
+        if a[k].get("direction") != b[k].get("direction") or (isinstance(ma, (int, float)) and isinstance(mb, (int, float)) and abs(mb - ma) >= 0.03):
+            changed.append((a[k], b[k]))
+    print(json.dumps({"new": new, "gone": gone, "changed": [{"before": x, "after": y} for x, y in changed]}, indent=2))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "save-signals":
+        save_signals(sys.argv[2], sys.argv[3])
+    elif cmd == "save-theses":
+        save_theses(sys.argv[2], sys.argv[3])
+    elif cmd == "goalseek":
+        run_goalseek(sys.argv[2])
+    elif cmd == "diff":
+        diff(sys.argv[2], sys.argv[3])
+    else:
+        print(__doc__)
+        sys.exit(1)

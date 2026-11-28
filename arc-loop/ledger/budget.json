@@ -1,0 +1,111 @@
+{
+  "currency": "USD",
+  "carbon_arc": {
+    "balance_at_start": 1711.68,
+    "daily_token_limit": 2000,
+    "observed_min_price_per_call": 4.99,
+    "calls": [
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "Software+BizOps Software card spend quarterly (calibration)",
+        "price": 4.99,
+        "useful": true
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "Top 25 categories by card spend Q3 2026 (calibration)",
+        "price": 4.99,
+        "useful": true
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "MISROUTE: 'top 30 categories trends' -> ticker CAT",
+        "price": 4.99,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "MISROUTE: 'employers by NAICS' -> product Core / Job Starts",
+        "price": 4.99,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "REFUSED (37,320 tokens): employers with naics_2 filter x4 \u2014 not charged",
+        "price": 0,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "FAILED 'Couldn't find that entity' with 25 category entities \u2014 not charged",
+        "price": 0,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "FAILED 'Couldn't find that entity' with 12 category entities \u2014 not charged",
+        "price": 0,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "FAILED 'Couldn't find that entity' with 6 category entities incl. 73 \u2014 not charged",
+        "price": 0,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "card spend categories batch1: 278,804,817,337 quarterly (44 rows)",
+        "price": 4.99,
+        "useful": true
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "FAILED 'Couldn't find that entity' with 5 entities incl. 116 \u2014 not charged",
+        "price": 0,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "card spend categories batch2: 346,798,347,335 quarterly (44 rows)",
+        "price": 4.99,
+        "useful": true
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "FAILED 'Couldn't find that entity' with [116,73] \u2014 not charged (one of these ids is not usable in framework calls)",
+        "price": 0,
+        "useful": false
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "Top 25 categories by website traffic Q3 2026 (lens web_traffic_categories, call 1)",
+        "price": 4.99,
+        "useful": true
+      }
+    ]
+  },
+  "firecrawl": {
+    "credits_at_start": 516,
+    "plan_credits": 1000,
+    "period_end": "2026-11-30"
+  },
+  "policy": {
+    "round1_cap_calls": 27,
+    "round2_cap_calls": 10,
+    "stop_on_not_enough_tokens": true
+  }
+}

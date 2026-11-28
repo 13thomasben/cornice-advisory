@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "model": "subscription",
+      "params": {},
+      "metric": "mrr@12",
+      "expected_metric": 5090.247311349766,
+      "solve": "conversion",
+      "target": 10000,
+      "expected_feasible": true,
+      "expected_solution": 0.15716330210367838
+    },
+    {
+      "model": "subscription",
+      "params": {
+        "price": 49,
+        "churn": 0.06
+      },
+      "metric": "cum_net@18",
+      "expected_metric": 4822.965569487753,
+      "solve": "leads_per_month",
+      "target": 50000,
+      "expected_feasible": true,
+      "expected_solution": 285.45369704564416
+    },
+    {
+      "model": "subscription",
+      "params": {
+        "build_months": 1
+      },
+      "metric": "mrr@18",
+      "expected_metric": 9464.038373440038,
+      "solve": "price",
+      "target": 25000,
+      "expected_feasible": true,
+      "expected_solution": 261.5162468155225
+    },
+    {
+      "model": "deal",
+      "params": {},
+      "metric": "cum_net@3",
+      "expected_metric": 24750.0,
+      "solve": "close_rate",
+      "target": 10000,
+      "expected_feasible": true,
+      "expected_solution": 0.04146825273831685
+    },
+    {
+      "model": "deal",
+      "params": {
+        "deal_value": 8000,
+        "cost_per_deal": 1500
+      },
+      "metric": "cum_net@6",
+      "expected_metric": 155100.0,
+      "solve": "prospects_per_month",
+      "target": 60000,
+      "expected_feasible": true,
+      "expected_solution": 15.61538316309452
+    },
+    {
+      "model": "subscription",
+      "params": {},
+      "metric": "customers@12",
+      "expected_metric": 51.41663950858349
+    }
+  ]
+}
