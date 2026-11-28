@@ -18,6 +18,11 @@ Other scouts cover other lenses. Do not wander outside your lens.
   You have a hard budget (number of billed calls) stated in your task. Count every call. Never exceed it.
   Prefer ONE wide call (ranking across all categories, or one framework call with up to 25 validated
   entities) over many narrow calls.
+- PRICE CLASSES OBSERVED (2026-11-28): category/entity metric calls $4.99; SMB Workforce (payroll panel)
+  framework calls $6.94 each; a NARRATIVE document-archive question (earnings calls / 10-K / bull-bear)
+  cost **$100.00** for one answer. Narrative questions are therefore a separate budget class: at most ONE
+  per run unless the task explicitly allows more, and never retried after an error without checking the
+  balance line in the last successful response.
 - The natural-language router in text_to_insight is unreliable for anything but the simple shapes below.
   Observed misroutes: "top 30 categories ... trends" → resolved to ticker CAT (Caterpillar); "Number of
   Employers grouped by NAICS" → resolved to a product "Core" and insight "Job Starts". Both were billed.

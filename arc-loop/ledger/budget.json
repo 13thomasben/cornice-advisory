@@ -95,8 +95,133 @@
         "what": "Top 25 categories by website traffic Q3 2026 (lens web_traffic_categories, call 1)",
         "price": 4.99,
         "useful": true
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:card_spend_categories] Top 25 categories by total credit card spend in the United States during Q3 2025. (insight 626, entities * category, us, 2025-07-01..2025-09",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:card_spend_categories] Top 25 categories by total credit card spend in the United States during Q3 2024. (insight 626, entities * category, us, 2024-07-01..2024-09",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:card_spend_categories] Top 25 categories by total credit card spend in the United States during Q3 2023. (insight 626, entities * category, us, 2023-07-01..2023-09",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:b2b_services_spend] insight 626 Credit Card Spend; entities category 889 Professional Services, 967 Research & Consulting Services, 982 Marketing Agencies, 1030",
+        "price": 4.99,
+        "useful": true,
+        "rows": 33
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:b2b_services_spend] insight 626 Credit Card Spend; entities category 944 IT Services, 92 Developer Tools, 1023 Security & Privacy Software, 917 Human Resource &",
+        "price": 4.99,
+        "useful": true,
+        "rows": 44
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:b2b_services_spend] insight 379 Website Traffic; entities category 944 IT Services, 92 Developer Tools, 1023 Security & Privacy Software, 917 Human Resource & E",
+        "price": 4.99,
+        "useful": true,
+        "rows": 44
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:tech_adoption] Top 25 service brands by total Customer Count by Company during October 2026. -> insight 17610, entities * (service), ww, 2026-10-01..2026-1",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:tech_adoption] Top 25 service brands by total Customer Count by Company during October 2025. -> insight 17610, entities * (service), ww, 2025-10-01..2025-1",
+        "price": 4.99,
+        "useful": true,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:tech_adoption] Top 25 service brands by total Customer Count by Company during October 2024. -> MISROUTED to insight 580 'Total Number of Customers' (US ca",
+        "price": 4.99,
+        "useful": false,
+        "rows": 25
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:smb_workforce_macro] entities=[{carc_id:96, representation:country}] insight_id=3738 (Number of Employers, SMB Workforce core panel) location_resolution=us date_",
+        "price": 6.94,
+        "useful": true,
+        "rows": 19
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "framework_to_insight",
+        "what": "[scout:smb_workforce_macro] entities=[{carc_id:96, representation:country}] insight_id=3739 (Worker Count, SMB Workforce core panel) location_resolution=us date_resolut",
+        "price": 6.94,
+        "useful": true,
+        "rows": 19
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:narrative_archive] Q1 attempt 2 (SUCCESS, narrative with citations): Across earnings call transcripts from 2025 and 2026, what do management teams say about us",
+        "price": 100,
+        "useful": true,
+        "rows": 12
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:app_categories] Top 25 categories by total app downloads in the United States during Q3 2026. (routed: entities * (category), insight 259 App Downloads, us,",
+        "price": 4.99,
+        "useful": true,
+        "rows": 16
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:app_categories] Top 25 categories by total app downloads in the United States during Q3 2025. (routed: entities * (category), insight 259 App Downloads, us,",
+        "price": 4.99,
+        "useful": true,
+        "rows": 16
+      },
+      {
+        "date": "2026-11-28",
+        "tool": "text_to_insight",
+        "what": "[scout:app_categories] Top 25 categories by total app downloads in the United States during Q3 2024. (routed: entities * (category), insight 259 App Downloads, us,",
+        "price": 4.99,
+        "useful": true,
+        "rows": 16
       }
-    ]
+    ],
+    "price_classes": {
+      "category_or_entity_metric": 4.99,
+      "smb_workforce_framework": 6.94,
+      "narrative_document_archive": 100.0
+    }
   },
   "firecrawl": {
     "credits_at_start": 516,
@@ -106,6 +231,7 @@
   "policy": {
     "round1_cap_calls": 27,
     "round2_cap_calls": 10,
-    "stop_on_not_enough_tokens": true
+    "stop_on_not_enough_tokens": true,
+    "narrative_calls_per_run_cap": 1
   }
 }
