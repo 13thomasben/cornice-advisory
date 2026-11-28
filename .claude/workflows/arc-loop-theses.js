@@ -97,7 +97,7 @@ THESIS (JSON): ${JSON.stringify(t)}
 ${READ_CONTEXT} You may grep the signals file for the entities this thesis cites.
 
 Your job: find out whether this is real, who already does it, what they charge, and what a realistic unit-economics parameter set looks like. Tools and budgets:
-- WebSearch (free): use 3-6 searches (mode "standard"; "extended" only for pricing/availability). Look for competitors, their pricing pages, recent demand evidence (news, job posts, forum complaints), and anyone who tried and failed.
+- WebSearch (free): use 3-5 searches (mode "standard"; "extended" only for pricing/availability). Look for competitors, their pricing pages, recent demand evidence (news, job posts, forum complaints), and anyone who tried and failed.
 - Firecrawl: load with ToolSearch "select:mcp__FireCrawl__firecrawl_search,mcp__FireCrawl__firecrawl_scrape". Hard cap: 2 calls total (team credits are scarce). Use only to read one pricing page or one directory that WebSearch could not reach.
 - QuickBooks industry benchmark (free): ToolSearch "select:mcp__Intuit_QuickBooks__benchmarking_against_industry_text". If the thesis maps to a real NAICS industry (e.g. 541611 management consulting, 541511 custom programming, 541613 marketing consulting, 561499 business support, 541219 accounting, 531210 real estate brokerage, 423xxx/424xxx wholesale), call it once with metricValue 0, companyName "Industry Research", industryType [<short name>], naicsCode [<6-digit>], location_state "TX" (placeholder; use the NATIONAL figures it returns and say so in note). Record profit/revenue medians and margin.
 - Carbon Arc FREE tools only (search_entities, search_insights, discover_frameworks, data_library) if you need to confirm an entity exists; NO billed Carbon Arc calls in this phase.
@@ -162,7 +162,7 @@ ${JSON.stringify(allTheses.map(t => ({ id: t.id, title: t.title, type: t.type, a
 
 ${READ_CONTEXT}
 
-Pick a shortlist of 10-12 DISTINCT theses to research: merge near-duplicates (note merged_from), keep a mix of at least 3 quick_buck and at least 5 company theses, favor B2B + easy capture + strong signal backing, and keep at least one from each angle unless an angle is weak. Drop the rest with a one-line reason each. Return only the structured object.`,
+Pick a shortlist of 8-10 DISTINCT theses to research: merge near-duplicates (note merged_from), keep a mix of at least 3 quick_buck and at least 4 company theses, favor B2B + easy capture + strong signal backing, and keep at least one from each angle unless an angle is weak. Drop the rest with a one-line reason each. Return only the structured object.`,
   { label: 'shortlist', phase: 'Shortlist', schema: SHORTLIST_SCHEMA })
 const byId = Object.fromEntries(allTheses.map(t => [t.id, t]))
 const shortlist = (short ? short.shortlist : []).map(s => byId[s.id]).filter(Boolean)
