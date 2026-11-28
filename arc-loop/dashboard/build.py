@@ -206,7 +206,7 @@ function hideTip(){ tip.style.opacity = 0; }
   const calls = (DATA.budget.carbon_arc?.calls||[]).filter(c=>c.price>0).length;
   const nsig = DATA.lenses.reduce((s,l)=>s+l.signals.length,0);
   const surv = DATA.theses.filter(t=>t.survives).length;
-  $('#meta').innerHTML = `<span>Run <b>${esc(DATA.run)}</b></span><span>Lenses <b>${DATA.lenses.length}</b></span><span>Signals <b>${nsig}</b></span><span>Theses <b>${DATA.theses.length}</b> · survived <b>${surv}</b></span><span>Carbon Arc spend <b>${usd(spent)}</b> over <b>${calls}</b> billed calls</span>`;
+  $('#meta').innerHTML = `<span>Run <b>${esc(DATA.run)}</b></span><span>Lenses <b>${DATA.lenses.length}</b></span><span>Signals <b>${nsig}</b></span><span>Theses <b>${DATA.theses.length}</b> · survived <b>${surv}</b></span><span>Carbon Arc daily tokens used <b>${num(spent,0)}</b> of 2,000 over <b>${calls}</b> metered calls · cash spent <b>$0</b></span>`;
 })();
 
 // ---- momentum board
@@ -220,7 +220,7 @@ function hideTip(){ tip.style.opacity = 0; }
     const quant = [...byEnt.values()].sort((a,b)=>b.magnitude-a.magnitude).slice(0,12);
     const qual = l.signals.filter(s => !quant.includes(s));
     const el = document.createElement('section'); el.className='lens';
-    el.innerHTML = `<div class="head"><h3>${esc(l.key.replace(/_/g,' '))}</h3><small>${usd(l.spend)} · ${l.signals.length} signals</small></div><div class="headline">${esc(l.headline||'')}</div>`;
+    el.innerHTML = `<div class="head"><h3>${esc(l.key.replace(/_/g,' '))}</h3><small>${num(l.spend,0)} tokens · ${l.signals.length} signals</small></div><div class="headline">${esc(l.headline||'')}</div>`;
     if (quant.length){
       const rowH = 22, labelW = 156, w = 460, chartW = w - labelW - 64, h = quant.length*rowH + 8;
       const maxAbs = Math.max(0.01, ...quant.map(s=>Math.abs(s.magnitude)));
@@ -382,11 +382,11 @@ renderGS();
   const B = DATA.budget; const calls = (B.carbon_arc?.calls||[]);
   const spent = calls.reduce((s,c)=>s+(c.price||0),0); const waste = calls.filter(c=>c.price>0 && !c.useful).reduce((s,c)=>s+c.price,0);
   $('#ops').innerHTML = `
-    <section class="lens"><h3>Cost of this loop</h3><div class="result"><div class="stat"><div class="k">Carbon Arc spend</div><div class="n">${usd(spent)}</div><div class="k">${calls.filter(c=>c.price>0).length} billed calls · ${usd(waste)} on misroutes</div></div><div class="stat"><div class="k">Price per call observed</div><div class="n">${usd(B.carbon_arc?.observed_min_price_per_call)}</div><div class="k">flat for ≤25 entities × ≤12 periods; dimension filters can cost thousands</div></div></div>
-      <details><summary>Every billed call</summary><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What</th><th class="num">$</th></tr></thead><tbody>${calls.map(c=>`<tr><td>${esc(c.tool)}</td><td>${esc(c.what)}</td><td class="num">${c.price?usd(c.price):'–'}</td></tr>`).join('')}</tbody></table></div></details></section>
+    <section class="lens"><h3>Cost of this loop</h3><div class="result"><div class="stat"><div class="k">Carbon Arc daily MCP tokens used</div><div class="n">${num(spent,0)}</div><div class="k">of a 2,000/day allotment included in the subscription · ${calls.filter(c=>c.price>0).length} metered calls · ${num(waste,0)} on misroutes · cash spent $0</div></div><div class="stat"><div class="k">Tokens per call observed</div><div class="n">${num(B.carbon_arc?.observed_min_price_per_call,2)}</div><div class="k">for category calls on card spend, web, foot traffic, apps; 100 for a narrative question; 177 and 291 for job openings and the GPT Store catalog</div></div></div>
+      <details><summary>Every billed call</summary><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What</th><th class="num">tokens</th></tr></thead><tbody>${calls.map(c=>`<tr><td>${esc(c.tool)}</td><td>${esc(c.what)}</td><td class="num">${c.price?num(c.price,2):'–'}</td></tr>`).join('')}</tbody></table></div></details></section>
     <section class="lens"><h3>How to run the loop again</h3>
-      <ol><li>In Claude Code, run the saved workflow <code>arc-loop-scouts</code> with <code>{"run_date": "YYYY-MM-DD"}</code>. Eleven scouts buy at most 27 Carbon Arc calls (about $135) and write raw tables to <code>arc-loop/ledger/raw/</code>.</li>
-      <li>Run <code>arc-loop-theses</code> with the merged signals; it generates, researches and adversarially reviews theses using free web search, 2 Firecrawl calls per thesis at most, and QuickBooks industry benchmarks.</li>
+      <ol><li>In Claude Code, run the saved workflow <code>arc-loop-scouts</code> with <code>{"run_date": "YYYY-MM-DD"}</code>. Eleven scouts make at most 27 metered Carbon Arc calls against the plan's daily token allotment (never purchased tokens) and write raw tables to <code>arc-loop/ledger/raw/</code>.</li>
+      <li>Run <code>arc-loop-theses</code> with the merged signals; it generates, researches and adversarially reviews theses using only free web search and QuickBooks industry benchmarks.</li>
       <li>Run <code>python3 arc-loop/engine/goalseek.py batch</code> on the survivors, then <code>python3 arc-loop/dashboard/build.py --run YYYY-MM-DD</code> to rebuild this page.</li>
       <li>Diff <code>ledger/runs/&lt;date&gt;/signals.json</code> against the previous run to see what accelerated.</li></ol>
       <p class="note">Rulebook: <code>arc-loop/prompts/scout_preamble.md</code>. The loop never uses dimension filters, never trusts the natural-language router for time series, and drops partial periods before computing growth.</p></section>`;

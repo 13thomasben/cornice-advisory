@@ -1,7 +1,7 @@
 {
-  "currency": "USD",
+  "currency": "Carbon Arc daily MCP tokens (included in subscription; reset 00:00 ET; expire unused). primary_balance stayed 0 the whole run, so cash spent = $0.",
   "carbon_arc": {
-    "balance_at_start": 1711.68,
+    "balance_at_start": null,
     "daily_token_limit": 2000,
     "observed_min_price_per_call": 4.99,
     "calls": [
@@ -297,7 +297,12 @@
       "firmographics_job_openings_252": 177.21,
       "amazon_category_insights_225034": 7.74,
       "tech_adoption_ranking_17610": 4.99
-    }
+    },
+    "units": "daily_mcp_tokens",
+    "primary_wallet_tokens_consumed": 0,
+    "cash_spent_usd": 0,
+    "daily_allotment_remaining_at_start": 1711.68,
+    "note": "Prices shown by the MCP as \"price\" are deducted from the plan's daily MCP token allotment first (2,000/day on this plan). Purchased Primary MCP tokens ($1 each) are only consumed after the daily allotment is exhausted; none were ever purchased or consumed."
   },
   "firecrawl": {
     "credits_at_start": 516,

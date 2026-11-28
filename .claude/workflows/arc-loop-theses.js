@@ -84,9 +84,9 @@ const RESEARCH_SCHEMA = {
     param_rationale: { type: 'string' },
     red_flags: { type: 'array', items: { type: 'string' } }, green_flags: { type: 'array', items: { type: 'string' } },
     sources_used: { type: 'array', items: { type: 'string' } },
-    firecrawl_credits_used: { type: 'number' },
+    paid_tools_used: { type: 'boolean', description: 'must be false' },
   },
-  required: ['thesis_id', 'competitors', 'demand_evidence', 'adjusted_params', 'param_rationale', 'red_flags', 'green_flags', 'sources_used', 'firecrawl_credits_used'],
+  required: ['thesis_id', 'competitors', 'demand_evidence', 'adjusted_params', 'param_rationale', 'red_flags', 'green_flags', 'sources_used', 'paid_tools_used'],
 }
 
 function researchPrompt(t) {
@@ -98,7 +98,7 @@ ${READ_CONTEXT} You may grep the signals file for the entities this thesis cites
 
 Your job: find out whether this is real, who already does it, what they charge, and what a realistic unit-economics parameter set looks like. Tools and budgets:
 - WebSearch (free): use 3-5 searches (mode "standard"; "extended" only for pricing/availability). Look for competitors, their pricing pages, recent demand evidence (news, job posts, forum complaints), and anyone who tried and failed.
-- Firecrawl: load with ToolSearch "select:mcp__FireCrawl__firecrawl_search,mcp__FireCrawl__firecrawl_scrape". Hard cap: 2 calls total (team credits are scarce). Use only to read one pricing page or one directory that WebSearch could not reach.
+- DO NOT use Firecrawl, Composio execution, Carbon Arc text_to_insight / framework_to_insight, or any other tool that bills money or consumes plan credits. The operator has ruled out all spending. WebSearch, the web-fetch agent, QuickBooks benchmarks and Carbon Arc's free discovery tools are the only external sources allowed.
 - QuickBooks industry benchmark (free): ToolSearch "select:mcp__Intuit_QuickBooks__benchmarking_against_industry_text". If the thesis maps to a real NAICS industry (e.g. 541611 management consulting, 541511 custom programming, 541613 marketing consulting, 561499 business support, 541219 accounting, 531210 real estate brokerage, 423xxx/424xxx wholesale), call it once with metricValue 0, companyName "Industry Research", industryType [<short name>], naicsCode [<6-digit>], location_state "TX" (placeholder; use the NATIONAL figures it returns and say so in note). Record profit/revenue medians and margin.
 - Carbon Arc FREE tools only (search_entities, search_insights, discover_frameworks, data_library) if you need to confirm an entity exists; NO billed Carbon Arc calls in this phase.
 Then adjust the thesis params: keep the same model and keys, change numbers you now have evidence for (price from competitor pricing, conversion/close_rate from channel realism, cac from channel costs, gross_margin from benchmark margins, cost_per_deal from delivery cost). Explain in param_rationale. Red flags: regulatory, platform-risk, incumbents already free, demand evidence weak. Green flags: unmet complaints, rising prices, incumbents retreating. Return only the structured object with sources_used as URLs.`
@@ -129,7 +129,7 @@ THESIS: ${JSON.stringify(t)}
 RESEARCH FINDINGS: ${JSON.stringify(r)}
 ${READ_CONTEXT} For the data_misread lens also read the raw tables the signal came from under arc-loop/ledger/raw/${RUN_DATE}_<lens>_*.md and the rulebook arc-loop/prompts/scout_preamble.md.
 
-You may use WebSearch (≤3 searches) to check a specific claim. No paid tools. Return only the structured verdict; confidence is how sure you are of your verdict (0-1); fix_if_any is the one change that would make the thesis survive your lens.`
+You may use WebSearch (≤3 searches) to check a specific claim. No paid or credit-consuming tools of any kind (no Firecrawl, no Composio execution, no billed Carbon Arc calls). Return only the structured verdict; confidence is how sure you are of your verdict (0-1); fix_if_any is the one change that would make the thesis survive your lens.`
 }
 
 const SYNTH_SCHEMA = {

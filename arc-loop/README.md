@@ -37,11 +37,11 @@ Carbon Arc panels ──► 11 scouts (one per lens) ──► signals.json ─�
 python3 -I -m unittest discover -s arc-loop/engine/tests
 node arc-loop/dashboard/goalseek.test.mjs
 
-# 1. scouts (in Claude Code; ~27 Carbon Arc calls max ≈ $135)
+# 1. scouts (in Claude Code; ≤27 metered Carbon Arc calls against the daily token allotment, no purchases)
 #    Workflow name: arc-loop-scouts   args: {"run_date": "2026-11-28"}
 #    -> save the returned object to arc-loop/ledger/runs/<date>/signals.json
 
-# 2. theses (in Claude Code; free web research + QuickBooks benchmarks + ≤2 Firecrawl calls per thesis)
+# 2. theses (in Claude Code; free web research + QuickBooks benchmarks only, no paid tools)
 #    Workflow name: arc-loop-theses   args: {"run_date": ..., "signals": [...], "headlines": [...], "operator_profile": "..."}
 #    -> save to arc-loop/ledger/runs/<date>/theses.json
 
@@ -69,11 +69,14 @@ Metrics: `mrr@N`, `cum_net@N`, `cum_revenue@N`, `customers@N`, `profit_per_hour@
 
 ## Carbon Arc: what the loop learned the hard way
 
-- **Price is set per dataset and is invisible until after the call.** Category calls on card spend, web
-  traffic, foot traffic and app downloads cost a flat **$4.99** (≤ ~25 entities × ≤ 12 periods). The same
-  call shape cost **$290.90** on a Web Content product catalog (GPT Store), **$177.21** on Firmographics job
-  openings, **$100** for one narrative question to the filings archive, $7.74 on Amazon category units and
-  $6.94 on the SMB payroll panel. A query with a multi-value dimension filter (NAICS codes) was priced at
+- **Units: the "price" Carbon Arc reports is in MCP tokens, taken first from the plan's daily allotment
+  (2,000/day here, reset midnight ET, unused tokens expire). Purchased Primary tokens ($1 each) are only
+  touched after the daily allotment is exhausted; this account has never bought any, so cash spent is $0.**
+- **Token price is set per dataset and is invisible until after the call.** Category calls on card spend, web
+  traffic, foot traffic and app downloads cost a flat **4.99 tokens** (≤ ~25 entities × ≤ 12 periods). The same
+  call shape cost **290.90 tokens** on a Web Content product catalog (GPT Store), **177.21** on Firmographics job
+  openings, **100** for one narrative question to the filings archive, 7.74 on Amazon category units and
+  6.94 on the SMB payroll panel. A query with a multi-value dimension filter (NAICS codes) was priced at
   **37,320 tokens** and refused by the daily cap. The rulebook now carries a hard allowlist of insight ids
   with known prices; anything else needs explicit permission naming the price.
 - The natural-language router misroutes anything but the simplest shapes ("top 30 categories ... trends"
@@ -89,5 +92,6 @@ Metrics: `mrr@N`, `cum_net@N`, `cum_revenue@N`, `customers@N`, `profit_per_hour@
 
 ## Costs of the first run (2026-11-28)
 
-See `ledger/budget.json` for every call. Calibration and misroutes cost about $20 before the loop
-rules were written; the rules are what make the loop cheap to repeat.
+See `ledger/budget.json` for every metered call: 714 daily MCP tokens of the 2,000/day allotment, $0 cash.
+Calibration and misroutes used about 20 tokens before the loop rules were written; the rules are what
+make the loop cheap to repeat.

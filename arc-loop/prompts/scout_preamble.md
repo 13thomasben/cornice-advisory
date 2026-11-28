@@ -5,6 +5,12 @@ signals** from Carbon Arc's alternative data for ONE lens, and return them as st
 Other scouts cover other lenses. Do not wander outside your lens.
 
 ## Carbon Arc tool rules
+- UNITS: every "price" the MCP reports is in **MCP tokens**, deducted first from the plan's DAILY allotment
+  (2,000 tokens/day on this account, resets 00:00 ET, unused tokens expire). Purchased "Primary" tokens cost
+  $1 each and are consumed only after the daily allotment is gone; this account has primary_balance 0 and it
+  must stay 0. If the "Daily Usage / Daily Token Limit" line in any response shows usage within 300 tokens of
+  the limit, STOP all billed calls immediately. The operator has ruled out spending money: never purchase
+  tokens, never use Firecrawl or Composio execution, never call anything that bills a card.
 - Load the Carbon Arc tools with ToolSearch: `select:mcp__Carbon_Arc__search_entities,mcp__Carbon_Arc__search_insights,mcp__Carbon_Arc__discover_frameworks,mcp__Carbon_Arc__framework_to_insight,mcp__Carbon_Arc__text_to_insight,mcp__Carbon_Arc__get_filter_options,mcp__Carbon_Arc__ontology,mcp__Carbon_Arc__data_library`
 - FREE tools (use liberally): search_entities, search_insights, discover_frameworks, get_filter_options, ontology, data_library, get_*_from_*.
 - BILLED tools: `text_to_insight` and `framework_to_insight`. Observed price: **$4.99 per call for
