@@ -69,9 +69,13 @@ Metrics: `mrr@N`, `cum_net@N`, `cum_revenue@N`, `customers@N`, `profit_per_hour@
 
 ## Carbon Arc: what the loop learned the hard way
 
-- Every small query costs a flat **$4.99** (≤ ~25 entities × ≤ 12 periods). A query with a multi-value
-  dimension filter (NAICS codes) was priced at **37,320 tokens** and refused by the daily cap. The loop
-  therefore never passes dimension filters and never uses the `list` shape.
+- **Price is set per dataset and is invisible until after the call.** Category calls on card spend, web
+  traffic, foot traffic and app downloads cost a flat **$4.99** (≤ ~25 entities × ≤ 12 periods). The same
+  call shape cost **$290.90** on a Web Content product catalog (GPT Store), **$177.21** on Firmographics job
+  openings, **$100** for one narrative question to the filings archive, $7.74 on Amazon category units and
+  $6.94 on the SMB payroll panel. A query with a multi-value dimension filter (NAICS codes) was priced at
+  **37,320 tokens** and refused by the daily cap. The rulebook now carries a hard allowlist of insight ids
+  with known prices; anything else needs explicit permission naming the price.
 - The natural-language router misroutes anything but the simplest shapes ("top 30 categories ... trends"
   became ticker CAT; "employers by NAICS" became a product called Core). Time series go through
   `framework_to_insight` with validated `carc_id`s; the only natural-language shapes used are the
