@@ -34,6 +34,7 @@ def save_signals(run: str, src: str) -> None:
     compact = []
     for s in res.get("scouts", []):
         for sig in s.get("signals", []):
+            sig = dict(sig); sig["lens"] = s.get("lens")
             compact.append({k: sig.get(k) for k in ("lens", "entity", "entity_type", "metric", "direction", "magnitude",
                                                     "magnitude_kind", "period", "baseline_period", "evidence",
                                                     "why_it_matters", "confidence")})

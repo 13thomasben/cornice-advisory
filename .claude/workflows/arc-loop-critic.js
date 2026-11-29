@@ -9,8 +9,8 @@ export const meta = {
 }
 
 const RUN_DATE = args.run_date
-const MAX_CALLS = args.max_calls || 6
-const MAX_FILLS = args.max_fills || 3
+const MAX_CALLS = args.max_calls ?? 6
+const MAX_FILLS = args.max_fills ?? 3
 
 const CRITIQUE_SCHEMA = {
   type: 'object',

@@ -162,7 +162,7 @@ ${JSON.stringify(allTheses.map(t => ({ id: t.id, title: t.title, type: t.type, a
 
 ${READ_CONTEXT}
 
-Pick a shortlist of 8-10 DISTINCT theses to research: merge near-duplicates (note merged_from), keep a mix of at least 3 quick_buck and at least 4 company theses, favor B2B + easy capture + strong signal backing, and keep at least one from each angle unless an angle is weak. Drop the rest with a one-line reason each. Return only the structured object.`,
+Pick a shortlist of exactly 6 DISTINCT theses to research: merge near-duplicates (note merged_from), keep a mix of at least 2 quick_buck and at least 3 company theses, favor B2B + easy capture + strong signal backing, and keep at least one from each angle unless an angle is weak. Drop the rest with a one-line reason each. Return only the structured object.`,
   { label: 'shortlist', phase: 'Shortlist', schema: SHORTLIST_SCHEMA })
 const byId = Object.fromEntries(allTheses.map(t => [t.id, t]))
 const shortlist = (short ? short.shortlist : []).map(s => byId[s.id]).filter(Boolean)
@@ -171,7 +171,7 @@ log(`shortlist: ${shortlist.length} theses`)
 const researched = await pipeline(
   shortlist,
   t => agent(researchPrompt(t), { label: `research:${t.id}`, phase: 'Research', schema: RESEARCH_SCHEMA }),
-  (r, t) => parallel(LENSES.map(l => () => agent(verifyPrompt(t, r, l), { label: `verify:${t.id}:${l.key}`, phase: 'Verify', schema: VERDICT_SCHEMA })))
+  (r, t) => parallel(LENSES.map(l => () => agent(verifyPrompt(t, r, l), { label: `verify:${t.id}:${l.key}`, phase: 'Verify', schema: VERDICT_SCHEMA, effort: 'medium' })))
     .then(vs => {
       const verdicts = vs.filter(Boolean)
       const refutations = verdicts.filter(v => v.refuted).length

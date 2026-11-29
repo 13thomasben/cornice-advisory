@@ -302,7 +302,10 @@
     "primary_wallet_tokens_consumed": 0,
     "cash_spent_usd": 0,
     "daily_allotment_remaining_at_start": 1711.68,
-    "note": "Prices shown by the MCP as \"price\" are deducted from the plan's daily MCP token allotment first (2,000/day on this plan). Purchased Primary MCP tokens ($1 each) are only consumed after the daily allotment is exhausted; none were ever purchased or consumed."
+    "note": "Prices shown by the MCP as \"price\" are deducted from the plan's daily MCP token allotment first (2,000/day on this plan). Purchased Primary MCP tokens ($1 each) are only consumed after the daily allotment is exhausted; none were ever purchased or consumed.",
+    "daily_usage_last_seen": 1507.79,
+    "unrecorded_tokens": 500.0,
+    "unrecorded_note": "Usage line in the last metered response read 1507.79 (293.31 was already used before this session). Recorded calls sum to 714.48; the ~500-token gap matches five 100-token narrative-archive attempts that timed out client-side but were metered server-side. All tokens came from the daily allotment; primary_balance was 0 in every response."
   },
   "firecrawl": {
     "credits_at_start": 516,
