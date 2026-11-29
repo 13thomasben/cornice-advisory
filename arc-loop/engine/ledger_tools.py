@@ -5,6 +5,7 @@ Ledger plumbing for the Arc Loop.
     python3 ledger_tools.py save-theses  <run_date> <workflow_result.json>   # -> ledger/runs/<date>/theses.json
     python3 ledger_tools.py goalseek     <run_date>                          # runs goal-seek on every researched thesis -> goalseek.json
     python3 ledger_tools.py diff         <run_a> <run_b>                     # which signals appeared / flipped / accelerated between runs
+    python3 ledger_tools.py signals      <run_date> <text> [<text> ...]      # look up signals whose lens/entity/metric contains any of the texts
 Stdlib only.
 """
 from __future__ import annotations
@@ -104,7 +105,20 @@ def diff(run_a: str, run_b: str) -> None:
     print(json.dumps({"new": new, "gone": gone, "changed": [{"before": x, "after": y} for x, y in changed]}, indent=2))
 
 
+def find_signals(run: str, needles) -> None:
+    with open(os.path.join(ROOT, "ledger", "runs", run, "signals_compact.json")) as fh:
+        sigs = json.load(fh)
+    needles = [n.lower() for n in needles]
+    hits = [s for s in sigs if any(n in " ".join(str(s.get(k) or "") for k in ("lens", "entity", "metric")).lower() for n in needles)]
+    for s in hits:
+        print(json.dumps(s))
+    print(f"# {len(hits)} of {len(sigs)} signals matched {needles}", file=sys.stderr)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(1)
     cmd = sys.argv[1]
     if cmd == "save-signals":
         save_signals(sys.argv[2], sys.argv[3])
@@ -114,6 +128,8 @@ if __name__ == "__main__":
         run_goalseek(sys.argv[2])
     elif cmd == "diff":
         diff(sys.argv[2], sys.argv[3])
+    elif cmd == "signals":
+        find_signals(sys.argv[2], sys.argv[3:])
     else:
         print(__doc__)
         sys.exit(1)

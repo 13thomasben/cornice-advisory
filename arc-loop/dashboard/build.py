@@ -26,7 +26,8 @@ def load(path, default):
         return default
 
 
-def build(run: str) -> str:
+def build(run: str, external: bool = False):
+    """Return (html, data). With external=True the page fetches data.json instead of inlining the data."""
     runs = os.path.join(ROOT, "ledger", "runs", run)
     signals = load(os.path.join(runs, "signals.json"), {"scouts": []})
     theses = load(os.path.join(runs, "theses.json"), {"results": [], "synthesis": None})
@@ -74,8 +75,9 @@ def build(run: str) -> str:
         "budget": budget,
         "critique": critique,
     }
-    html = TEMPLATE.replace("/*__GOALSEEK_JS__*/", gs_js).replace("/*__DATA__*/", json.dumps(data).replace("</", "<\\/"))
-    return html
+    data_expr = 'await (await fetch("data.json")).json()' if external else json.dumps(data).replace("</", "<\\/")
+    html = TEMPLATE.replace("/*__GOALSEEK_JS__*/", gs_js).replace("/*__DATA__*/", data_expr)
+    return html, data
 
 
 TEMPLATE = r"""<title>Cornice Arc Loop</title>
@@ -195,7 +197,10 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
 /*__GOALSEEK_JS__*/
 </script>
 <script>
-const DATA = /*__DATA__*/;
+(async function(){
+let DATA;
+try { DATA = /*__DATA__*/; }
+catch (err) { document.querySelector('#lenses').innerHTML = '<div class="empty">Could not load the run data (data.json). Rebuild the page with build.py.</div>'; return; }
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = v => (v==null||isNaN(v)) ? '–' : (v*100).toFixed(1).replace(/\.0$/,'') + '%';
@@ -208,7 +213,7 @@ function hideTip(){ tip.style.opacity = 0; }
 
 // ---- header meta
 (function(){
-  const spent = (DATA.budget.carbon_arc?.calls||[]).reduce((s,c)=>s+(c.price||0),0);
+  const spent = (DATA.budget.carbon_arc?.calls||[]).reduce((s,c)=>s+(c.price||0),0) + (DATA.budget.carbon_arc?.unrecorded_tokens||0);
   const calls = (DATA.budget.carbon_arc?.calls||[]).filter(c=>c.price>0).length;
   const nsig = DATA.lenses.reduce((s,l)=>s+l.signals.length,0);
   const surv = DATA.theses.filter(t=>t.survives).length;
@@ -259,7 +264,7 @@ function hideTip(){ tip.style.opacity = 0; }
 // ---- theses
 (function(){
   const host = $('#theses');
-  if (!DATA.theses.length){ host.innerHTML = '<div class="empty">No theses yet. Run the arc-loop-theses workflow after the scouts, then rebuild.</div>'; return; }
+  if (!DATA.theses.length){ host.innerHTML = '<div class="empty">The thesis round has not finished for this run. Run the arc-loop-theses workflow, then rebuild this page.</div>'; return; }
   DATA.theses.forEach((t, idx)=>{
     const vs = t.verdicts.map(v=>`<div class="verdict"><div class="l"><span>${esc(v.lens.replace(/_/g,' '))}</span><span class="pill ${v.refuted?'ko':'ok'}">${v.refuted?'refuted':'holds'} · ${Math.round(v.confidence*100)}%</span></div><div class="note">${esc(v.reasoning)}</div>${v.fix?`<div class="note"><b>Fix:</b> ${esc(v.fix)}</div>`:''}</div>`).join('');
     const g = t.goalseek;
@@ -377,7 +382,7 @@ renderGS();
   if (!S.lessons.length && !S.playbook.length){ host.innerHTML = '<div class="empty">Synthesis appears after the thesis workflow runs.</div>'; return; }
   host.innerHTML = `<div class="grid">
     <section class="lens"><h3>Lessons grounded in this run</h3><ol>${S.lessons.map(l=>`<li><b>${esc(l.lesson)}</b><div class="note">${l.grounded_in.map(esc).join(' · ')}</div></li>`).join('')}</ol></section>
-    <section class="lens"><h3>Playbook</h3><ol>${S.playbook.map(p=>`<li><b>${esc(p.step)}</b> — ${esc(p.why)}<div class="note">${esc(p.data_backing)}</div></li>`).join('')}</ol></section>
+    <section class="lens"><h3>Playbook</h3><ol>${S.playbook.map(p=>`<li><b>${esc(p.step)}</b><div>${esc(p.why)}</div><div class="note">${esc(p.data_backing)}</div></li>`).join('')}</ol></section>
     ${S.quick_buck.length?`<section class="lens"><h3>Quick-buck shortlist</h3><div class="tablewrap"><table><thead><tr><th>Thesis</th><th class="num">Expected net, 90d</th><th class="num">Hours</th><th>Risk</th></tr></thead><tbody>${S.quick_buck.map(q=>{const t=DATA.theses.find(x=>x.id===q.thesis_id);return `<tr><td>${esc(t?t.title:q.thesis_id)}</td><td class="num">${usd(q.expected_net_90d_usd)}</td><td class="num">${num(q.hours_90d,0)}</td><td>${esc(q.risk)}</td></tr>`}).join('')}</tbody></table></div></section>`:''}
     ${S.rerun.length?`<section class="lens"><h3>Next loop</h3><ul>${S.rerun.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></section>`:''}
   </div>`;
@@ -398,16 +403,18 @@ renderGS();
 // ---- ops
 (function(){
   const B = DATA.budget; const calls = (B.carbon_arc?.calls||[]);
-  const spent = calls.reduce((s,c)=>s+(c.price||0),0); const waste = calls.filter(c=>c.price>0 && !c.useful).reduce((s,c)=>s+c.price,0);
+  const unrec = B.carbon_arc?.unrecorded_tokens||0;
+  const spent = calls.reduce((s,c)=>s+(c.price||0),0) + unrec; const waste = calls.filter(c=>c.price>0 && !c.useful).reduce((s,c)=>s+c.price,0) + unrec;
   $('#ops').innerHTML = `
-    <section class="lens"><h3>Cost of this loop</h3><div class="result"><div class="stat"><div class="k">Carbon Arc daily MCP tokens used</div><div class="n">${num(spent,0)}</div><div class="k">of a 2,000/day allotment included in the subscription · ${calls.filter(c=>c.price>0).length} metered calls · ${num(waste,0)} on misroutes · cash spent $0</div></div><div class="stat"><div class="k">Tokens per call observed</div><div class="n">${num(B.carbon_arc?.observed_min_price_per_call,2)}</div><div class="k">for category calls on card spend, web, foot traffic, apps; 100 for a narrative question; 177 and 291 for job openings and the GPT Store catalog</div></div></div>
+    <section class="lens"><h3>Cost of this loop</h3><div class="result"><div class="stat"><div class="k">Carbon Arc daily MCP tokens used</div><div class="n">${num(spent,0)}</div><div class="k">of a 2,000/day allotment included in the subscription · ${calls.filter(c=>c.price>0).length} metered calls · ${num(waste,0)} lost to misroutes and timed-out narrative questions · cash spent $0</div></div><div class="stat"><div class="k">Tokens per call observed</div><div class="n">${num(B.carbon_arc?.observed_min_price_per_call,2)}</div><div class="k">for category calls on card spend, web, foot traffic, apps; 100 for a narrative question; 177 and 291 for job openings and the GPT Store catalog</div></div></div>
       <details><summary>Every billed call</summary><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What</th><th class="num">tokens</th></tr></thead><tbody>${calls.map(c=>`<tr><td>${esc(c.tool)}</td><td>${esc(c.what)}</td><td class="num">${c.price?num(c.price,2):'–'}</td></tr>`).join('')}</tbody></table></div></details></section>
     <section class="lens"><h3>How to run the loop again</h3>
       <ol><li>In Claude Code, run the saved workflow <code>arc-loop-scouts</code> with <code>{"run_date": "YYYY-MM-DD"}</code>. Eleven scouts make at most 27 metered Carbon Arc calls against the plan's daily token allotment (never purchased tokens) and write raw tables to <code>arc-loop/ledger/raw/</code>.</li>
-      <li>Run <code>arc-loop-theses</code> with the merged signals; it generates, researches and adversarially reviews theses using only free web search and QuickBooks industry benchmarks.</li>
-      <li>Run <code>python3 arc-loop/engine/goalseek.py batch</code> on the survivors, then <code>python3 arc-loop/dashboard/build.py --run YYYY-MM-DD</code> to rebuild this page.</li>
+      <li>Save the scouts' result with <code>python3 arc-loop/engine/ledger_tools.py save-signals</code>, then run <code>arc-loop-theses</code> with the same <code>run_date</code>; it reads the ledger, generates, researches and adversarially reviews theses using only free web search and QuickBooks industry benchmarks.</li>
+      <li>Run <code>python3 arc-loop/engine/ledger_tools.py goalseek YYYY-MM-DD</code> on the researched theses, then <code>python3 arc-loop/dashboard/build.py --run YYYY-MM-DD</code> to rebuild this page.</li>
       <li>Diff <code>ledger/runs/&lt;date&gt;/signals.json</code> against the previous run to see what accelerated.</li></ol>
       <p class="note">Rulebook: <code>arc-loop/prompts/scout_preamble.md</code>. The loop never uses dimension filters, never trusts the natural-language router for time series, and drops partial periods before computing growth.</p></section>`;
+})();
 })();
 </script>
 """
@@ -417,11 +424,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--out", default=os.path.join(HERE, "index.html"))
+    ap.add_argument("--external-data", action="store_true",
+                    help="write the run data to data.json next to --out and have the page fetch it (used for the published page)")
     a = ap.parse_args()
-    html = build(a.run)
+    html, data = build(a.run, external=a.external_data)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as fh:
         fh.write(html)
     print(f"wrote {a.out} ({len(html)//1024} KB)")
+    if a.external_data:
+        dp = os.path.join(os.path.dirname(os.path.abspath(a.out)), "data.json")
+        with open(dp, "w") as fh:
+            json.dump(data, fh, indent=1)
+        print(f"wrote {dp} ({os.path.getsize(dp)//1024} KB)")
 
 
 if __name__ == "__main__":
