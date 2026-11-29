@@ -11,6 +11,17 @@ Two questions it is built to answer, run after run:
    hiring and software adoption are actually moving)
 2. Where is a quick buck? (cash in 30-90 days for a solo operator with little capital)
 
+## What stays out of this repository
+
+This repository is public, so the loop's run data is git-ignored and never pushed:
+
+- `arc-loop/ledger/` (raw Carbon Arc tables, derived signals, theses, the token budget): licensed data.
+- `arc-loop/prompts/operator_profile.md` (who the loop is finding opportunities for): personal.
+  Start from `operator_profile.example.md`.
+- `arc-loop/dashboard/index.html` (the built page embeds the run data). Publish it privately instead.
+
+Only the machinery is versioned: workflows, rulebook, engines, tests and the page builder.
+
 ## How it works
 
 ```
@@ -28,7 +39,7 @@ Carbon Arc panels ──► 11 scouts (one per lens) ──► signals.json ─�
 | Theses | `.claude/workflows/arc-loop-theses.js` | 5 angles → shortlist → research (WebSearch, ≤2 Firecrawl calls, QuickBooks industry benchmarks) → 3 refuters per thesis → synthesis |
 | Goal-seek | `engine/goalseek.py` and `dashboard/goalseek.js` | Subscription and deal models; bisection solver for any lever against any target (`mrr@12=10000`, `cum_net@3=10000`, `payback=6`) |
 | Dashboard | `dashboard/build.py` → `dashboard/index.html` | Momentum board, thesis cards with verdicts, interactive goal-seek playground, lessons, cost ledger |
-| Ledger | `ledger/budget.json`, `ledger/raw/`, `ledger/runs/<date>/` | Every billed call, every raw table, every run's signals/theses/goal-seek results |
+| Ledger (git-ignored) | `ledger/budget.json`, `ledger/raw/`, `ledger/runs/<date>/` | Every metered call, every raw table, every run's signals/theses/goal-seek results |
 
 ## Run the loop
 

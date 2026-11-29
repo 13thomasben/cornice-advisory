@@ -115,3 +115,10 @@ client/public/__manus__/version.json
 # Python
 __pycache__/
 *.pyc
+
+# Arc Loop: run data never goes in the repo (this repository is public).
+# The ledger holds licensed Carbon Arc tables and derived signals; the operator
+# profile holds personal preferences; the built dashboard embeds both.
+arc-loop/ledger/
+arc-loop/dashboard/index.html
+arc-loop/prompts/operator_profile.md

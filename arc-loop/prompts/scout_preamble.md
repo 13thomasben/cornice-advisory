@@ -77,8 +77,12 @@ Other scouts cover other lenses. Do not wander outside your lens.
 Something an operator could act on: a category/industry/technology/job family/app type that is
 growing or shrinking faster than its peers, a shift from physical to online, a cohort that is
 churning, a hiring surge in a function, management commentary that names a pain. Always include the
-numbers and dates behind it. Prefer B2B-adjacent and arbitrage-friendly signals (the operator prefers
-B2B with easy customer capture and dislikes consumer onboarding), but report strong consumer signals too.
+numbers and dates behind it. Weight signals by the operator profile if one exists
+(`arc-loop/prompts/operator_profile.md`, git-ignored), but report strong signals of every kind.
+
+## Privacy
+The ledger (`arc-loop/ledger/`) is git-ignored because this repository is public and the tables are licensed
+data. Create the folder if it is missing (`mkdir -p arc-loop/ledger/raw`). Never `git add -f` anything under it.
 
 ## Output
 Return ONLY the structured object requested (schema enforced). Each signal:
