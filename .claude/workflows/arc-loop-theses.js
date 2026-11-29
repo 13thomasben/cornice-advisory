@@ -177,7 +177,7 @@ const researched = await pipeline(
     .then(vs => {
       const verdicts = vs.filter(Boolean)
       const refutations = verdicts.filter(v => v.refuted).length
-      return { thesis: t, research: r, verdicts, refutations, survives: verdicts.length > 0 && refutations <= 1 }
+      return { thesis: t, research: r, verdicts, refutations, review_complete: verdicts.length === LENSES.length, survives: verdicts.length === LENSES.length && refutations <= 1 }
     }),
 )
 const results = researched.filter(Boolean)

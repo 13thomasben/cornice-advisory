@@ -6,6 +6,7 @@ Ledger plumbing for the Arc Loop.
     python3 ledger_tools.py goalseek     <run_date>                          # runs goal-seek on every researched thesis -> goalseek.json
     python3 ledger_tools.py diff         <run_a> <run_b>                     # which signals appeared / flipped / accelerated between runs
     python3 ledger_tools.py signals      <run_date> <text> [<text> ...]      # look up signals whose lens/entity/metric contains any of the texts
+    python3 ledger_tools.py thesis       <run_date> <thesis_id>              # one thesis with its research and review verdicts
 Stdlib only.
 """
 from __future__ import annotations
@@ -112,6 +113,26 @@ def diff(run_a: str, run_b: str) -> None:
     print(json.dumps({"new": new, "gone": gone, "changed": [{"before": x, "after": y} for x, y in changed]}, indent=2))
 
 
+def show_thesis(run: str, thesis_id: str) -> None:
+    """Print one researched thesis with its research findings and review verdicts (for reviser and reviewer agents)."""
+    with open(os.path.join(ROOT, "ledger", "runs", run, "theses.json")) as fh:
+        th = json.load(fh)
+    for x in th.get("results", []):
+        if x["thesis"]["id"] == thesis_id:
+            r = x.get("research") or {}
+            out = {"thesis": x["thesis"],
+                   "research": {k: r.get(k) for k in ("competitors", "demand_evidence", "industry_benchmark", "adjusted_params",
+                                                      "param_rationale", "red_flags", "green_flags", "sources_used")},
+                   "verdicts": [{k: v.get(k) for k in ("lens", "refuted", "confidence", "reasoning", "strongest_counterargument", "fix_if_any")}
+                                for v in x.get("verdicts", [])]}
+            if x.get("revised"):
+                out["revised"] = x["revised"]
+            print(json.dumps(out, indent=1))
+            return
+    print(f"no thesis {thesis_id!r} in run {run}", file=sys.stderr)
+    sys.exit(1)
+
+
 def find_signals(run: str, needles) -> None:
     with open(os.path.join(ROOT, "ledger", "runs", run, "signals_compact.json")) as fh:
         sigs = json.load(fh)
@@ -137,6 +158,8 @@ if __name__ == "__main__":
         diff(sys.argv[2], sys.argv[3])
     elif cmd == "signals":
         find_signals(sys.argv[2], sys.argv[3:])
+    elif cmd == "thesis":
+        show_thesis(sys.argv[2], sys.argv[3])
     else:
         print(__doc__)
         sys.exit(1)
