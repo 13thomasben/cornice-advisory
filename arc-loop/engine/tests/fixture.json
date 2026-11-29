@@ -63,6 +63,42 @@
       "params": {},
       "metric": "customers@12",
       "expected_metric": 51.41663950858349
+    },
+    {
+      "model": "deal",
+      "params": {
+        "build_months": 2,
+        "hours_build_month": 30,
+        "upfront_cost": 800,
+        "horizon_months": 12
+      },
+      "metric": "cum_net@12",
+      "expected_metric": 81400.0,
+      "solve": "close_rate",
+      "target": 20000,
+      "expected_feasible": true,
+      "expected_solution": 0.026904761791229248
+    },
+    {
+      "model": "deal",
+      "params": {
+        "prospects_per_month": 12,
+        "close_rate": 0.1
+      },
+      "metric": "p_zero_sales@3",
+      "expected_metric": 0.027323722447292545
+    },
+    {
+      "model": "subscription",
+      "params": {
+        "upfront_cost": 1500
+      },
+      "metric": "cum_net@18",
+      "expected_metric": 33979.35912065966,
+      "solve": "price",
+      "target": 30000,
+      "expected_feasible": true,
+      "expected_solution": 92.00330367684364
     }
   ]
 }

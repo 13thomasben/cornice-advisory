@@ -34,6 +34,19 @@ class SimulateTests(unittest.TestCase):
         self.assertAlmostEqual(r.hours, 20.0)
         self.assertAlmostEqual(sim.profit_per_hour(1), 225.0)
 
+    def test_build_hours_upfront_cost_and_zero_sale_odds(self):
+        base = {"prospects_per_month": 10, "close_rate": 0.1, "deal_value": 1000, "cost_per_deal": 0,
+                "hours_per_deal": 0, "hours_prospecting_month": 10, "fixed_cost_month": 0, "build_months": 2, "horizon_months": 4}
+        plain = gs.simulate("deal", base)
+        loaded = gs.simulate("deal", {**base, "hours_build_month": 30, "upfront_cost": 500})
+        self.assertAlmostEqual(plain.rows[-1].cumulative_hours, 20.0)          # two selling months x 10 h
+        self.assertAlmostEqual(loaded.rows[-1].cumulative_hours, 80.0)         # plus two build months x 30 h
+        self.assertAlmostEqual(plain.cumulative_net(4) - loaded.cumulative_net(4), 500.0)
+        self.assertAlmostEqual(plain.expected_sales(), 2.0)                    # 2 selling months x 1 deal
+        self.assertAlmostEqual(plain.p_zero_sales(), math.exp(-2.0))
+        self.assertAlmostEqual(plain.metric("p_zero_sales@3"), math.exp(-1.0))
+        self.assertAlmostEqual(plain.metric("sales@4"), 2.0)
+
     def test_unknown_param_rejected(self):
         with self.assertRaises(KeyError):
             gs.simulate("subscription", {"nope": 1})
@@ -115,6 +128,9 @@ def build_fixture():
         ("deal", {}, "cum_net@3", "close_rate", 10000),
         ("deal", {"deal_value": 8000, "cost_per_deal": 1500}, "cum_net@6", "prospects_per_month", 60000),
         ("subscription", {}, "customers@12", None, None),
+        ("deal", {"build_months": 2, "hours_build_month": 30, "upfront_cost": 800, "horizon_months": 12}, "cum_net@12", "close_rate", 20000),
+        ("deal", {"prospects_per_month": 12, "close_rate": 0.1}, "p_zero_sales@3", None, None),
+        ("subscription", {"upfront_cost": 1500}, "cum_net@18", "price", 30000),
     ]:
         sim = gs.simulate(model, params)
         case = {"model": model, "params": params, "metric": metric, "expected_metric": sim.metric(metric)}

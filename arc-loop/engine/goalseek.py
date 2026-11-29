@@ -34,7 +34,8 @@ SUBSCRIPTION_DEFAULTS: Dict[str, float] = {
     "fixed_cost_month": 400.0,# $ per month regardless of customers
     # time
     "build_months": 2,        # months before first sale (no revenue, fixed cost only)
-    "hours_per_month": 60.0,  # founder hours per month
+    "hours_per_month": 60.0,  # founder hours per month (counted in build months too)
+    "upfront_cost": 0.0,      # one-time cost in month 1 (validation tests, set-up, legal)
     "horizon_months": 18,
 }
 
@@ -47,7 +48,9 @@ DEAL_DEFAULTS: Dict[str, float] = {
     "close_rate": 0.10,         # prospects -> closed deals
     "hours_per_deal": 6.0,      # founder hours per closed deal (delivery)
     "hours_prospecting_month": 20.0,
+    "hours_build_month": 0.0,   # founder hours per month before selling starts
     "fixed_cost_month": 150.0,
+    "upfront_cost": 0.0,        # one-time cost in month 1 (validation tests, set-up, legal)
     "build_months": 0,
     "horizon_months": 6,
 }
@@ -120,6 +123,16 @@ class Simulation:
         r = self.row(month)
         return r.cumulative_net / r.cumulative_hours if r.cumulative_hours > 0 else 0.0
 
+    def expected_sales(self, month: Optional[int] = None) -> float:
+        """Expected number of sales (new customers or closed deals) through `month`."""
+        rows = self.rows if month is None else self.rows[:month]
+        return sum(r.new_customers for r in rows)
+
+    def p_zero_sales(self, month: Optional[int] = None) -> float:
+        """Chance of no sale at all through `month`, treating sales as a Poisson count.
+        The model's averages hide this: 1.4 expected sales still means a 25% chance of none."""
+        return math.exp(-self.expected_sales(month))
+
     def ltv(self) -> float:
         p = self.params
         if self.model != "subscription":
@@ -134,7 +147,7 @@ class Simulation:
         return self.ltv() / p["cac"] if p["cac"] > 0 else float("inf")
 
     def metric(self, name: str) -> float:
-        """Resolve a metric spec: 'mrr@12', 'cum_net@18', 'customers@6', 'payback', 'drawdown', 'ltv_cac', 'profit_per_hour@6', 'cum_revenue@3'."""
+        """Resolve a metric spec: 'mrr@12', 'cum_net@18', 'customers@6', 'payback', 'drawdown', 'ltv_cac', 'profit_per_hour@6', 'cum_revenue@3', 'sales@6', 'p_zero_sales@6'."""
         if "@" in name:
             key, m = name.split("@", 1)
             m = int(m)
@@ -157,6 +170,10 @@ class Simulation:
             return self.max_drawdown()
         if key == "ltv_cac":
             return self.ltv_to_cac()
+        if key == "sales":
+            return self.expected_sales(m)
+        if key == "p_zero_sales":
+            return self.p_zero_sales(m)
         raise ValueError(f"unknown metric {name!r}")
 
     def to_dict(self) -> dict:
@@ -173,6 +190,9 @@ class Simulation:
                 "ltv": self.ltv(),
                 "ltv_to_cac": None if math.isinf(self.ltv_to_cac()) else self.ltv_to_cac(),
                 "profit_per_hour_end": self.profit_per_hour(len(self.rows)),
+                "expected_sales_total": self.expected_sales(),
+                "p_zero_sales": self.p_zero_sales(),
+                "founder_hours_total": self.rows[-1].cumulative_hours if self.rows else 0.0,
             },
         }
 
@@ -214,8 +234,8 @@ def simulate(model: str, params: Dict[str, float]) -> Simulation:
             revenue = new * p["deal_value"]
             gross = revenue - new * p["cost_per_deal"]
             acq = 0.0
-            hours = (p["hours_prospecting_month"] if selling else 0.0) + new * p["hours_per_deal"]
-        fixed = p["fixed_cost_month"]
+            hours = (p["hours_prospecting_month"] if selling else p["hours_build_month"]) + new * p["hours_per_deal"]
+        fixed = p["fixed_cost_month"] + (p["upfront_cost"] if m == 1 else 0.0)
         net = gross - acq - fixed
         cum_net += net
         cum_hours += hours
@@ -247,6 +267,8 @@ DEFAULT_BOUNDS: Dict[str, tuple] = {
     "close_rate": (0.0, 1.0),
     "hours_per_deal": (0.0, 200.0),
     "hours_prospecting_month": (0.0, 400.0),
+    "hours_build_month": (0.0, 400.0),
+    "upfront_cost": (0.0, 100000.0),
 }
 
 

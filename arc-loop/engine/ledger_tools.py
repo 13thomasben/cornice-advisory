@@ -113,6 +113,10 @@ def run_goalseek(run: str) -> None:
             d["current_value"] = gs._coerce(model, params)[solve]
             base_sim = gs.simulate(model, params)
             d["at_current_params"] = {"metric_value": base_sim.metric(goal["metric"]), **base_sim.to_dict()["summary"]}
+            goal_month = int(goal["metric"].split("@")[1]) if "@" in goal["metric"] else len(base_sim.rows)
+            d["goal_month"] = goal_month
+            d["expected_sales_by_goal_month"] = base_sim.expected_sales(goal_month)
+            d["p_zero_sales_by_goal_month"] = base_sim.p_zero_sales(goal_month)
             selling = [r for r in base_sim.rows if r.month > base_sim.params["build_months"]] or base_sim.rows
             d["founder_hours_per_month_at_current"] = sum(r.hours for r in selling) / len(selling)
             d["sensitivity_top3"] = [s["param"] for s in gs.sensitivity(model, params, goal["metric"])[:3]]

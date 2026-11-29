@@ -8,12 +8,12 @@
   const SUBSCRIPTION_DEFAULTS = {
     price: 99.0, leads_per_month: 60.0, lead_growth: 0.05, conversion: 0.08, churn: 0.04,
     cac: 120.0, gross_margin: 0.8, fixed_cost_month: 400.0, build_months: 2, hours_per_month: 60.0,
-    horizon_months: 18,
+    upfront_cost: 0.0, horizon_months: 18,
   };
   const DEAL_DEFAULTS = {
     deal_value: 2500.0, cost_per_deal: 400.0, prospects_per_month: 40.0, prospect_growth: 0.0,
-    close_rate: 0.1, hours_per_deal: 6.0, hours_prospecting_month: 20.0, fixed_cost_month: 150.0,
-    build_months: 0, horizon_months: 6,
+    close_rate: 0.1, hours_per_deal: 6.0, hours_prospecting_month: 20.0, hours_build_month: 0.0, fixed_cost_month: 150.0,
+    upfront_cost: 0.0, build_months: 0, horizon_months: 6,
   };
   const MODELS = { subscription: SUBSCRIPTION_DEFAULTS, deal: DEAL_DEFAULTS };
   const INT_PARAMS = new Set(["build_months", "horizon_months"]);
@@ -22,7 +22,7 @@
     cac: [0, 5000], gross_margin: [0, 1], fixed_cost_month: [0, 50000], build_months: [0, 12],
     hours_per_month: [1, 400], horizon_months: [1, 60], deal_value: [1, 200000], cost_per_deal: [0, 100000],
     prospects_per_month: [0, 5000], prospect_growth: [-0.5, 1], close_rate: [0, 1], hours_per_deal: [0, 200],
-    hours_prospecting_month: [0, 400],
+    hours_prospecting_month: [0, 400], hours_build_month: [0, 400], upfront_cost: [0, 100000],
   };
   const LABELS = {
     price: "Price / customer / month ($)", leads_per_month: "Qualified leads / month", lead_growth: "Lead growth / month",
@@ -31,6 +31,7 @@
     hours_per_month: "Founder hours / month", horizon_months: "Horizon (months)", deal_value: "Revenue per deal ($)",
     cost_per_deal: "Direct cost per deal ($)", prospects_per_month: "Prospects / month", prospect_growth: "Prospect growth / month",
     close_rate: "Close rate", hours_per_deal: "Hours per deal", hours_prospecting_month: "Prospecting hours / month",
+    hours_build_month: "Founder hours / month while building", upfront_cost: "One-time cost in month 1 ($)",
   };
 
   function coerce(model, params) {
@@ -67,9 +68,9 @@
         revenue = nu * p.deal_value;
         gross = revenue - nu * p.cost_per_deal;
         acq = 0;
-        hours = (selling ? p.hours_prospecting_month : 0) + nu * p.hours_per_deal;
+        hours = (selling ? p.hours_prospecting_month : p.hours_build_month) + nu * p.hours_per_deal;
       }
-      const fixed = p.fixed_cost_month;
+      const fixed = p.fixed_cost_month + (m === 1 ? p.upfront_cost : 0);
       const net = gross - acq - fixed;
       cumNet += net; cumHours += hours;
       rows.push({ month: m, leads, new_customers: nu, customers, revenue, gross_profit: gross, acquisition_cost: acq,
@@ -93,6 +94,8 @@
     }
     maxDrawdown() { return Math.min(0, ...this.rows.map(r => r.cumulative_net)); }
     profitPerHour(m) { const r = this.row(m); return r.cumulative_hours > 0 ? r.cumulative_net / r.cumulative_hours : 0; }
+    expectedSales(m) { let s = 0; const n = m == null ? this.rows.length : Math.min(m, this.rows.length); for (let i = 0; i < n; i++) s += this.rows[i].new_customers; return s; }
+    pZeroSales(m) { return Math.exp(-this.expectedSales(m)); }
     ltv() {
       const p = this.params;
       if (this.model !== "subscription") return p.deal_value - p.cost_per_deal;
@@ -111,6 +114,8 @@
         case "payback": { const pb = this.paybackMonth(); return pb === null ? this.rows.length + 1 : pb; }
         case "drawdown": return this.maxDrawdown();
         case "ltv_cac": return this.ltvToCac();
+        case "sales": return this.expectedSales(m);
+        case "p_zero_sales": return this.pZeroSales(m);
         default: throw new Error(`unknown metric ${name}`);
       }
     }
@@ -118,7 +123,8 @@
       const n = this.rows.length;
       return { mrr_end: this.mrr(n), cum_net_end: this.cumulativeNet(n), cum_revenue_end: this.cumulativeRevenue(n),
         payback_month: this.paybackMonth(), max_drawdown: this.maxDrawdown(), ltv: this.ltv(),
-        ltv_to_cac: isFinite(this.ltvToCac()) ? this.ltvToCac() : null, profit_per_hour_end: this.profitPerHour(n) };
+        ltv_to_cac: isFinite(this.ltvToCac()) ? this.ltvToCac() : null, profit_per_hour_end: this.profitPerHour(n),
+        expected_sales_total: this.expectedSales(), p_zero_sales: this.pZeroSales(), founder_hours_total: n ? this.rows[n - 1].cumulative_hours : 0 };
     }
   }
 

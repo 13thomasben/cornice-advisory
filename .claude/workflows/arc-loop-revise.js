@@ -24,9 +24,11 @@ const GOALSEEK_DOC = `GOAL-SEEK ENGINE (deterministic, run it yourself with Bash
   ${GS} --model deal --set ... solve --solve close_rate --target cum_net@6=20000        # value of one lever needed to hit a target
   ${GS} --model subscription --set ... sensitivity --metric mrr@12                     # which lever matters most
 Models and parameter keys:
-  subscription: price, leads_per_month, lead_growth, conversion, churn, cac, gross_margin, fixed_cost_month, build_months, hours_per_month, horizon_months
-  deal: deal_value, cost_per_deal, prospects_per_month, prospect_growth, close_rate, hours_per_deal, hours_prospecting_month, fixed_cost_month, build_months, horizon_months
-Metrics: mrr@N, cum_net@N, cum_revenue@N, customers@N, profit_per_hour@N, payback (N = month).
+  subscription: price, leads_per_month, lead_growth, conversion, churn, cac, gross_margin, fixed_cost_month, upfront_cost, build_months, hours_per_month, horizon_months
+  deal: deal_value, cost_per_deal, prospects_per_month, prospect_growth, close_rate, hours_per_deal, hours_prospecting_month, hours_build_month, fixed_cost_month, upfront_cost, build_months, horizon_months
+  (subscription also takes upfront_cost.) Put validation-test and set-up costs in upfront_cost and founder hours before selling in hours_build_month.
+Metrics: mrr@N, cum_net@N, cum_revenue@N, customers@N, profit_per_hour@N, sales@N, p_zero_sales@N, payback (N = month).
+The simulate summary prints expected_sales_total and p_zero_sales (the chance of no sale at all). State outcomes in whole sales: 1.4 expected sales is still a 25% chance of none.
 In the deal model monthly hours = hours_prospecting_month + closed deals x hours_per_deal; read cumulative hours from simulate and divide by months sold.`
 
 const REVISED_SCHEMA = {
@@ -41,9 +43,10 @@ const REVISED_SCHEMA = {
     params: { type: 'object', additionalProperties: { type: 'number' } },
     primary_goal: { type: 'object', properties: { metric: { type: 'string' }, target: { type: 'number' }, solve_for: { type: 'string' } }, required: ['metric', 'target', 'solve_for'] },
     goalseek_result: { type: 'object', properties: {
-      command: { type: 'string' }, required_value: { type: 'number' }, evidence_backed_value: { type: 'number' },
-      feasible: { type: 'boolean' }, founder_hours_per_month: { type: 'number' }, note: { type: 'string' } },
-      required: ['command', 'required_value', 'evidence_backed_value', 'feasible', 'founder_hours_per_month', 'note'] },
+      command: { type: 'string' }, required_value: { type: 'number' }, evidence_backed_value: { type: 'number', description: 'the lever value the plan assumes' },
+      lever_basis: { type: 'string', enum: ['measured', 'sourced_benchmark', 'researcher_estimate'], description: 'where that value comes from; be honest, most are researcher_estimate' },
+      feasible: { type: 'boolean' }, founder_hours_per_month: { type: 'number' }, p_zero_sales_by_goal_month: { type: 'number' }, note: { type: 'string' } },
+      required: ['command', 'required_value', 'evidence_backed_value', 'lever_basis', 'feasible', 'founder_hours_per_month', 'p_zero_sales_by_goal_month', 'note'] },
     validation_tests: { type: 'array', items: { type: 'object', properties: {
       test: { type: 'string' }, cost_usd: { type: 'number' }, days: { type: 'number' }, pass_criterion: { type: 'string' }, kill_criterion: { type: 'string' } },
       required: ['test', 'cost_usd', 'days', 'pass_criterion', 'kill_criterion'] } },
