@@ -35,8 +35,9 @@ Carbon Arc panels ──► 11 scouts (one per lens) ──► signals.json ─�
 |---|---|---|
 | Scouts | `.claude/workflows/arc-loop-scouts.js` | 11 agents, one Carbon Arc lens each, strict billed-call budgets, raw tables saved to `ledger/raw/` |
 | Rulebook | `prompts/scout_preamble.md` | Everything learned about Carbon Arc pricing, routing misfires and safe query shapes |
-| Momentum math | `engine/momentum.py` | Drops partial periods, computes YoY, acceleration, share shift, rank moves; joins same-quarter rankings across years |
-| Theses | `.claude/workflows/arc-loop-theses.js` | 5 angles → shortlist → research (WebSearch, ≤2 Firecrawl calls, QuickBooks industry benchmarks) → 3 refuters per thesis → synthesis |
+| Momentum math | `engine/momentum.py` | Drops partial periods, computes YoY, acceleration, share shift, rank moves; joins same-quarter rankings across years; sums Online/Physical splits |
+| Critic | `.claude/workflows/arc-loop-critic.js` | Reads the whole ledger, lists weak spots and unverified claims, proposes and runs a few cheap verification queries |
+| Theses | `.claude/workflows/arc-loop-theses.js` | 5 angles → shortlist → research (web search, QuickBooks industry benchmarks; no paid tools) → 3 refuters per thesis → synthesis |
 | Goal-seek | `engine/goalseek.py` and `dashboard/goalseek.js` | Subscription and deal models; bisection solver for any lever against any target (`mrr@12=10000`, `cum_net@3=10000`, `payback=6`) |
 | Dashboard | `dashboard/build.py` → `dashboard/index.html` | Momentum board, thesis cards with verdicts, interactive goal-seek playground, lessons, cost ledger |
 | Ledger (git-ignored) | `ledger/budget.json`, `ledger/raw/`, `ledger/runs/<date>/` | Every metered call, every raw table, every run's signals/theses/goal-seek results |
@@ -44,28 +45,36 @@ Carbon Arc panels ──► 11 scouts (one per lens) ──► signals.json ─�
 ## Run the loop
 
 ```bash
-# 0. tests (engine + JS parity)
+# 0. tests (engines + JS parity)
 python3 -I -m unittest discover -s arc-loop/engine/tests
 node arc-loop/dashboard/goalseek.test.mjs
 
-# 1. scouts (in Claude Code; ≤27 metered Carbon Arc calls against the daily token allotment, no purchases)
-#    Workflow name: arc-loop-scouts   args: {"run_date": "2026-11-28"}
-#    -> save the returned object to arc-loop/ledger/runs/<date>/signals.json
+# 1. scouts, in Claude Code. Workflow: arc-loop-scouts   args: {"run_date": "YYYY-MM-DD"}
+#    At most 27 metered Carbon Arc calls against the daily token allotment. Raw tables land in ledger/raw/.
+#    Save the workflow's returned object to a file, then:
+python3 -I arc-loop/engine/ledger_tools.py save-signals YYYY-MM-DD scouts_result.json
 
-# 2. theses (in Claude Code; free web research + QuickBooks benchmarks only, no paid tools)
-#    Workflow name: arc-loop-theses   args: {"run_date": ..., "signals": [...], "headlines": [...], "operator_profile": "..."}
-#    -> save to arc-loop/ledger/runs/<date>/theses.json
+# 2. critic, in Claude Code. Workflow: arc-loop-critic   args: {"run_date": ..., "max_calls": 6, "max_fills": 3}
+#    Reads the ledger, lists unverified claims, and runs a few cheap verification queries.
+#    Pass max_calls 0 for critique only. Record corrections in ledger/runs/<date>/fills.md.
 
-# 3. goal-seek the survivors
-python3 -I arc-loop/engine/goalseek.py batch < jobs.json > arc-loop/ledger/runs/<date>/goalseek.json
+# 3. theses, in Claude Code. Workflow: arc-loop-theses   args: {"run_date": ..., "n_signals": 158}
+#    Five angles, shortlist, web research + QuickBooks benchmarks, three adversarial reviewers per thesis,
+#    synthesis. No metered or paid tools. Save the returned object, then:
+python3 -I arc-loop/engine/ledger_tools.py save-theses YYYY-MM-DD theses_result.json
 
-# 4. rebuild the dashboard
-python3 -I arc-loop/dashboard/build.py --run <date>
+# 4. goal-seek every researched thesis, then build the page
+python3 -I arc-loop/engine/ledger_tools.py goalseek YYYY-MM-DD
+python3 -I arc-loop/dashboard/build.py --run YYYY-MM-DD                      # self-contained local page (git-ignored)
+python3 -I arc-loop/dashboard/build.py --run YYYY-MM-DD --out <dir>/page.html --external-data   # page + data.json for private publishing
+
+# 5. next run: see what moved
+python3 -I arc-loop/engine/ledger_tools.py diff <previous-date> <new-date>
+python3 -I arc-loop/engine/ledger_tools.py signals YYYY-MM-DD "application software" "commercial services"
 ```
 
-To run it on a schedule, use `/loop` in Claude Code or a scheduled task that posts the two workflow
-invocations; the scouts are idempotent per `run_date` (they skip tables already saved under
-`ledger/raw/<run_date>_*`).
+Run it weekly: the same-quarter rankings only change when a new quarter completes, so most weeks the
+value is in the critic's verification queries and in re-reviewing theses against fresh evidence.
 
 ## Goal-seek CLI
 
@@ -100,6 +109,12 @@ Metrics: `mrr@N`, `cum_net@N`, `cum_revenue@N`, `customers@N`, `profit_per_hour@
 - `framework_to_insight` accepts about 4 category entities per call, and a few ids (73, 116) make the
   whole call fail even though discovery accepts them.
 - The most recent quarter is always partial. Drop it before computing growth.
+- Verify before you believe. The first run's most dramatic lens (technology adoption: "Squarespace +1,091%",
+  "Google -59%") was an incomplete monthly bucket; one 4.99-token query a month earlier exposed it. Its most
+  quoted B2B signal (Developer Tools +80.6%) sat on a base 30 times smaller than the category around it.
+  The critic workflow exists to catch exactly this.
+- Some categories return zero rows even though discovery accepts them (legal, tax preparation, landscaping,
+  health-care support). The card panel cannot see services paid by ACH or check.
 
 ## Costs of the first run (2026-11-28)
 
