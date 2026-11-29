@@ -1,7 +1,7 @@
 export const meta = {
   name: 'arc-loop-theses',
   description: 'Arc Loop round 2: momentum signals -> opportunity theses from 5 angles -> shortlist -> web/benchmark research -> 3-lens adversarial verify -> synthesis',
-  whenToUse: 'After arc-loop-scouts. args: {run_date, signals: [...compact signals...], operator_profile: "...", headlines: [...]}',
+  whenToUse: 'After arc-loop-scouts and ledger_tools.py save-signals. args: {run_date: "YYYY-MM-DD", n_signals?: 146}. Reads the ledger files itself; uses no metered or paid tools.',
   phases: [
     { title: 'Theses', detail: '5 angle generators over the full signal set' },
     { title: 'Shortlist', detail: 'dedupe and pick 10-12 distinct theses' },
@@ -18,6 +18,8 @@ const SIGNALS_FILE = `arc-loop/ledger/runs/${RUN_DATE}/signals_compact.json`
 const HEADLINES_FILE = `arc-loop/ledger/runs/${RUN_DATE}/headlines.json`
 const PROFILE_FILE = 'arc-loop/prompts/operator_profile.md'
 const READ_CONTEXT = `FIRST, read the context files with Bash: \`cat ${PROFILE_FILE}\` (who this is for), \`cat ${HEADLINES_FILE}\` (one headline per data lens), and \`cat ${SIGNALS_FILE}\` (${N_SIGNALS} momentum signals as JSON: lens, entity, metric, direction, magnitude, magnitude_kind, period, evidence, why_it_matters, confidence). Read all of them before thinking.`
+// Research, review, shortlist and synthesis agents get a light context: they look signals up instead of loading all of them.
+const LIGHT_CONTEXT = `FIRST, read with Bash: \`cat ${PROFILE_FILE}\` (who this is for), \`cat ${HEADLINES_FILE}\` (one headline per data lens) and \`cat arc-loop/ledger/runs/${RUN_DATE}/fills.md 2>/dev/null\` (late verification queries that CORRECT some earlier signals; they override anything a thesis cites). Do NOT cat the full signals file (120 KB). To check any number a thesis cites, look it up: \`python3 -I arc-loop/engine/ledger_tools.py signals ${RUN_DATE} "<entity or lens text>" ["<another>" ...]\` prints the matching signals (lens, entity, metric, direction, magnitude, period, evidence, confidence).`
 
 const ANGLES = [
   { key: 'b2b_arbitrage', name: 'B2B service arbitrage', brief: 'Find services businesses already pay for (card spend, hiring, filings commentary) where an AI-native solo operator can deliver the same outcome at 30-70% lower cost, win customers through a simple channel (referral, outbound to a list, marketplace), and needs no consumer onboarding. Think: productized services, done-for-you, resale of capacity.' },
@@ -94,7 +96,7 @@ function researchPrompt(t) {
 
 THESIS (JSON): ${JSON.stringify(t)}
 
-${READ_CONTEXT} You may grep the signals file for the entities this thesis cites.
+${LIGHT_CONTEXT}
 
 Your job: find out whether this is real, who already does it, what they charge, and what a realistic unit-economics parameter set looks like. Tools and budgets:
 - WebSearch (free): use 3-5 searches (mode "standard"; "extended" only for pricing/availability). Look for competitors, their pricing pages, recent demand evidence (news, job posts, forum complaints), and anyone who tried and failed.
@@ -127,9 +129,9 @@ Try hard to REFUTE this thesis. Default to refuted=true if you are uncertain. On
 
 THESIS: ${JSON.stringify(t)}
 RESEARCH FINDINGS: ${JSON.stringify(r)}
-${READ_CONTEXT} For the data_misread lens also read the raw tables the signal came from under arc-loop/ledger/raw/${RUN_DATE}_<lens>_*.md and the rulebook arc-loop/prompts/scout_preamble.md.
+${LIGHT_CONTEXT} For the data_misread lens also look at the raw tables behind the cited signals: \`ls arc-loop/ledger/raw/ | grep ${RUN_DATE}_<lens>\` then \`head -40\` the relevant file (they are small), and recompute any growth figure you doubt with \`python3 -I arc-loop/engine/momentum.py --period quarter --today ${RUN_DATE} < file.md\`.
 
-You may use WebSearch (≤3 searches) to check a specific claim. No paid or credit-consuming tools of any kind (no Firecrawl, no Composio execution, no billed Carbon Arc calls). Return only the structured verdict; confidence is how sure you are of your verdict (0-1); fix_if_any is the one change that would make the thesis survive your lens.`
+You may use WebSearch (≤2 searches) to check a specific claim. No paid or credit-consuming tools of any kind (no Firecrawl, no Composio execution, no billed Carbon Arc calls). Return only the structured verdict; confidence is how sure you are of your verdict (0-1); fix_if_any is the one change that would make the thesis survive your lens.`
 }
 
 const SYNTH_SCHEMA = {
@@ -160,9 +162,9 @@ phase('Shortlist')
 const short = await agent(`You are the portfolio editor of the Arc Loop (run ${RUN_DATE}). Here are ${allTheses.length} opportunity theses from 5 angles (JSON):
 ${JSON.stringify(allTheses.map(t => ({ id: t.id, title: t.title, type: t.type, angle: t.angle, one_liner: t.one_liner, target_customer: t.target_customer, price_point: t.price_point, why_now: t.why_now, fit_score: t.fit_score })))}
 
-${READ_CONTEXT}
+${LIGHT_CONTEXT}
 
-Pick a shortlist of exactly 6 DISTINCT theses to research: merge near-duplicates (note merged_from), keep a mix of at least 2 quick_buck and at least 3 company theses, favor B2B + easy capture + strong signal backing, and keep at least one from each angle unless an angle is weak. Drop the rest with a one-line reason each. Return only the structured object.`,
+Pick a shortlist of exactly 6 DISTINCT theses to research: merge near-duplicates (note merged_from), keep a mix of at least 2 quick_buck and at least 3 company theses, favor B2B + easy capture + strong signal backing, drop or down-rank any thesis whose why_now rests mainly on signals that fills.md marks as artifacts or small-base outliers, and keep at least one from each angle unless an angle is weak. Drop the rest with a one-line reason each. Return only the structured object.`,
   { label: 'shortlist', phase: 'Shortlist', schema: SHORTLIST_SCHEMA })
 const byId = Object.fromEntries(allTheses.map(t => [t.id, t]))
 const shortlist = (short ? short.shortlist : []).map(s => byId[s.id]).filter(Boolean)
@@ -185,7 +187,7 @@ log(`verify: ${survivors.length}/${results.length} theses survive (≤1 of 3 len
 phase('Synthesize')
 const synth = await agent(`You are the managing partner of the Arc Loop (run ${RUN_DATE}). Below are the researched and adversarially reviewed theses. Rank the SURVIVORS (and mention the best refuted one only if its fix is trivial), extract 6-10 lessons about building a company in the AI age grounded in this run's data, write a 7-step playbook, and a quick-buck shortlist with expected 90-day net and hours.
 
-${READ_CONTEXT}
+${LIGHT_CONTEXT}
 
 RESULTS (JSON): ${JSON.stringify(results.map(x => ({ thesis: x.thesis, research: { competitors: x.research.competitors, demand_evidence: x.research.demand_evidence, industry_benchmark: x.research.industry_benchmark, adjusted_params: x.research.adjusted_params, red_flags: x.research.red_flags, green_flags: x.research.green_flags }, verdicts: x.verdicts.map(v => ({ lens: v.lens, refuted: v.refuted, confidence: v.confidence, reasoning: v.reasoning, fix_if_any: v.fix_if_any })), survives: x.survives })))}
 
