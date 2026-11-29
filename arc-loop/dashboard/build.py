@@ -31,6 +31,7 @@ def build(run: str) -> str:
     signals = load(os.path.join(runs, "signals.json"), {"scouts": []})
     theses = load(os.path.join(runs, "theses.json"), {"results": [], "synthesis": None})
     goalseek = load(os.path.join(runs, "goalseek.json"), [])
+    critique = load(os.path.join(runs, "critique.json"), None)
     budget = load(os.path.join(ROOT, "ledger", "budget.json"), {})
     with open(os.path.join(HERE, "goalseek.js")) as fh:
         gs_js = fh.read()
@@ -71,6 +72,7 @@ def build(run: str) -> str:
         "synthesis": {"lessons": synth.get("lessons", []), "playbook": synth.get("playbook", []),
                        "quick_buck": synth.get("quick_buck_shortlist", []), "rerun": synth.get("rerun_next_loop", [])},
         "budget": budget,
+        "critique": critique,
     }
     html = TEMPLATE.replace("/*__GOALSEEK_JS__*/", gs_js).replace("/*__DATA__*/", json.dumps(data).replace("</", "<\\/"))
     return html
@@ -179,6 +181,10 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
 
 <h2 id="lessons">What this run says about building a company in the AI age</h2>
 <div id="lessons"></div>
+
+<h2 id="critique">What this run could not verify</h2>
+<p class="note">A separate critic agent read the whole ledger and asked what modality was not run, which claims rest on thin data, and which single extra query would most change the ranking. Nothing here was bought; the proposed fills are queued for a future run.</p>
+<div id="critique"></div>
 
 <h2 id="ops">Loop operations</h2>
 <div class="ops" id="ops"></div>
@@ -375,6 +381,18 @@ renderGS();
     ${S.quick_buck.length?`<section class="lens"><h3>Quick-buck shortlist</h3><div class="tablewrap"><table><thead><tr><th>Thesis</th><th class="num">Expected net, 90d</th><th class="num">Hours</th><th>Risk</th></tr></thead><tbody>${S.quick_buck.map(q=>{const t=DATA.theses.find(x=>x.id===q.thesis_id);return `<tr><td>${esc(t?t.title:q.thesis_id)}</td><td class="num">${usd(q.expected_net_90d_usd)}</td><td class="num">${num(q.hours_90d,0)}</td><td>${esc(q.risk)}</td></tr>`}).join('')}</tbody></table></div></section>`:''}
     ${S.rerun.length?`<section class="lens"><h3>Next loop</h3><ul>${S.rerun.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></section>`:''}
   </div>`;
+})();
+
+// ---- critique
+(function(){
+  const C = DATA.critique; const host = $('#critique');
+  if (!C){ host.innerHTML = '<div class="empty">Run the arc-loop-critic workflow to populate this section.</div>'; return; }
+  const sev = s => s==='high' ? 'ko' : (s==='medium' ? 'wn' : '');
+  host.innerHTML = `<div class="grid">
+    <section class="lens"><h3>Weak spots</h3><ul>${C.missing_or_weak.map(m=>`<li><span class="pill ${sev(m.severity)}">${esc(m.severity)}</span> <b>${esc(m.what)}</b><div class="note">${esc(m.why_it_matters)}</div></li>`).join('')}</ul></section>
+    <section class="lens"><h3>Unverified claims</h3><ul>${C.unverified_claims.map(u=>`<li><b>${esc(u.claim)}</b>${u.used_by?` <span class="note">(${esc(u.used_by)})</span>`:''}<div class="note">Verify: ${esc(u.how_to_verify)}</div></li>`).join('')}</ul></section>
+    <section class="lens"><h3>Queued fills (not bought)</h3><ul>${C.fills.map(f=>`<li><b>${esc(f.title)}</b> · ${f.budget_calls} metered call${f.budget_calls===1?'':'s'}<div class="note">${esc(f.value)}</div></li>`).join('')}</ul>${C.skip.length?`<p class="note"><b>Deliberately skipped:</b> ${C.skip.map(esc).join(' · ')}</p>`:''}</section>
+  </div><details><summary>Coverage summary</summary><p class="note">${esc(C.coverage_summary)}</p></details>`;
 })();
 
 // ---- ops
