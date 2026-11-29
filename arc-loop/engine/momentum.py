@@ -8,6 +8,7 @@ YoY growth, acceleration, share shift and a simple momentum score per series.
     python3 momentum.py --period quarter < table.md
     python3 momentum.py --period month --json rows.json
     python3 momentum.py --period quarter --keep-partial < table.md   # if you know the last bucket is complete
+    python3 momentum.py --period quarter --sum-dims < table.md       # collapse Online/Physical rows into one series per entity
 
 Stdlib only. Deterministic.
 """
@@ -50,8 +51,9 @@ def _num(s: str) -> Optional[float]:
         return None
 
 
-def series_from_rows(rows: List[dict]) -> Tuple[Dict[tuple, Dict[str, float]], str, List[str]]:
-    """Return {(entity, dim1, dim2...): {date: value}}, metric column name, dimension names."""
+def series_from_rows(rows: List[dict], sum_dims: bool = False) -> Tuple[Dict[tuple, Dict[str, float]], str, List[str]]:
+    """Return {(entity, dim1, dim2...): {date: value}}, metric column name, dimension names.
+    With sum_dims=True extra dimension columns are summed away, giving one series per entity."""
     if not rows:
         return {}, "", []
     cols = list(rows[0].keys())
@@ -66,9 +68,13 @@ def series_from_rows(rows: List[dict]) -> Tuple[Dict[tuple, Dict[str, float]], s
         d = r.get(date_col, "") if date_col else ""
         if v is None or (date_col and not DATE_RE.match(d)):
             continue
-        key = (r.get(name_col, "*"),) + tuple(r.get(c, "") for c in dims)
-        out[key][d] = v
-    return out, metric_col, dims
+        if sum_dims:
+            key = (r.get(name_col, "*"),)
+            out[key][d] = out[key].get(d, 0.0) + v
+        else:
+            key = (r.get(name_col, "*"),) + tuple(r.get(c, "") for c in dims)
+            out[key][d] = v
+    return out, metric_col, ([] if sum_dims else dims)
 
 
 def _periods_back(period: str) -> int:
@@ -139,6 +145,7 @@ def main(argv=None) -> int:
     ap.add_argument("--period", choices=["day", "week", "month", "quarter", "year"], default="quarter")
     ap.add_argument("--json", help="JSON file of rows (list of dicts with DATE, ENTITY NAME, metric) instead of stdin markdown")
     ap.add_argument("--keep-partial", action="store_true")
+    ap.add_argument("--sum-dims", action="store_true", help="sum across extra dimension columns (e.g. TRANSACTION METHOD)")
     ap.add_argument("--today", help="YYYY-MM-DD override for partial-period detection")
     ap.add_argument("--min-abs-yoy", type=float, default=0.0, help="only print rows with |yoy| >= this")
     a = ap.parse_args(argv)
@@ -147,7 +154,7 @@ def main(argv=None) -> int:
             rows = json.load(fh)
     else:
         rows = parse_markdown_table(sys.stdin.read())
-    series, metric, dims = series_from_rows(rows)
+    series, metric, dims = series_from_rows(rows, sum_dims=a.sum_dims)
     today = date.fromisoformat(a.today) if a.today else None
     res = analyze(series, a.period, drop_partial=not a.keep_partial, today=today)
     res = [r for r in res if r["yoy"] is None or abs(r["yoy"]) >= a.min_abs_yoy]

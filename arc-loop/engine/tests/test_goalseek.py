@@ -153,6 +153,19 @@ class MomentumTests(unittest.TestCase):
         self.assertEqual(res[0]["last_complete_period"], "2026-09-30")
         self.assertAlmostEqual(res[0]["yoy"], 0.5)
 
+    def test_sum_dims(self):
+        import momentum as mo
+        rows = [
+            {"DATE": "2026-09-30", "ENTITY NAME": "A", "TRANSACTION METHOD": "Online", "X": "10"},
+            {"DATE": "2026-09-30", "ENTITY NAME": "A", "TRANSACTION METHOD": "Physical", "X": "5"},
+        ]
+        split, _, dims = mo.series_from_rows(rows)
+        self.assertEqual(len(split), 2)
+        self.assertEqual(dims, ["TRANSACTION METHOD"])
+        total, _, dims2 = mo.series_from_rows(rows, sum_dims=True)
+        self.assertEqual(total[("A",)]["2026-09-30"], 15.0)
+        self.assertEqual(dims2, [])
+
     def test_markdown_parse(self):
         import momentum as mo
         md = "| DATE | ENTITY NAME | V |\n|:--|:--|--:|\n| 2026-03-31 | Z | 1,000 |\n"

@@ -66,6 +66,7 @@ def build(run: str, external: bool = False):
         "run": run,
         "built": date.today().isoformat(),
         "lenses": [{"key": s["lens"], "headline": s.get("headline"), "signals": s.get("signals", []),
+                     "status": s.get("status"), "status_note": s.get("status_note"),
                      "spend": s.get("total_spend_usd", 0), "gaps": s.get("data_gaps", []),
                      "calls": s.get("billed_calls", [])} for s in signals.get("scouts", [])],
         "failed_lenses": signals.get("failed_lenses", []),
@@ -185,7 +186,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
 <div id="lessons"></div>
 
 <h2 id="critique">What this run could not verify</h2>
-<p class="note">A separate critic agent read the whole ledger and asked what modality was not run, which claims rest on thin data, and which single extra query would most change the ranking. Nothing here was bought; the proposed fills are queued for a future run.</p>
+<p class="note">A separate critic agent read the whole ledger and asked what modality was not run, which claims rest on thin data, and which single extra query would most change the ranking. Its three proposed fills were then run as five verification queries; their results appear on the momentum board as "check" lenses and overturned one lens outright.</p>
 <div id="critique"></div>
 
 <h2 id="ops">Loop operations</h2>
@@ -231,8 +232,10 @@ function hideTip(){ tip.style.opacity = 0; }
     const quant = [...byEnt.values()].sort((a,b)=>b.magnitude-a.magnitude).slice(0,12);
     const qual = l.signals.filter(s => !quant.includes(s));
     const el = document.createElement('section'); el.className='lens';
-    el.innerHTML = `<div class="head"><h3>${esc(l.key.replace(/_/g,' '))}</h3><small>${num(l.spend,0)} tokens · ${l.signals.length} signals</small></div><div class="headline">${esc(l.headline||'')}</div>`;
-    if (quant.length){
+    const isFill = l.key.startsWith('fill_');
+    const stPill = l.status==='artifact' ? '<span class="pill ko">artifact · do not use</span>' : l.status==='qualified' ? '<span class="pill wn">qualified by later check</span>' : isFill ? '<span class="pill ok">verification query</span>' : '';
+    el.innerHTML = `<div class="head"><h3>${esc(l.key.replace(/^fill_/,'check: ').replace(/_/g,' '))}</h3><small>${num(l.spend,0)} tokens · ${l.signals.length} signals</small></div>${stPill?`<div>${stPill}</div>`:''}<div class="headline">${esc(l.headline||'')}</div>${l.status_note?`<div class="note">${esc(l.status_note)}</div>`:''}`;
+    if (quant.length && l.status!=='artifact'){
       const rowH = 22, labelW = 156, w = 460, chartW = w - labelW - 64, h = quant.length*rowH + 8;
       const maxAbs = Math.max(0.01, ...quant.map(s=>Math.abs(s.magnitude)));
       const x0 = labelW + chartW*(maxAbs/(2*maxAbs));
@@ -396,7 +399,7 @@ renderGS();
   host.innerHTML = `<div class="grid">
     <section class="lens"><h3>Weak spots</h3><ul>${C.missing_or_weak.map(m=>`<li><span class="pill ${sev(m.severity)}">${esc(m.severity)}</span> <b>${esc(m.what)}</b><div class="note">${esc(m.why_it_matters)}</div></li>`).join('')}</ul></section>
     <section class="lens"><h3>Unverified claims</h3><ul>${C.unverified_claims.map(u=>`<li><b>${esc(u.claim)}</b>${u.used_by?` <span class="note">(${esc(u.used_by)})</span>`:''}<div class="note">Verify: ${esc(u.how_to_verify)}</div></li>`).join('')}</ul></section>
-    <section class="lens"><h3>Queued fills (not bought)</h3><ul>${C.fills.map(f=>`<li><b>${esc(f.title)}</b> · ${f.budget_calls} metered call${f.budget_calls===1?'':'s'}<div class="note">${esc(f.value)}</div></li>`).join('')}</ul>${C.skip.length?`<p class="note"><b>Deliberately skipped:</b> ${C.skip.map(esc).join(' · ')}</p>`:''}</section>
+    <section class="lens"><h3>Fills the critic proposed (since run)</h3><ul>${C.fills.map(f=>`<li><b>${esc(f.title)}</b> · ${f.budget_calls} metered call${f.budget_calls===1?'':'s'}<div class="note">${esc(f.value)}</div></li>`).join('')}</ul>${C.skip.length?`<p class="note"><b>Deliberately skipped:</b> ${C.skip.map(esc).join(' · ')}</p>`:''}</section>
   </div><details><summary>Coverage summary</summary><p class="note">${esc(C.coverage_summary)}</p></details>`;
 })();
 

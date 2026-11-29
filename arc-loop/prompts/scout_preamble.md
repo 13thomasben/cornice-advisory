@@ -67,6 +67,15 @@ Other scouts cover other lenses. Do not wander outside your lens.
 - **Partial periods**: the most recent quarter/month in a series is usually incomplete (e.g. a 2026-12-31 quarter bucket containing only Oct 1–Nov 25). Drop it before computing growth. State the last COMPLETE period you used.
 - Record every billed call: question/params, price, rows returned (compact), and the `last_data_refresh`.
 
+- Responses sometimes come back split by TRANSACTION METHOD (Online / Physical) at no extra cost. That is a
+  free online-share signal. Use `momentum.py --sum-dims` for the per-entity total and plain `momentum.py` for
+  each method. An entity that returns zero rows is a wasted slot: never retry it (seen for 907 Legal Services,
+  1127 Tax Preparation, 1138 Landscaping, 973 Health Care Support, 986 Primary Care, 1030 Advertising, 995).
+- Insight 17610 (technology customer counts) is NOT usable for time trends: monthly detection counts changed
+  scale during 2026 (GitHub 3,870 in Oct 2025, 89,980 in Sep 2026, 14,195 in a still-filling Oct 2026 bucket).
+  Use it only for same-month cross-sections (relative share between comparable tools), and never use the most
+  recent month.
+
 ## Momentum math (do it yourself, in your head or with a quick Bash python3 -c)
 - YoY growth = latest complete period / same period one year earlier − 1.
 - Acceleration = YoY growth of latest period − YoY growth of the period one year earlier (is growth speeding up?).
