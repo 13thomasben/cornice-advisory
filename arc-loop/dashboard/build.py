@@ -111,7 +111,7 @@ header{padding-block:40px 8px;display:grid;gap:14px}
 .pill.ok{border-color:var(--good);color:var(--good)} .pill.ko{border-color:var(--bad);color:var(--bad)} .pill.wn{border-color:var(--warn);color:var(--warn)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .lens{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0;display:grid;gap:10px;align-content:start}
-.lens .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lens .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;align-items:baseline}
 .lens .head small{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lens .headline{color:var(--fg);font-size:.95rem}
 .chart{width:100%;display:block;overflow:visible}
