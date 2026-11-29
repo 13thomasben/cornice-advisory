@@ -33,6 +33,7 @@ def build(run: str, external: bool = False):
     theses = load(os.path.join(runs, "theses.json"), {"results": [], "synthesis": None})
     goalseek = load(os.path.join(runs, "goalseek.json"), [])
     critique = load(os.path.join(runs, "critique.json"), None)
+    goalseek_first = load(os.path.join(runs, "goalseek_first_draft.json"), [])
     budget = load(os.path.join(ROOT, "ledger", "budget.json"), {})
     with open(os.path.join(HERE, "goalseek.js")) as fh:
         gs_js = fh.read()
@@ -42,23 +43,34 @@ def build(run: str, external: bool = False):
     ranked = {r["thesis_id"]: r for r in (synth.get("ranked") or [])}
     cards = []
     for x in theses.get("results", []):
-        t, r, vs = x["thesis"], x.get("research", {}), x.get("verdicts", [])
-        rk = ranked.get(t["id"], {})
+        t0, r = x["thesis"], x.get("research", {})
+        rv = x.get("revised")
+        t = rv["thesis"] if rv else t0
+        vs = (rv.get("verdicts") or []) if rv else x.get("verdicts", [])
+        rk = ranked.get(t0["id"], {})
+        vmap = lambda lst: [{"lens": v["lens"], "refuted": v["refuted"], "confidence": v["confidence"], "reasoning": v["reasoning"], "fix": v.get("fix_if_any")} for v in lst]
         cards.append({
-            "id": t["id"], "title": t["title"], "type": t["type"], "angle": t.get("angle"),
+            "id": t0["id"], "title": t["title"], "type": t["type"], "angle": t0.get("angle"),
             "one_liner": t["one_liner"], "target_customer": t["target_customer"], "offer": t["offer"],
             "price_point": t["price_point"], "why_now": t["why_now"], "ai_leverage": t["ai_leverage"],
             "customer_capture": t["customer_capture"], "moat": t["moat"], "first_30_days": t["first_30_days"],
-            "model": t["model"], "params": (r.get("adjusted_params") or t["params"]), "original_params": t["params"],
-            "primary_goal": t["primary_goal"], "risks": t["risks"], "fit_score": t.get("fit_score"),
+            "model": t["model"], "params": (t["params"] if rv else (r.get("adjusted_params") or t["params"])), "original_params": t0["params"],
+            "primary_goal": t["primary_goal"], "risks": t.get("risks", []), "fit_score": t.get("fit_score"),
             "competitors": r.get("competitors", []), "demand_evidence": r.get("demand_evidence", []),
             "industry_benchmark": r.get("industry_benchmark"), "red_flags": r.get("red_flags", []), "green_flags": r.get("green_flags", []),
             "sources": r.get("sources_used", []),
-            "verdicts": [{"lens": v["lens"], "refuted": v["refuted"], "confidence": v["confidence"], "reasoning": v["reasoning"], "fix": v.get("fix_if_any")} for v in vs],
-            "survives": x.get("survives"),
+            "verdicts": vmap(vs),
+            "survives": (rv.get("survives") if rv else x.get("survives")),
+            "review_complete": (rv.get("review_complete") if rv else x.get("review_complete", len(vs) == 3)),
+            "revised": bool(rv), "round": (rv or {}).get("round"),
+            "first_draft": ({"title": t0["title"], "price_point": t0["price_point"], "primary_goal": t0["primary_goal"],
+                             "verdicts": vmap(x.get("verdicts", []))} if rv else None),
+            "changes": t.get("changes", []), "dropped_evidence": t.get("dropped_evidence", []),
+            "validation_tests": t.get("validation_tests", []), "goalseek_result": t.get("goalseek_result"),
+            "goalseek_check": (rv or {}).get("goalseek_check"),
             "rank": rk.get("rank"), "score": rk.get("score"), "verdict_summary": rk.get("verdict_summary"),
             "why_it_wins": rk.get("why_it_wins"), "next_action": rk.get("next_action_this_week"),
-            "goalseek": gs_by_id.get(t["id"]),
+            "goalseek": gs_by_id.get(t0["id"]),
         })
     cards.sort(key=lambda c: (c["rank"] is None, c["rank"] or 999, -(c["score"] or 0)))
 
@@ -75,6 +87,7 @@ def build(run: str, external: bool = False):
                        "quick_buck": synth.get("quick_buck_shortlist", []), "rerun": synth.get("rerun_next_loop", [])},
         "budget": budget,
         "critique": critique,
+        "goalseek_first": [{k: g.get(k) for k in ("id", "title", "metric", "target", "variable", "solution", "feasible", "current_value")} for g in goalseek_first],
     }
     data_expr = 'await (await fetch("data.json")).json()' if external else json.dumps(data).replace("</", "<\\/")
     html = TEMPLATE.replace("/*__GOALSEEK_JS__*/", gs_js).replace("/*__DATA__*/", data_expr)
@@ -175,7 +188,8 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
 <div class="grid" id="lenses"></div>
 
 <h2 id="opportunities">Opportunity theses</h2>
-<p class="note">Generated from five angles, shortlisted, researched on the open web and against QuickBooks small-business industry benchmarks, then reviewed by three adversarial lenses (demand real? solo-executable? data misread?). A thesis survives if at most one lens refutes it.</p>
+<p class="note">Twenty-five theses came from five angles; six were shortlisted and researched on the open web and against QuickBooks small-business benchmarks, then attacked through three adversarial lenses (is the demand real, can one person execute it, is the data misread). Every first draft that got a full review was refuted. Each was then revised against its reviewers' fixes, with goal-seek setting a target the evidence supports, and reviewed again. A thesis survives when at most one lens still refutes it.</p>
+<div id="gap"></div>
 <div class="cards" id="theses"></div>
 
 <h2 id="goalseek">Goal-seek</h2>
@@ -264,18 +278,38 @@ function hideTip(){ tip.style.opacity = 0; }
   if (DATA.failed_lenses.length) host.insertAdjacentHTML('beforeend', `<div class="empty">Scouts that returned nothing: ${DATA.failed_lenses.map(esc).join(', ')}</div>`);
 })();
 
+// ---- goal-seek gap table: what each goal needs versus what the evidence supports
+const clean = s => String(s ?? '').replace(/\*\*/g,'').replace(/`/g,'');
+(function(){
+  const host = $('#gap'); const first = DATA.goalseek_first || [];
+  if (!first.length && !DATA.theses.some(t=>t.goalseek)) return;
+  const fmtLever = v => v==null ? 'n/a' : (v<1 ? (v*100).toFixed(1)+'%' : num(v,1));
+  const fmtGoal = (m,t) => `${esc(m)} = ${m.startsWith('customers')||m==='payback' ? num(t,0) : usd(t)}`;
+  const rows = DATA.theses.map(t=>{ const f = first.find(g=>g.id===t.id); const g = t.revised ? t.goalseek : null;
+    const cell = x => x ? `<td>${fmtGoal(x.metric, x.target)}</td><td class="num">${fmtLever(x.solution)}</td><td class="num">${fmtLever(x.current_value)}</td><td class="num">${(x.solution!=null && x.current_value) ? (x.solution/x.current_value).toFixed(1)+'×' : 'n/a'}</td>` : '<td>–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td>';
+    return `<tr><td>${esc(t.title)}<div class="note">${esc((f||g||{}).variable ? (GS_LABEL((f||g).variable)) : '')}</div></td>${cell(f)}${cell(g)}</tr>`; }).join('');
+  host.innerHTML = `<section class="lens" style="margin-bottom:18px"><h3>Goal-seek: what each goal needs against what the evidence supports</h3><p class="note">For each thesis the solver finds the close rate or conversion needed to hit its goal. "Evidence" is the value the web research supports. A ratio above 1× means the goal needs more than the evidence gives; the first drafts all did, which is one reason reviewers refuted them.</p><div class="tablewrap"><table><thead><tr><th rowspan="2">Thesis</th><th colspan="4">First draft</th><th colspan="4">Revised</th></tr><tr><th>Goal</th><th class="num">Needs</th><th class="num">Evidence</th><th class="num">Ratio</th><th>Goal</th><th class="num">Needs</th><th class="num">Evidence</th><th class="num">Ratio</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+})();
+function GS_LABEL(k){ return (window.ArcGoalSeek.LABELS[k]||k); }
+
 // ---- theses
+const state_fmt = (metric, v) => (v==null||isNaN(v)) ? 'n/a' : (metric.startsWith('customers')||metric==='payback' ? num(v,1) : (metric.startsWith('profit_per_hour') ? usd(v)+'/h' : usd(v)));
 (function(){
   const host = $('#theses');
   if (!DATA.theses.length){ host.innerHTML = '<div class="empty">The thesis round has not finished for this run. Run the arc-loop-theses workflow, then rebuild this page.</div>'; return; }
   DATA.theses.forEach((t, idx)=>{
-    const vs = t.verdicts.map(v=>`<div class="verdict"><div class="l"><span>${esc(v.lens.replace(/_/g,' '))}</span><span class="pill ${v.refuted?'ko':'ok'}">${v.refuted?'refuted':'holds'} · ${Math.round(v.confidence*100)}%</span></div><div class="note">${esc(v.reasoning)}</div>${v.fix?`<div class="note"><b>Fix:</b> ${esc(v.fix)}</div>`:''}</div>`).join('');
+    const vs = t.verdicts.map(v=>{ const full = clean(v.reasoning), short = full.length>340 ? full.slice(0,340).replace(/\s+\S*$/,'')+'…' : full;
+      return `<div class="verdict"><div class="l"><span>${esc(v.lens.replace(/_/g,' '))}</span><span class="pill ${v.refuted?'ko':'ok'}">${v.refuted?'refuted':'holds'} · ${Math.round(v.confidence*100)}%</span></div><div class="note">${esc(short)}</div>${full.length>340?`<details><summary>Full reasoning</summary><div class="note">${esc(full)}</div></details>`:''}${v.fix?`<div class="note"><b>Fix:</b> ${esc(clean(v.fix))}</div>`:''}</div>`; }).join('');
     const g = t.goalseek;
     const gsLine = g ? (g.feasible ? `Solve <code>${esc(g.variable)}</code> → <b>${num(g.solution, g.solution<1?4:1)}</b> reaches ${esc(g.metric)} = ${usd(g.target)} (${esc(g.message)})` : `Target ${esc(g.metric)} = ${usd(g.target)} not reachable by <code>${esc(g.variable)}</code>: ${esc(g.message)}`) : '';
+    const gr = t.goalseek_result, gc = t.goalseek_check;
+    const gsExtra = (g && g.current_value!=null ? `<div class="note">Evidence-backed value of that lever: ${num(g.current_value, g.current_value<1?3:1)}. At those params the model gives ${state_fmt(g.metric, g.at_current_params && g.at_current_params.metric_value)} and takes about ${num(g.founder_hours_per_month_at_current,0)} founder hours a month.</div>` : '')
+      + (gr && gr.note ? `<div class="note">Reviser: ${esc(gr.note)}</div>` : '')
+      + (gc ? `<div class="note">Reviewer re-ran it: ${gc.matches_thesis?'numbers match':'numbers do not match'}; required value ${gc.plausible?'plausible':'not plausible'}. ${esc(gc.note||'')}</div>` : '');
     const bm = t.industry_benchmark && t.industry_benchmark.naics ? `<dt>Industry benchmark</dt><dd>${esc(t.industry_benchmark.industry||'')} (NAICS ${esc(t.industry_benchmark.naics)}): typical small-firm profit ${usd(t.industry_benchmark.national_profit_median_usd)}${t.industry_benchmark.national_revenue_median_usd?`, revenue ${usd(t.industry_benchmark.national_revenue_median_usd)}`:''}${t.industry_benchmark.national_margin_pct!=null?`, margin ${num(t.industry_benchmark.national_margin_pct,1)}%`:''}. <span class="note">${esc(t.industry_benchmark.note||'')}</span></dd>` : '';
     const el = document.createElement('article'); el.className = 'card' + (idx<3 && t.survives ? ' top' : '');
     el.innerHTML = `
-      <div class="title"><span class="rank">${t.rank ?? '–'}</span><h3>${esc(t.title)}</h3><span class="pill ${esc(t.type)}">${t.type==='quick_buck'?'quick buck':'company'}</span>${t.survives===false?'<span class="pill ko">refuted</span>':t.survives?'<span class="pill ok">survived review</span>':''}${t.score!=null?`<span class="pill">score ${num(t.score,2)}</span>`:''}</div>
+      <div class="title"><span class="rank">${t.rank ?? '–'}</span><h3>${esc(t.title)}</h3><span class="pill ${esc(t.type)}">${t.type==='quick_buck'?'quick buck':'company'}</span>${t.revised?'<span class="pill">revised after review</span>':''}${t.survives?`<span class="pill ok">survived ${t.revised?'re-review':'review'}</span>`:(t.review_complete===false?'<span class="pill wn">review incomplete</span>':'<span class="pill ko">refuted</span>')}${t.score!=null?`<span class="pill">score ${num(t.score,2)}</span>`:''}</div>
       <p>${esc(t.one_liner)}</p>
       <dl class="kv">
         <dt>Buyer</dt><dd>${esc(t.target_customer)}</dd>
@@ -287,10 +321,12 @@ function hideTip(){ tip.style.opacity = 0; }
         ${bm}
         ${t.competitors.length?`<dt>Competitors</dt><dd><ul>${t.competitors.slice(0,6).map(c=>`<li>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>`:esc(c.name)}${c.pricing?' · '+esc(c.pricing):''} <span class="note">${esc(c.note)}</span></li>`).join('')}</ul></dd>`:''}
         ${t.green_flags.length||t.red_flags.length?`<dt>Flags</dt><dd>${t.green_flags.map(f=>`<div><span class="pill ok">+</span> ${esc(f)}</div>`).join('')}${t.red_flags.map(f=>`<div><span class="pill wn">!</span> ${esc(f)}</div>`).join('')}</dd>`:''}
-        ${gsLine?`<dt>Goal-seek</dt><dd>${gsLine} <button type="button" class="load" data-id="${esc(t.id)}" style="font:inherit;font-size:.8rem;margin-left:6px;padding:2px 8px;border-radius:4px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg);cursor:pointer">open in goal-seek</button></dd>`:''}
+        ${t.validation_tests.length?`<dt>Tests before building</dt><dd><ul>${t.validation_tests.map(v=>`<li><b>${esc(v.test)}</b> <span class="note">${usd(v.cost_usd)} · ${num(v.days,0)} days</span><div class="note">Pass: ${esc(v.pass_criterion)}</div><div class="note">Kill: ${esc(v.kill_criterion)}</div></li>`).join('')}</ul></dd>`:''}
+        ${gsLine?`<dt>Goal-seek</dt><dd>${gsLine}${gsExtra} <button type="button" class="load" data-id="${esc(t.id)}" style="font:inherit;font-size:.8rem;margin-left:6px;padding:2px 8px;border-radius:4px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg);cursor:pointer">open in goal-seek</button></dd>`:''}
         ${t.next_action?`<dt>This week</dt><dd><b>${esc(t.next_action)}</b></dd>`:''}
       </dl>
       <div class="verdicts">${vs}</div>
+      ${t.first_draft?`<details><summary>What the first draft got wrong (${t.first_draft.verdicts.filter(v=>v.refuted).length} of ${t.first_draft.verdicts.length} reviewers refuted it)</summary><div class="kv" style="margin-top:8px"><dt>First draft</dt><dd>${esc(t.first_draft.title)} · ${esc(t.first_draft.price_point)} · goal ${esc(t.first_draft.primary_goal.metric)} = ${usd(t.first_draft.primary_goal.target)}</dd>${t.first_draft.verdicts.length?`<dt>Reviewers said</dt><dd><ul>${t.first_draft.verdicts.map(v=>`<li><b>${esc(v.lens.replace(/_/g,' '))}:</b> ${esc(v.reasoning.slice(0,420))}${v.reasoning.length>420?'…':''}</li>`).join('')}</ul></dd>`:'<dt>Reviewers</dt><dd>The first review was cut short; the revision was held to the same standards.</dd>'}${t.changes.length?`<dt>What changed</dt><dd><ul>${t.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></dd>`:''}${t.dropped_evidence.length?`<dt>Evidence dropped</dt><dd><ul>${t.dropped_evidence.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></dd>`:''}</div></details>`:''}
       <details><summary>30-day plan, risks, sources</summary><div class="kv" style="margin-top:8px"><dt>First 30 days</dt><dd><ol>${t.first_30_days.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></dd><dt>Risks</dt><dd><ul>${t.risks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></dd>${t.demand_evidence.length?`<dt>Demand evidence</dt><dd><ul>${t.demand_evidence.map(d=>`<li>${esc(d.claim)}${d.source_url?` <a href="${esc(d.source_url)}" target="_blank" rel="noopener">source</a>`:''}</li>`).join('')}</ul></dd>`:''}${t.sources.length?`<dt>Sources</dt><dd>${t.sources.slice(0,8).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,'').slice(0,60))}</a>`).join(' · ')}</dd>`:''}</div></details>`;
     host.appendChild(el);
   });

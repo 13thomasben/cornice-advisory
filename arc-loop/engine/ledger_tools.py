@@ -3,7 +3,8 @@ Ledger plumbing for the Arc Loop.
 
     python3 ledger_tools.py save-signals <run_date> <workflow_result.json>   # -> ledger/runs/<date>/signals.json (+ compact signals for round 2)
     python3 ledger_tools.py save-theses  <run_date> <workflow_result.json>   # -> ledger/runs/<date>/theses.json
-    python3 ledger_tools.py goalseek     <run_date>                          # runs goal-seek on every researched thesis -> goalseek.json
+    python3 ledger_tools.py save-revisions <run_date> <workflow_result.json> # merge revised theses + re-reviews + synthesis into theses.json
+    python3 ledger_tools.py goalseek     <run_date>                          # goal-seek every researched thesis (revised draft if present) -> goalseek.json
     python3 ledger_tools.py diff         <run_a> <run_b>                     # which signals appeared / flipped / accelerated between runs
     python3 ledger_tools.py signals      <run_date> <text> [<text> ...]      # look up signals whose lens/entity/metric contains any of the texts
     python3 ledger_tools.py thesis       <run_date> <thesis_id>              # one thesis with its research and review verdicts
@@ -64,13 +65,40 @@ def save_theses(run: str, src: str) -> None:
     print(f"saved {len(res.get('results', []))} researched theses; survivors: {res.get('survivors')}")
 
 
+def save_revisions(run: str, src: str) -> None:
+    """Merge the arc-loop-revise workflow result into theses.json (first drafts and their verdicts are kept)."""
+    with open(src) as fh:
+        res = _unwrap(json.load(fh), "revisions")
+    path = os.path.join(runs_dir(run), "theses.json")
+    with open(path) as fh:
+        th = json.load(fh)
+    by = {x["thesis"]["id"]: x for x in th.get("results", [])}
+    n = 0
+    for o in res.get("revisions", []):
+        x = by.get(o.get("id"))
+        if not x or not o.get("revised"):
+            continue
+        review = o.get("review") or {}
+        x["revised"] = {"round": o.get("round"), "thesis": o["revised"], "verdicts": review.get("verdicts", []),
+                        "goalseek_check": review.get("goalseek_check"), "refutations": o.get("refutations"),
+                        "review_complete": o.get("review_complete"), "survives": bool(o.get("survives"))}
+        n += 1
+    if res.get("synthesis"):
+        th["synthesis"] = res["synthesis"]
+    th["revised_survivors"] = [x["thesis"]["id"] for x in th.get("results", []) if (x.get("revised") or {}).get("survives")]
+    with open(path, "w") as fh:
+        json.dump(th, fh, indent=2)
+    print(f"merged {n} revisions; survivors after re-review: {th['revised_survivors']}; synthesis: {bool(th.get('synthesis'))}")
+
+
 def run_goalseek(run: str) -> None:
     with open(os.path.join(runs_dir(run), "theses.json")) as fh:
         th = json.load(fh)
     out = []
     for x in th.get("results", []):
-        t = x["thesis"]
-        params = (x.get("research") or {}).get("adjusted_params") or t["params"]
+        rv = x.get("revised")
+        t = rv["thesis"] if rv else x["thesis"]
+        params = t["params"] if rv else ((x.get("research") or {}).get("adjusted_params") or t["params"])
         model = t["model"]
         # keep only known keys, drop junk the agents may have added
         params = {k: v for k, v in params.items() if k in gs.MODELS[model]}
@@ -82,12 +110,18 @@ def run_goalseek(run: str) -> None:
             d.pop("curve", None)
             d["simulation"] = d["simulation"]["summary"] if d.get("simulation") else None
             d["params_used"] = params
+            d["current_value"] = gs._coerce(model, params)[solve]
+            base_sim = gs.simulate(model, params)
+            d["at_current_params"] = {"metric_value": base_sim.metric(goal["metric"]), **base_sim.to_dict()["summary"]}
+            selling = [r for r in base_sim.rows if r.month > base_sim.params["build_months"]] or base_sim.rows
+            d["founder_hours_per_month_at_current"] = sum(r.hours for r in selling) / len(selling)
             d["sensitivity_top3"] = [s["param"] for s in gs.sensitivity(model, params, goal["metric"])[:3]]
         except Exception as e:  # noqa: BLE001
             d = {"model": model, "variable": solve, "metric": goal["metric"], "target": goal["target"], "feasible": False,
                  "solution": None, "achieved": None, "message": f"error: {e}", "params_used": params}
-        d["id"] = t["id"]
+        d["id"] = x["thesis"]["id"]
         d["title"] = t["title"]
+        d["draft"] = "revised" if rv else "first"
         out.append(d)
     with open(os.path.join(runs_dir(run), "goalseek.json"), "w") as fh:
         json.dump(out, fh, indent=2)
@@ -154,6 +188,8 @@ if __name__ == "__main__":
         save_theses(sys.argv[2], sys.argv[3])
     elif cmd == "goalseek":
         run_goalseek(sys.argv[2])
+    elif cmd == "save-revisions":
+        save_revisions(sys.argv[2], sys.argv[3])
     elif cmd == "diff":
         diff(sys.argv[2], sys.argv[3])
     elif cmd == "signals":
