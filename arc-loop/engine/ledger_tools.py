@@ -20,6 +20,13 @@ sys.path.insert(0, HERE)
 import goalseek as gs  # noqa: E402
 
 
+def _unwrap(obj: dict, key: str) -> dict:
+    """Workflow output files wrap the script's return value under "result"; accept either shape."""
+    if key not in obj and isinstance(obj.get("result"), dict) and key in obj["result"]:
+        return obj["result"]
+    return obj
+
+
 def runs_dir(run: str) -> str:
     d = os.path.join(ROOT, "ledger", "runs", run)
     os.makedirs(d, exist_ok=True)
@@ -28,7 +35,7 @@ def runs_dir(run: str) -> str:
 
 def save_signals(run: str, src: str) -> None:
     with open(src) as fh:
-        res = json.load(fh)
+        res = _unwrap(json.load(fh), "scouts")
     out = os.path.join(runs_dir(run), "signals.json")
     with open(out, "w") as fh:
         json.dump(res, fh, indent=2)
@@ -49,7 +56,7 @@ def save_signals(run: str, src: str) -> None:
 
 def save_theses(run: str, src: str) -> None:
     with open(src) as fh:
-        res = json.load(fh)
+        res = _unwrap(json.load(fh), "results")
     out = os.path.join(runs_dir(run), "theses.json")
     with open(out, "w") as fh:
         json.dump(res, fh, indent=2)
